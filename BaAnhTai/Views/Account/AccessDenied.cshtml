@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Giới Hạn Quyền Truy Cập — Ba Anh Tài Tech";
+    var role = Context.Session.GetCurrentRole();
+    var name = Context.Session.GetCurrentFullName();
+}
+
+<div class="subpage-world" style="display:grid;place-items:center;">
+    <div class="glass-card" data-spec style="width:min(540px, calc(100% - 32px));text-align:center;padding:38px 34px;">
+        <p class="eyebrow" style="justify-content:center;">Phân Quyền Bảo Mật RBAC</p>
+        <h1 style="font-size:26px;font-weight:600;margin-bottom:10px;">Không Đủ Quyền Truy Cập Khu Vực Này</h1>
+        <p style="font-size:15px;color:var(--ink-soft);margin-bottom:22px;">
+            Tài khoản hiện tại của bạn (<strong style="color:#fff;">@name</strong> — Vai trò: <strong style="color:var(--accent);">@role</strong>) không được cấp phép truy cập chức năng dành riêng cho cấp quản lý cao hơn.
+        </p>
+
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <a href="/" class="btn-pill btn-pill--ghost">Về Trang chủ</a>
+            <a href="/Products" class="btn-pill btn-pill--primary">Xem Cửa hàng Linh kiện</a>
+            @if (role == "STAFF")
+            {
+                <a href="/Staff" class="btn-pill btn-pill--ghost">Về Trang Nhân viên</a>
+            }
+            @if (role == "CUSTOMER")
+            {
+                <a href="/Customer" class="btn-pill btn-pill--ghost">Tài khoản của tôi</a>
+            }
+        </div>
+    </div>
+</div>

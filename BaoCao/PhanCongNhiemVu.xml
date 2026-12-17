@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PhanCongDoAnXML>
+  <ThongTinChung>
+    <Truong>Trường Đại học Sư phạm Kỹ thuật - Đại học Đà Nẵng</Truong>
+    <HocPhan>Công Nghệ XML</HocPhan>
+    <TenDeTai>Ứng dụng XML trong Quản Lý Bán Linh Kiện PC</TenDeTai>
+    <NgayLap>2026-12-18</NgayLap>
+  </ThongTinChung>
+  <DanhSachThanhVien>
+    <ThanhVien VaiTro="Nhóm trưởng" TyLeHoanThanh="100%" TyLeDongGop="33.4%">
+      <MSSV>2415141122122</MSSV>
+      <HoTen>Nguyễn Nhuận Trị</HoTen>
+      <Email>nhuantri.ute@gmail.com</Email>
+      <DienThoai>0853094839</DienThoai>
+      <NhomCongViec TenNhom="Phân tích thiết kế hệ thống &amp; Tầng xử lý lõi XML">
+        <CongViec>Khảo sát nghiệp vụ cửa hàng linh kiện PC và vẽ sơ đồ phân cấp chức năng (BFD)</CongViec>
+        <CongViec>Thiết kế cơ sở dữ liệu 10 bảng QLLinhKienPC và vẽ sơ đồ dữ liệu mức quan hệ (ERD)</CongViec>
+        <CongViec>Xây dựng lớp xử lý trung tâm TaoXML.cs (Đọc/Ghi XmlDocument, kiểm định lược đồ XSD, truy vấn XPath, biến đổi XSLT)</CongViec>
+      </NhomCongViec>
+      <NhomCongViec TenNhom="Phân hệ Hệ thống, Nhân sự &amp; Phân quyền">
+        <CongViec>Thiết kế và lập trình Form Đăng nhập (frmDangNhap) phân luồng 3 vai trò: Quản lý, Nhân viên, Khách hàng</CongViec>
+        <CongViec>Thiết kế Form Chính (frmMain), bảng chỉ số tổng quan và cơ chế ẩn chức năng ngoài thẩm quyền Nhân viên</CongViec>
+        <CongViec>Thiết kế và lập trình Form Quản lý Nhân viên (frmQuanLyNhanVien: Thêm - Sửa - Xóa, tìm kiếm theo ký tự thời gian thực)</CongViec>
+        <CongViec>Thiết kế và lập trình Form Quản lý Tài khoản (frmQuanLyTaiKhoan: Thêm - Sửa - Xóa - Khóa/Mở tài khoản, tìm kiếm tức thời)</CongViec>
+        <CongViec>Xây dựng tài liệu XSLTNhanVien.xslt và XSLTTaiKhoan.xslt xuất danh sách lên trình duyệt Web</CongViec>
+      </NhomCongViec>
+    </ThanhVien>
+
+    <ThanhVien VaiTro="Thành viên" TyLeHoanThanh="100%" TyLeDongGop="33.3%">
+      <MSSV>2415141122124</MSSV>
+      <HoTen>Phan Minh Anh Tuấn</HoTen>
+      <Email>anhtuan.ute@gmail.com</Email>
+      <DienThoai>0905123456</DienThoai>
+      <NhomCongViec TenNhom="Phân tích luồng dữ liệu &amp; Thiết kế XML/XSD Kho hàng">
+        <CongViec>Đặc tả yêu cầu chức năng và vẽ mô hình luồng dữ liệu mức khung cảnh (DFD mức 0)</CongViec>
+        <CongViec>Thiết kế cấu trúc dữ liệu XML và lược đồ XSD cho LoaiLinhKien, LinhKien, NhaCungCap, PhieuNhap, CTPhieuNhap</CongViec>
+        <CongViec>Xây dựng bộ hàm định dạng giao diện chuẩn và lọc dữ liệu thời gian thực theo từng ký tự (GiaoDienHelper.cs)</CongViec>
+      </NhomCongViec>
+      <NhomCongViec TenNhom="Phân hệ Quản lý Kho Linh kiện, Nhà cung cấp &amp; Nhập kho">
+        <CongViec>Thiết kế và lập trình Form Quản lý Linh kiện &amp; Nhóm linh kiện (frmQuanLyLinhKien: Thêm - Sửa - Xóa, lọc 8 nhóm, cảnh báo tồn kho thấp)</CongViec>
+        <CongViec>Thiết kế và lập trình Form Quản lý Nhà cung cấp (frmQuanLyNhaCungCap: Thêm - Sửa - Xóa, kiểm tra toàn vẹn khóa ngoại)</CongViec>
+        <CongViec>Thiết kế và lập trình Form Quản lý Nhập kho (frmQuanLyPhieuNhap: Lập phiếu nhập nhiều mặt hàng, tự động cộng số lượng tồn kho)</CongViec>
+        <CongViec>Xây dựng XSLTLinhKien.xslt, XSLTLoaiLinhKien.xslt, XSLTNhaCungCap.xslt, XSLTPhieuNhap.xslt, XSLTCTPhieuNhap.xslt</CongViec>
+        <CongViec>Tổng hợp nội dung Chương 1, Chương 2 (Phần CSDL) và biên tập định dạng báo cáo Word</CongViec>
+      </NhomCongViec>
+    </ThanhVien>
+
+    <ThanhVien VaiTro="Thành viên" TyLeHoanThanh="100%" TyLeDongGop="33.3%">
+      <MSSV>2415141122106</MSSV>
+      <HoTen>Nguyễn Tiến Hoàng</HoTen>
+      <Email>tienhoang.ute@gmail.com</Email>
+      <DienThoai>0935654321</DienThoai>
+      <NhomCongViec TenNhom="Phân tích tiến trình &amp; Thuật toán tương thích Cấu hình PC">
+        <CongViec>Vẽ mô hình luồng dữ liệu mức đỉnh (DFD mức 1) và thiết kế XML/XSD cho KhachHang, HoaDon, CTHoaDon, CauHinhPC.xsd</CongViec>
+        <CongViec>Xây dựng module KiemTraCauHinhPC.cs lọc ẩn tự động linh kiện không khớp Socket, RAM DDR4/DDR5, Vỏ Case, Nguồn PSU và Lưu/Mở cấu hình XML</CongViec>
+      </NhomCongViec>
+      <NhomCongViec TenNhom="Phân hệ Khách hàng Đặt hàng, Duyệt Hóa đơn &amp; Thống kê">
+        <CongViec>Thiết kế và lập trình Form Đăng ký (frmDangKyKhach) và Form Khách hàng mua sắm &amp; Tự lắp cấu hình PC (frmKhachHangDatHang)</CongViec>
+        <CongViec>Thiết kế và lập trình Form Quản lý Khách hàng (frmQuanLyKhachHang: Thêm - Sửa - Xóa, tra cứu lịch sử đơn mua)</CongViec>
+        <CongViec>Thiết kế và lập trình Form Quản lý Đơn hàng &amp; Bán tại quầy (frmQuanLyHoaDon: Xác nhận đơn khách đặt, trừ kho, cấp mã bảo hành 36 tháng, hủy đơn hoàn kho)</CongViec>
+        <CongViec>Thiết kế và lập trình Form Tra cứu tổng hợp &amp; Thống kê doanh thu (frmTimKiemXSLT: Biểu đồ cột doanh thu, biểu đồ tròn tỷ trọng nhóm LK, Top bán chạy)</CongViec>
+        <CongViec>Xây dựng XSLTHoaDon.xslt, XSLTCTHoaDon.xslt, XSLTKhachHang.xslt và mẫu phiếu in XSLTInChungTu.xslt</CongViec>
+      </NhomCongViec>
+    </ThanhVien>
+  </DanhSachThanhVien>
+</PhanCongDoAnXML>

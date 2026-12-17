@@ -1,0 +1,39 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="PhieuNhap" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="PhieuNhap">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaPN" type="xs:string" minOccurs="0" />
+                <xs:element name="MaNCC" type="xs:string" minOccurs="0" />
+                <xs:element name="MaNV" type="xs:string" minOccurs="0" />
+                <xs:element name="NgayNhap" type="xs:string" minOccurs="0" />
+                <xs:element name="TongTienNhap" type="xs:decimal" minOccurs="0" />
+                <xs:element name="GhiChu" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <PhieuNhap>
+    <MaPN>PN001</MaPN>
+    <MaNCC>NCC001</MaNCC>
+    <MaNV>NV001</MaNV>
+    <NgayNhap>2026-12-01 08:30:00</NgayNhap>
+    <TongTienNhap>111000000</TongTienNhap>
+    <GhiChu>Nhập lô CPU Intel &amp; VGA ASUS chính hãng từ Synnex FPT</GhiChu>
+  </PhieuNhap>
+  <PhieuNhap>
+    <MaPN>PN002</MaPN>
+    <MaNCC>NCC002</MaNCC>
+    <MaNV>NV003</MaNV>
+    <NgayNhap>2026-12-05 14:00:00</NgayNhap>
+    <TongTienNhap>77500000</TongTienNhap>
+    <GhiChu>Nhập lô CPU AMD Ryzen 9800X3D, Main MSI &amp; SSD Samsung từ Viễn Sơn</GhiChu>
+  </PhieuNhap>
+</NewDataSet>

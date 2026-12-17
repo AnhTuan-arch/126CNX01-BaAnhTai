@@ -1,0 +1,95 @@
+@model BaAnhTai.Models.DealsViewModel
+@{
+    ViewData["Title"] = "Combo PC Dựng Sẵn & Kho Mã Giảm Giá — Ba Anh Tài Tech";
+    var isLoggedIn = Context.Session.IsLoggedIn();
+}
+
+<div class="subpage-world">
+    <div class="container-xl">
+        <div class="page-hero-banner" data-spec>
+            <div>
+                <p class="eyebrow">Chương Trình Khuyến Mãi Đặc Biệt</p>
+                <h1 class="section-title">Combo PC Hiệu Năng Cao &amp; Kho Mã Ưu Đãi</h1>
+            </div>
+            <a href="/Cart" @(isLoggedIn ? "" : "data-require-login=/Cart") class="btn-pill btn-pill--primary">Tới Giỏ Hàng Áp Mã &#8594;</a>
+        </div>
+
+        <!-- Kho Mã Giảm Giá Voucher -->
+        <section style="margin-bottom:44px;">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Voucher Độc Quyền</p>
+                    <h2 class="section-title">Sao Chép Mã Giảm Giá Trực Tiếp</h2>
+                </div>
+            </div>
+
+            <div class="voucher-grid">
+                @foreach (var km in Model.DanhSachVoucher)
+                {
+                    <div class="voucher-card">
+                        <div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                <span class="badge-cat" style="font-size:13px;padding:5px 12px;">@km.MaCode</span>
+                                <span style="font-size:11.5px;color:var(--ink-faint);">HSD: @km.HanSuDung</span>
+                            </div>
+                            <h3 style="font-size:16px;font-weight:600;margin-bottom:6px;">@km.TenKM</h3>
+                            <p style="font-size:13px;color:var(--ink-soft);">@km.MoTa</p>
+                        </div>
+                        <button type="button" class="btn-pill btn-pill--ghost btn-pill--sm" data-copy-voucher="@km.MaCode" style="width:100%;">
+                            Sao chép mã @km.MaCode
+                        </button>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <!-- Danh sách Combo PC lắp sẵn -->
+        <section>
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Dàn Máy Tối Ưu Tương Thích 100%</p>
+                    <h2 class="section-title">Combo PC Gaming, Đồ Họa 3D &amp; AI Workstation</h2>
+                </div>
+                <a href="/Builder" @(isLoggedIn ? "" : "data-require-login=/Builder") class="btn-pill btn-pill--ghost">Hoặc tự tùy biến cấu hình riêng &#8594;</a>
+            </div>
+
+            <div class="combo-grid">
+                @foreach (var cb in Model.DanhSachCombo)
+                {
+                    <article class="combo-card">
+                        <img class="combo-card__img" src="@cb.HinhAnh" alt="@cb.TenCombo" />
+                        <div class="combo-card__body">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                                <span class="eyebrow" style="margin-bottom:0;">@cb.PhanKhuc</span>
+                                <span class="badge-cat">Tiết kiệm @cb.GiamGia.ToString("N0") ₫</span>
+                            </div>
+                            <h3 style="font-size:19px;font-weight:600;margin-bottom:8px;">@cb.TenCombo</h3>
+                            <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:14px;">@cb.MoTaNgan</p>
+
+                            <div style="padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);font-size:12.5px;color:var(--ink-soft);margin-bottom:18px;flex:1;">
+                                <strong style="color:#fff;display:block;margin-bottom:6px;">Cấu hình chi tiết (@cb.LinhKien.Count linh kiện):</strong>
+                                @foreach (var part in cb.LinhKien)
+                                {
+                                    <div style="padding:3px 0;display:flex;justify-content:space-between;gap:8px;">
+                                        <span>• <strong>@part.Loai:</strong> <a href="/Products/Detail/@part.MaLK" style="color:inherit;">@part.TenLK</a></span>
+                                    </div>
+                                }
+                            </div>
+
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border-subtle);">
+                                <div>
+                                    <div style="font-size:12px;text-decoration:line-through;color:var(--ink-faint);">Giá lẻ: @cb.GiaGoc.ToString("N0") ₫</div>
+                                    <div style="font-size:22px;font-weight:700;color:var(--accent);">@cb.GiaCombo.ToString("N0") ₫</div>
+                                </div>
+                                <form method="post" action="/Cart/AddCombo" data-require-login="/Deals">
+                                    <input type="hidden" name="maCombo" value="@cb.MaCombo" />
+                                    <button type="submit" class="btn-pill btn-pill--primary">Mua Trọn Bộ</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        </section>
+    </div>
+</div>

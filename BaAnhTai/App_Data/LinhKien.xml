@@ -1,0 +1,685 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CuaHangPC>
+  <LinhKien MaLK="LK001" Loai="CPU" NoiBat="true">
+    <TenLK>Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)</TenLK>
+    <HangSX>Intel</HangSX>
+    <Gia>11490000</Gia>
+    <SoLuongTon>9</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>20 Nhân / 20 Luồng · Boost 5.5 GHz · Socket LGA1851 · Chuẩn DDR5 · TDP 125W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-intel.jpg</HinhAnh>
+    <MoTa><![CDATA[Bộ vi xử lý Intel Core Ultra 7 265K thế hệ Arrow Lake-S tích hợp nhân xử lý AI chuyên dụng (NPU), mang lại tốc độ dựng phim 4K, biên dịch phần mềm và xử lý đa nhiệm vượt trội với mức nhiệt độ tối ưu.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK002" Loai="CPU" NoiBat="true">
+    <TenLK>AMD Ryzen 7 9800X3D (Up to 5.2GHz, 8 Nhân 16 Luồng, 104MB Cache)</TenLK>
+    <HangSX>AMD</HangSX>
+    <Gia>13690000</Gia>
+    <SoLuongTon>8</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>8 Nhân / 16 Luồng · Boost 5.2 GHz · 104MB 3D V-Cache · Socket AM5 · Chuẩn DDR5 · TDP 120W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-amd.jpg</HinhAnh>
+    <MoTa><![CDATA[Vi xử lý chơi game mạnh nhất thế giới kiến trúc Zen 5 kết hợp bộ nhớ đệm 3D V-Cache thế hệ 2, giữ mức FPS cao ổn định ở mọi tựa game Esports lẫn AAA.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK003" Loai="VGA" NoiBat="true">
+    <TenLK>GIGABYTE GeForce RTX 4080 SUPER 16GB GDDR6X Triple-Fan OC</TenLK>
+    <HangSX>GIGABYTE</HangSX>
+    <Gia>31990000</Gia>
+    <SoLuongTon>4</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>16GB GDDR6X · 10240 Nhân CUDA · Dài 342mm · TDP 320W · Nguồn đề xuất 850W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4080.jpg</HinhAnh>
+    <MoTa><![CDATA[Card đồ họa flagship chinh phục độ phân giải 4K Ultra Ray Tracing cùng các tác vụ dựng hình 3D, AI Stable Diffusion và Render GPU chuyên nghiệp với hệ thống tản nhiệt 3 quạt buồng hơi siêu mát.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK004" Loai="VGA" NoiBat="true">
+    <TenLK>ASUS GeForce RTX 4070 Ti SUPER 16GB GDDR6X Overclocked</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>23490000</Gia>
+    <SoLuongTon>10</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>16GB GDDR6X · 8448 Nhân CUDA · Dài 305mm · TDP 285W · Nguồn đề xuất 750W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4070.jpg</HinhAnh>
+    <MoTa><![CDATA[Lựa chọn hoàn hảo cho màn hình 2K 240Hz và 4K Gaming nhờ dung lượng VRAM lớn 16GB, hỗ trợ mã hóa AV1 kép dành cho Streamer và nhà sáng tạo nội dung.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK005" Loai="Mainboard" NoiBat="true">
+    <TenLK>ASUS ROG Strix Z890-F Gaming WiFi 7 DDR5</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>13990000</Gia>
+    <SoLuongTon>5</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn ATX · Socket LGA1851 · 4 Khe DDR5 8600+ · 2x Thunderbolt 4 · Wi-Fi 7 · PCIe 5.0</ThongSo>
+    <HinhAnh>/images/real-parts/main-z890.jpg</HinhAnh>
+    <MoTa><![CDATA[Bo mạch chủ cao cấp dòng ROG Strix trang bị dàn cấp điện VRM 16+1+2+2 pha chịu tải lớn, giáp tản nhiệt M.2 dày dặn và tính năng AI Overclocking thông minh.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK006" Loai="Mainboard" NoiBat="false">
+    <TenLK>MSI MAG B650 Tomahawk WiFi DDR5</TenLK>
+    <HangSX>MSI</HangSX>
+    <Gia>6490000</Gia>
+    <SoLuongTon>11</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn ATX · Socket AM5 · 4 Khe DDR5 7200+ · 3 Khe M.2 Gen4 · LAN 2.5Gbps · Wi-Fi 6E</ThongSo>
+    <HinhAnh>/images/real-parts/main-b650.jpg</HinhAnh>
+    <MoTa><![CDATA[Bo mạch chủ quốc dân cho nền tảng AMD Socket AM5 với thiết kế tản nhiệt kim loại mở rộng, linh kiện chuẩn quân đội bền bỉ và âm thanh Audio Boost chất lượng cao.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK007" Loai="RAM" NoiBat="true">
+    <TenLK>Corsair Dominator Platinum RGB 32GB (2x16GB) DDR5 6400MHz</TenLK>
+    <HangSX>Corsair</HangSX>
+    <Gia>4690000</Gia>
+    <SoLuongTon>18</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn DDR5 · Dung lượng 32GB (2x16GB) · Bus 6400MHz · Độ trễ CL32 · LED Capellix RGB</ThongSo>
+    <HinhAnh>/images/real-parts/ram-dominator.jpg</HinhAnh>
+    <MoTa><![CDATA[Bộ nhớ DDR5 hiệu năng đỉnh cao sử dụng chip nhớ tuyển chọn thủ công, tản nhiệt nhôm đúc nguyên khối cùng hệ thống đèn LED Capellix rực rỡ đồng bộ iCUE.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK008" Loai="RAM" NoiBat="false">
+    <TenLK>G.Skill Trident Z5 Neo 64GB (2x32GB) DDR5 6000MHz CL30</TenLK>
+    <HangSX>G.Skill</HangSX>
+    <Gia>5890000</Gia>
+    <SoLuongTon>14</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn DDR5 · Dung lượng 64GB (2x32GB) · Bus 6000MHz · Độ trễ CL30 · AMD EXPO &amp; Intel XMP</ThongSo>
+    <HinhAnh>/images/real-parts/ram-trident.jpg</HinhAnh>
+    <MoTa><![CDATA[Dung lượng khủng 64GB với độ trễ cực thấp CL30 tối ưu hoàn hảo cho máy trạm dựng kỹ xảo After Effects, chạy mô hình AI cục bộ và đa nhiệm cường độ cao.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK009" Loai="SSD" NoiBat="true">
+    <TenLK>SSD Samsung 990 PRO 2TB M.2 NVMe PCIe Gen4 x4</TenLK>
+    <HangSX>Samsung</HangSX>
+    <Gia>4590000</Gia>
+    <SoLuongTon>22</SoLuongTon>
+    <BaoHanh>60 tháng</BaoHanh>
+    <ThongSo>Dung lượng 2TB · Chuẩn M.2 NVMe Gen4 · Đọc 7450 MB/s · Ghi 6900 MB/s · Bộ nhớ đệm DRAM</ThongSo>
+    <HinhAnh>/images/real-parts/ssd-990pro.jpg</HinhAnh>
+    <MoTa><![CDATA[Ổ cứng SSD chuẩn PCIe 4.0 tốc độ tiệm cận giới hạn vật lý của băng thông, giúp khởi động Windows, nạp bản đồ game thế giới mở và xuất video RAW chỉ trong tích tắc.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK010" Loai="PSU" NoiBat="false">
+    <TenLK>Nguồn Seasonic VERTEX GX-1000 1000W 80 Plus Gold ATX 3.1</TenLK>
+    <HangSX>Seasonic</HangSX>
+    <Gia>4990000</Gia>
+    <SoLuongTon>7</SoLuongTon>
+    <BaoHanh>120 tháng</BaoHanh>
+    <ThongSo>Công suất 1000W · Chuẩn 80 Plus Gold · Full Modular · Cáp gốc PCIe 5.1 (12V-2x6)</ThongSo>
+    <HinhAnh>/images/real-parts/psu-seasonic.jpg</HinhAnh>
+    <MoTa><![CDATA[Bộ nguồn cao cấp bảo hành lên đến 10 năm, tích hợp sẵn cáp cấp nguồn 12V-2x6 thế hệ mới an toàn tuyệt đối cho các dòng card đồ họa RTX công suất lớn.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK011" Loai="Case" NoiBat="true">
+    <TenLK>Vỏ Case NZXT H9 Flow Panoramic Tempered Glass Mid-Tower</TenLK>
+    <HangSX>NZXT</HangSX>
+    <Gia>3650000</Gia>
+    <SoLuongTon>6</SoLuongTon>
+    <BaoHanh>24 tháng</BaoHanh>
+    <ThongSo>Hỗ trợ ATX / Micro-ATX · VGA tối đa 435mm · Hỗ trợ Rad 360mm · Kèm 4 quạt F120 RGB</ThongSo>
+    <HinhAnh>/images/real-parts/case-gaming.jpg</HinhAnh>
+    <MoTa><![CDATA[Thiết kế bể cá kính cường lực không trụ góc phô diễn trọn vẹn vẻ đẹp linh kiện bên trong, buồng giấu nguồn riêng biệt giúp đi dây gọn gàng và luồng gió đối lưu mát mẻ.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK012" Loai="Cooler" NoiBat="false">
+    <TenLK>Tản Nhiệt Khí Noctua NH-D15 Dual-Tower 6 Heatpipes</TenLK>
+    <HangSX>Noctua</HangSX>
+    <Gia>2890000</Gia>
+    <SoLuongTon>9</SoLuongTon>
+    <BaoHanh>72 tháng</BaoHanh>
+    <ThongSo>Tản khí đôi · Hỗ trợ LGA1851/LGA1700/AM5/AM4 · Giải nhiệt tối đa 250W · Độ ồn 24.6 dB(A)</ThongSo>
+    <HinhAnh>/images/real-parts/cooler-cpu.jpg</HinhAnh>
+    <MoTa><![CDATA[Hiệu năng giải nhiệt bền bỉ thách thức thời gian, vận hành êm ái gần như không nghe thấy tiếng động và an toàn tuyệt đối khi làm việc liên tục 24/7.]]></MoTa>
+  </LinhKien>
+  <!-- MỞ RỘNG THÊM 25 LINH KIỆN ĐA DẠNG ĐỦ CÁC HỆ SOCKET, DDR4/DDR5, ATX/mATX & CÔNG SUẤT -->
+  <LinhKien MaLK="LK013" Loai="CPU" NoiBat="false">
+    <TenLK>Intel Core Ultra 9 285K (Up to 5.7GHz, 24 Nhân 24 Luồng)</TenLK>
+    <HangSX>Intel</HangSX>
+    <Gia>16990000</Gia>
+    <SoLuongTon>6</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>24 Nhân / 24 Luồng · Boost 5.7 GHz · Socket LGA1851 · Chuẩn DDR5 · TDP 250W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-intel.jpg</HinhAnh>
+    <MoTa><![CDATA[Vi xử lý đầu bảng của Intel trên nền tảng LGA1851 dành cho máy trạm Render 3D, biên tập phim 8K và xử lý AI chuyên sâu.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK014" Loai="CPU" NoiBat="false">
+    <TenLK>Intel Core Ultra 5 245K (Up to 5.2GHz, 14 Nhân 14 Luồng)</TenLK>
+    <HangSX>Intel</HangSX>
+    <Gia>8390000</Gia>
+    <SoLuongTon>15</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>14 Nhân / 14 Luồng · Boost 5.2 GHz · Socket LGA1851 · Chuẩn DDR5 · TDP 125W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-intel.jpg</HinhAnh>
+    <MoTa><![CDATA[Vi xử lý tầm trung thế hệ mới hiệu năng trên giá cực tốt cho dàn PC Gaming 2K và làm việc đa tác vụ mát mẻ.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK015" Loai="CPU" NoiBat="false">
+    <TenLK>Intel Core i7-14700K (Up to 5.6GHz, 20 Nhân 28 Luồng)</TenLK>
+    <HangSX>Intel</HangSX>
+    <Gia>10290000</Gia>
+    <SoLuongTon>12</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>20 Nhân / 28 Luồng · Boost 5.6 GHz · Socket LGA1700 · Hỗ trợ DDR4/DDR5 · TDP 190W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-intel.jpg</HinhAnh>
+    <MoTa><![CDATA[Linh hoạt phối ghép với cả bo mạch chủ DDR4 tiết kiệm hoặc DDR5 tốc độ cao trên nền tảng Socket LGA1700 phổ biến.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK016" Loai="CPU" NoiBat="false">
+    <TenLK>Intel Core i5-12400F (Up to 4.4GHz, 6 Nhân 12 Luồng)</TenLK>
+    <HangSX>Intel</HangSX>
+    <Gia>2990000</Gia>
+    <SoLuongTon>25</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>6 Nhân / 12 Luồng · Boost 4.4 GHz · Socket LGA1700 · Hỗ trợ DDR4/DDR5 · TDP 65W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-intel.jpg</HinhAnh>
+    <MoTa><![CDATA[CPU quốc dân cho cấu hình PC Gaming Full HD và đồ họa cơ bản với mức tiêu thụ điện cực thấp chỉ 65W.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK017" Loai="CPU" NoiBat="false">
+    <TenLK>AMD Ryzen 9 9950X (Up to 5.7GHz, 16 Nhân 32 Luồng)</TenLK>
+    <HangSX>AMD</HangSX>
+    <Gia>16490000</Gia>
+    <SoLuongTon>7</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>16 Nhân / 32 Luồng · Boost 5.7 GHz · Socket AM5 · Chuẩn DDR5 · TDP 170W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-amd.jpg</HinhAnh>
+    <MoTa><![CDATA[Quái vật đa luồng kiến trúc Zen 5 cho tốc độ kết xuất V-Ray, Blender, Unreal Engine 5 nhanh vượt trội.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK018" Loai="CPU" NoiBat="false">
+    <TenLK>AMD Ryzen 7 5700X3D (Up to 4.1GHz, 8 Nhân 16 Luồng, 96MB L3)</TenLK>
+    <HangSX>AMD</HangSX>
+    <Gia>5490000</Gia>
+    <SoLuongTon>14</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>8 Nhân / 16 Luồng · 96MB 3D V-Cache · Socket AM4 · Chuẩn DDR4 · TDP 105W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-amd.jpg</HinhAnh>
+    <MoTa><![CDATA[Giải pháp chơi game hiệu năng cao chi phí hợp lý trên nền tảng Socket AM4 và bộ nhớ RAM DDR4 kinh tế.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK019" Loai="Mainboard" NoiBat="false">
+    <TenLK>MSI MAG B860M Mortar WiFi 7 DDR5</TenLK>
+    <HangSX>MSI</HangSX>
+    <Gia>5890000</Gia>
+    <SoLuongTon>13</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn Micro-ATX · Socket LGA1851 · 4 Khe DDR5 8000+ · PCIe 5.0 · Wi-Fi 7</ThongSo>
+    <HinhAnh>/images/real-parts/main-z890.jpg</HinhAnh>
+    <MoTa><![CDATA[Bo mạch chủ kích thước gọn Micro-ATX cho dòng Intel Core Ultra, dễ dàng lắp gọn trong mọi vỏ case nhỏ lẫn Mid-Tower.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK020" Loai="Mainboard" NoiBat="false">
+    <TenLK>GIGABYTE Z790 AORUS Elite AX DDR5</TenLK>
+    <HangSX>GIGABYTE</HangSX>
+    <Gia>7190000</Gia>
+    <SoLuongTon>9</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn ATX · Socket LGA1700 · 4 Khe DDR5 7600+ · 4 Khe M.2 Gen4 · Wi-Fi 6E</ThongSo>
+    <HinhAnh>/images/real-parts/main-z890.jpg</HinhAnh>
+    <MoTa><![CDATA[Bo mạch chủ Z790 cấp điện 16+1+2 pha mạnh mẽ, khai thác tối đa hiệu năng các dòng Intel Core i5/i7/i9 thế hệ 12–14 với RAM DDR5.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK021" Loai="Mainboard" NoiBat="false">
+    <TenLK>ASUS TUF Gaming B760M-Plus WiFi D4 (Hỗ trợ DDR4)</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>3990000</Gia>
+    <SoLuongTon>16</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn Micro-ATX · Socket LGA1700 · 4 Khe DDR4 5333MHz · 2 Khe M.2 Gen4 · Wi-Fi 6</ThongSo>
+    <HinhAnh>/images/real-parts/main-b650.jpg</HinhAnh>
+    <MoTa><![CDATA[Bo mạch chủ siêu bền chuẩn TUF cho phép tận dụng RAM DDR4 giá tốt cùng các vi xử lý Intel Socket LGA1700.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK022" Loai="Mainboard" NoiBat="false">
+    <TenLK>MSI B550M PRO-VDH WiFi (Socket AM4 / DDR4)</TenLK>
+    <HangSX>MSI</HangSX>
+    <Gia>2590000</Gia>
+    <SoLuongTon>19</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn Micro-ATX · Socket AM4 · 4 Khe DDR4 4400MHz · Tản nhiệt M.2 Shield Frozr · Wi-Fi</ThongSo>
+    <HinhAnh>/images/real-parts/main-b650.jpg</HinhAnh>
+    <MoTa><![CDATA[Bo mạch chủ tầm trung tối ưu nhất cho CPU AMD Ryzen 5000 Series như Ryzen 7 5700X3D đi cùng RAM DDR4.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK023" Loai="VGA" NoiBat="false">
+    <TenLK>ASUS ROG Strix GeForce RTX 4090 24GB GDDR6X OC Edition</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>56900000</Gia>
+    <SoLuongTon>3</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>24GB GDDR6X · 16384 Nhân CUDA · Dài 357mm · TDP 450W · Nguồn đề xuất 1000W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4080.jpg</HinhAnh>
+    <MoTa><![CDATA[Đỉnh cao sức mạnh đồ họa 24GB VRAM dành cho huấn luyện mô hình AI Deep Learning và trải nghiệm 4K/8K Max Settings.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK024" Loai="VGA" NoiBat="false">
+    <TenLK>MSI GeForce RTX 4070 SUPER 12GB GDDR6X Gaming X Slim</TenLK>
+    <HangSX>MSI</HangSX>
+    <Gia>17990000</Gia>
+    <SoLuongTon>12</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>12GB GDDR6X · 7168 Nhân CUDA · Dài 307mm · TDP 220W · Nguồn đề xuất 650W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4070.jpg</HinhAnh>
+    <MoTa><![CDATA[Thiết kế mỏng gọn lắp vừa cả vỏ case Micro-ATX, chiến mượt mọi tựa game 2K Ultra với DLSS 3 Frame Generation.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK025" Loai="VGA" NoiBat="false">
+    <TenLK>GIGABYTE GeForce RTX 4060 Gaming OC 8GB GDDR6</TenLK>
+    <HangSX>GIGABYTE</HangSX>
+    <Gia>8490000</Gia>
+    <SoLuongTon>20</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>8GB GDDR6 · 3072 Nhân CUDA · Dài 281mm · TDP 115W · Nguồn đề xuất 550W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4070.jpg</HinhAnh>
+    <MoTa><![CDATA[Card đồ họa phổ thông siêu tiết kiệm điện chỉ 115W, mát mẻ và cực kỳ kinh tế cho game thủ Esports và đồ họa 2D/3D.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK026" Loai="RAM" NoiBat="false">
+    <TenLK>Kingston Fury Beast 16GB (2x8GB) DDR5 5600MHz</TenLK>
+    <HangSX>Kingston</HangSX>
+    <Gia>1890000</Gia>
+    <SoLuongTon>24</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn DDR5 · Dung lượng 16GB (2x8GB) · Bus 5600MHz · Tản nhiệt nhôm Low-Profile</ThongSo>
+    <HinhAnh>/images/real-parts/ram-dominator.jpg</HinhAnh>
+    <MoTa><![CDATA[Kit RAM DDR5 kênh đôi giá dễ tiếp cận, tản nhiệt thấp không cấn tản nhiệt khí tháp đôi.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK027" Loai="RAM" NoiBat="false">
+    <TenLK>Corsair Vengeance RGB Pro 32GB (2x16GB) DDR4 3600MHz</TenLK>
+    <HangSX>Corsair</HangSX>
+    <Gia>2290000</Gia>
+    <SoLuongTon>17</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn DDR4 · Dung lượng 32GB (2x16GB) · Bus 3600MHz · Độ trễ CL18 · LED RGB</ThongSo>
+    <HinhAnh>/images/real-parts/ram-dominator.jpg</HinhAnh>
+    <MoTa><![CDATA[Bộ nhớ DDR4 32GB tốc độ cao 3600MHz tương thích hoàn hảo với bo mạch chủ B550 (AM4) và B760 D4 (LGA1700).]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK028" Loai="RAM" NoiBat="false">
+    <TenLK>Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz</TenLK>
+    <HangSX>Kingston</HangSX>
+    <Gia>1090000</Gia>
+    <SoLuongTon>30</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn DDR4 · Dung lượng 16GB (2x8GB) · Bus 3200MHz · Độ trễ CL16 · XMP 2.0</ThongSo>
+    <HinhAnh>/images/real-parts/ram-trident.jpg</HinhAnh>
+    <MoTa><![CDATA[Lựa chọn tiết kiệm, bền bỉ và ổn định cho các dàn PC Gaming và văn phòng chạy nền tảng DDR4.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK029" Loai="SSD" NoiBat="false">
+    <TenLK>SSD WD Black SN850X 1TB M.2 NVMe PCIe Gen4 x4</TenLK>
+    <HangSX>Western Digital</HangSX>
+    <Gia>2490000</Gia>
+    <SoLuongTon>20</SoLuongTon>
+    <BaoHanh>60 tháng</BaoHanh>
+    <ThongSo>Dung lượng 1TB · Chuẩn M.2 NVMe Gen4 · Đọc 7300 MB/s · Ghi 6300 MB/s · Game Mode 2.0</ThongSo>
+    <HinhAnh>/images/real-parts/ssd-990pro.jpg</HinhAnh>
+    <MoTa><![CDATA[Ổ cứng NVMe tốc độ cao chuyên dụng cho Game thủ và dựng video với độ bền TBW ấn tượng.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK030" Loai="SSD" NoiBat="false">
+    <TenLK>SSD Kingston NV2 500GB M.2 NVMe PCIe Gen4 x4</TenLK>
+    <HangSX>Kingston</HangSX>
+    <Gia>1050000</Gia>
+    <SoLuongTon>28</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Dung lượng 500GB · Chuẩn M.2 NVMe Gen4 · Đọc 3500 MB/s · Ghi 2100 MB/s · Mát mẻ</ThongSo>
+    <HinhAnh>/images/real-parts/ssd-990pro.jpg</HinhAnh>
+    <MoTa><![CDATA[Ổ cứng SSD khởi động hệ điều hành và ứng dụng nhanh nhạy với chi phí tiết kiệm tối đa.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK031" Loai="PSU" NoiBat="false">
+    <TenLK>Nguồn Corsair RM850e 850W 80 Plus Gold ATX 3.0 PCIe 5.0</TenLK>
+    <HangSX>Corsair</HangSX>
+    <Gia>3390000</Gia>
+    <SoLuongTon>14</SoLuongTon>
+    <BaoHanh>84 tháng</BaoHanh>
+    <ThongSo>Công suất 850W · Chuẩn 80 Plus Gold · Full Modular · Kèm cáp 12VHPWR gốc</ThongSo>
+    <HinhAnh>/images/real-parts/psu-seasonic.jpg</HinhAnh>
+    <MoTa><![CDATA[Công suất thực 850W chuẩn Gold vận hành êm ái, cân tốt các cấu hình RTX 4070 Ti SUPER và RTX 4080 SUPER.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK032" Loai="PSU" NoiBat="false">
+    <TenLK>Nguồn MSI MAG A750GL PCIE5 750W 80 Plus Gold</TenLK>
+    <HangSX>MSI</HangSX>
+    <Gia>2490000</Gia>
+    <SoLuongTon>18</SoLuongTon>
+    <BaoHanh>84 tháng</BaoHanh>
+    <ThongSo>Công suất 750W · Chuẩn 80 Plus Gold · Full Modular · Chuẩn ATX 3.0</ThongSo>
+    <HinhAnh>/images/real-parts/psu-seasonic.jpg</HinhAnh>
+    <MoTa><![CDATA[Nguồn 750W hiệu suất cao dành cho dàn máy tầm trung – cận cao cấp dùng RTX 4070 SUPER / 4070 Ti SUPER.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK033" Loai="PSU" NoiBat="false">
+    <TenLK>Nguồn DeepCool PK650D 650W 80 Plus Bronze</TenLK>
+    <HangSX>DeepCool</HangSX>
+    <Gia>1390000</Gia>
+    <SoLuongTon>22</SoLuongTon>
+    <BaoHanh>60 tháng</BaoHanh>
+    <ThongSo>Công suất 650W · Chuẩn 80 Plus Bronze · Cáp dẹt đen dễ đi dây · Active PFC</ThongSo>
+    <HinhAnh>/images/real-parts/psu-seasonic.jpg</HinhAnh>
+    <MoTa><![CDATA[Bộ nguồn 650W bền bỉ, giá hợp lý cho các cấu hình phổ thông dùng RTX 4060 hoặc RTX 4070 SUPER.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK034" Loai="Case" NoiBat="false">
+    <TenLK>Vỏ Case Lian Li O11 Dynamic EVO RGB Full-Tower Black</TenLK>
+    <HangSX>Lian Li</HangSX>
+    <Gia>4390000</Gia>
+    <SoLuongTon>7</SoLuongTon>
+    <BaoHanh>24 tháng</BaoHanh>
+    <ThongSo>Hỗ trợ ATX / Micro-ATX · VGA tối đa 455mm · Hỗ trợ Rad 360mm · Kính đôi vô cực</ThongSo>
+    <HinhAnh>/images/real-parts/case-gaming.jpg</HinhAnh>
+    <MoTa><![CDATA[Không gian siêu rộng lắp vừa mọi dòng card RTX 4090 dài nhất và hệ thống tản nhiệt nước 360mm.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK035" Loai="Case" NoiBat="false">
+    <TenLK>Vỏ Case ASUS Prime AP201 Tempered Glass Micro-ATX Nhỏ Gọn</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>1890000</Gia>
+    <SoLuongTon>13</SoLuongTon>
+    <BaoHanh>24 tháng</BaoHanh>
+    <ThongSo>Chỉ hỗ trợ Micro-ATX · VGA tối đa 338mm · Hỗ trợ Rad 240mm · Lưới thoáng khí</ThongSo>
+    <HinhAnh>/images/real-parts/case-gaming.jpg</HinhAnh>
+    <MoTa><![CDATA[Vỏ case nhỏ gọn tối giản đặt trên bàn làm việc, chuyên dành cho bo mạch chủ chuẩn Micro-ATX.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK036" Loai="Cooler" NoiBat="false">
+    <TenLK>Tản Nhiệt Nước AIO NZXT Kraken Elite 360 RGB Màn Hình LCD</TenLK>
+    <HangSX>NZXT</HangSX>
+    <Gia>6290000</Gia>
+    <SoLuongTon>6</SoLuongTon>
+    <BaoHanh>72 tháng</BaoHanh>
+    <ThongSo>Tản nước Rad 360mm · Hỗ trợ LGA1851/LGA1700/AM5/AM4 · Giải nhiệt tối đa 320W · Màn LCD</ThongSo>
+    <HinhAnh>/images/real-parts/cooler-cpu.jpg</HinhAnh>
+    <MoTa><![CDATA[Tản nhiệt nước 360mm cao cấp giữ nhiệt độ mát lạnh cho cả Core Ultra 9 285K và Ryzen 9 9950X khi full-load.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK037" Loai="Cooler" NoiBat="false">
+    <TenLK>Tản Nhiệt Khí DeepCool AK400 Digital Màn Hình Hiển Thị Nhiệt Độ</TenLK>
+    <HangSX>DeepCool</HangSX>
+    <Gia>890000</Gia>
+    <SoLuongTon>21</SoLuongTon>
+    <BaoHanh>24 tháng</BaoHanh>
+    <ThongSo>Tản khí đơn gọn · Hỗ trợ LGA1851/LGA1700/AM5/AM4 · Giải nhiệt tối đa 150W · Có màn LED</ThongSo>
+    <HinhAnh>/images/real-parts/cooler-cpu.jpg</HinhAnh>
+    <MoTa><![CDATA[Tản nhiệt khí 4 ống đồng gọn gàng tích hợp màn hình báo nhiệt độ CPU trực quan, lý tưởng cho CPU tầm trung TDP từ 65W–135W.]]></MoTa>
+  </LinhKien>
+  <!-- BỔ SUNG THÊM 31 MÃ LINH KIỆN MỚI (LK038 -> LK068) ĐỦ PHÂN KHÚC PHỔ THÔNG ĐẾN WORKSTATION -->
+  <LinhKien MaLK="LK038" Loai="CPU" NoiBat="false">
+    <TenLK>Intel Core i3-12100F (Up to 4.3GHz, 4 Nhân 8 Luồng)</TenLK>
+    <HangSX>Intel</HangSX>
+    <Gia>1990000</Gia>
+    <SoLuongTon>32</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>4 Nhân / 8 Luồng · Boost 4.3 GHz · Socket LGA1700 · Hỗ trợ DDR4/DDR5 · TDP 58W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-intel.jpg</HinhAnh>
+    <MoTa><![CDATA[Vi xử lý tiết kiệm chi phí tốt nhất cho dàn PC học tập, lập trình cơ bản và chiến mượt Liên Minh, Valorant, FC Online.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK039" Loai="CPU" NoiBat="true">
+    <TenLK>Intel Core i5-14600K (Up to 5.3GHz, 14 Nhân 20 Luồng)</TenLK>
+    <HangSX>Intel</HangSX>
+    <Gia>7490000</Gia>
+    <SoLuongTon>16</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>14 Nhân / 20 Luồng · Boost 5.3 GHz · Socket LGA1700 · Hỗ trợ DDR4/DDR5 · TDP 181W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-intel.jpg</HinhAnh>
+    <MoTa><![CDATA[Ông vua phân khúc tầm trung 14 nhân cân bằng hoàn hảo giữa Gaming FPS cao và dựng video Adobe Premiere, After Effects.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK040" Loai="CPU" NoiBat="false">
+    <TenLK>Intel Core i9-14900K (Up to 6.0GHz, 24 Nhân 32 Luồng)</TenLK>
+    <HangSX>Intel</HangSX>
+    <Gia>13890000</Gia>
+    <SoLuongTon>7</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>24 Nhân / 32 Luồng · Boost 6.0 GHz · Socket LGA1700 · Hỗ trợ DDR4/DDR5 · TDP 253W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-intel.jpg</HinhAnh>
+    <MoTa><![CDATA[Xung nhịp đơn nhân chạm ngưỡng 6.0GHz cùng 32 luồng xử lý cực mạnh cho máy trạm kiến trúc và giả lập đa tác vụ.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK041" Loai="CPU" NoiBat="false">
+    <TenLK>AMD Ryzen 5 5600 (Up to 4.4GHz, 6 Nhân 12 Luồng, 35MB Cache)</TenLK>
+    <HangSX>AMD</HangSX>
+    <Gia>2890000</Gia>
+    <SoLuongTon>26</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>6 Nhân / 12 Luồng · Boost 4.4 GHz · 35MB Cache · Socket AM4 · Chuẩn DDR4 · TDP 65W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-amd.jpg</HinhAnh>
+    <MoTa><![CDATA[Hiệu năng chơi game vượt tầm giá dưới 3 triệu đồng nhờ bộ nhớ đệm L3 32MB lớn và mức nhiệt độ cực mát.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK042" Loai="CPU" NoiBat="false">
+    <TenLK>AMD Ryzen 5 7600X (Up to 5.3GHz, 6 Nhân 12 Luồng)</TenLK>
+    <HangSX>AMD</HangSX>
+    <Gia>5390000</Gia>
+    <SoLuongTon>18</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>6 Nhân / 12 Luồng · Boost 5.3 GHz · Socket AM5 · Chuẩn DDR5 · TDP 105W</ThongSo>
+    <HinhAnh>/images/real-parts/cpu-amd.jpg</HinhAnh>
+    <MoTa><![CDATA[Bước khởi đầu hoàn hảo lên nền tảng AMD Socket AM5 và RAM DDR5 tốc độ cao, dễ dàng nâng cấp về lâu dài.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK043" Loai="Mainboard" NoiBat="false">
+    <TenLK>ASUS Prime H610M-K D4 (Socket LGA1700 / DDR4)</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>1850000</Gia>
+    <SoLuongTon>28</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn Micro-ATX · Socket LGA1700 · 2 Khe DDR4 3200MHz · Khe M.2 NVMe · Bền bỉ</ThongSo>
+    <HinhAnh>/images/real-parts/main-b650.jpg</HinhAnh>
+    <MoTa><![CDATA[Bo mạch chủ phổ thông siêu tiết kiệm phối ghép hoàn hảo với Core i3-12100F và Core i5-12400F.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK044" Loai="Mainboard" NoiBat="false">
+    <TenLK>GIGABYTE B650M Gaming X AX WiFi DDR5</TenLK>
+    <HangSX>GIGABYTE</HangSX>
+    <Gia>4290000</Gia>
+    <SoLuongTon>17</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn Micro-ATX · Socket AM5 · 4 Khe DDR5 6400+ · 2 Khe M.2 Gen4 · Wi-Fi 6E</ThongSo>
+    <HinhAnh>/images/real-parts/main-b650.jpg</HinhAnh>
+    <MoTa><![CDATA[Bo mạch chủ B650 kích thước gọn Micro-ATX tích hợp sẵn Wi-Fi 6E, tối ưu ngân sách cho dàn máy AMD Ryzen 7000/9000.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK045" Loai="Mainboard" NoiBat="false">
+    <TenLK>ASUS ROG Crosshair X870E Hero WiFi 7 DDR5</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>16990000</Gia>
+    <SoLuongTon>4</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn ATX · Socket AM5 · 4 Khe DDR5 8200+ · Dual USB4 · Wi-Fi 7 · PCIe 5.0</ThongSo>
+    <HinhAnh>/images/real-parts/main-z890.jpg</HinhAnh>
+    <MoTa><![CDATA[Tuyệt tác bo mạch chủ đầu bảng dành cho Ryzen 9 9950X và Ryzen 7 9800X3D với dàn VRM 18+2+2 pha cấp nguồn siêu sạch.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK046" Loai="Mainboard" NoiBat="false">
+    <TenLK>GIGABYTE B450M DS3H V2 (Socket AM4 / DDR4)</TenLK>
+    <HangSX>GIGABYTE</HangSX>
+    <Gia>1690000</Gia>
+    <SoLuongTon>24</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn Micro-ATX · Socket AM4 · 4 Khe DDR4 3600MHz · Khe M.2 PCIe · HDMI/DVI</ThongSo>
+    <HinhAnh>/images/real-parts/main-b650.jpg</HinhAnh>
+    <MoTa><![CDATA[Bo mạch chủ quốc dân giá dưới 1,7 triệu đồng có sẵn 4 khe RAM DDR4 nâng cấp thoải mái cho Ryzen 5 5600.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK047" Loai="VGA" NoiBat="false">
+    <TenLK>MSI GeForce RTX 3050 Ventus 2X XS 6GB GDDR6</TenLK>
+    <HangSX>MSI</HangSX>
+    <Gia>4690000</Gia>
+    <SoLuongTon>22</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>6GB GDDR6 · 2304 Nhân CUDA · Dài 189mm · TDP 70W · Nguồn đề xuất 450W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4070.jpg</HinhAnh>
+    <MoTa><![CDATA[Card đồ họa RTX giá mềm hỗ trợ DLSS và NVENC, tiêu thụ chỉ 70W điện năng phù hợp cho mọi bộ nguồn phổ thông.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK048" Loai="VGA" NoiBat="true">
+    <TenLK>ASUS Dual GeForce RTX 4060 Ti OC Edition 8GB GDDR6</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>10990000</Gia>
+    <SoLuongTon>15</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>8GB GDDR6 · 4352 Nhân CUDA · Dài 227mm · TDP 160W · Nguồn đề xuất 550W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4070.jpg</HinhAnh>
+    <MoTa><![CDATA[Hiệu năng vượt trội ở độ phân giải Full HD Max Settings và 2K Esports với quạt Axial-tech êm ái, ngắn gọn.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK049" Loai="VGA" NoiBat="false">
+    <TenLK>GIGABYTE GeForce RTX 4060 Ti Aero OC 16GB GDDR6</TenLK>
+    <HangSX>GIGABYTE</HangSX>
+    <Gia>13490000</Gia>
+    <SoLuongTon>9</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>16GB GDDR6 · 4352 Nhân CUDA · Dài 281mm · TDP 165W · Nguồn đề xuất 600W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4080.jpg</HinhAnh>
+    <MoTa><![CDATA[Phiên bản 16GB VRAM tông trắng bạc sang trọng, đặc biệt lý tưởng để chạy Stable Diffusion, LLM AI cục bộ và dựng cảnh 3D nặng.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK050" Loai="VGA" NoiBat="false">
+    <TenLK>ASUS Dual Radeon RX 7600 V2 OC Edition 8GB GDDR6</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>7190000</Gia>
+    <SoLuongTon>14</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>8GB GDDR6 · Kiến trúc RDNA 3 · Dài 245mm · TDP 165W · Nguồn đề xuất 550W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4070.jpg</HinhAnh>
+    <MoTa><![CDATA[Card đồ họa thuần hiệu năng trên giá cực cao ở phân khúc 7 triệu đồng, chiến tốt các tựa game AAA ở 1080p High-Ultra.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK051" Loai="VGA" NoiBat="false">
+    <TenLK>SAPPHIRE NITRO+ AMD Radeon RX 7800 XT 16GB GDDR6</TenLK>
+    <HangSX>SAPPHIRE</HangSX>
+    <Gia>14790000</Gia>
+    <SoLuongTon>8</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>16GB GDDR6 · Bus 256-bit · Dài 320mm · TDP 263W · Nguồn đề xuất 700W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4080.jpg</HinhAnh>
+    <MoTa><![CDATA[Chiến binh 2K Ultra 16GB VRAM với tản nhiệt Tri-X trứ danh từ Sapphire và dải đèn ARGB tinh tế dọc thân card.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK052" Loai="VGA" NoiBat="false">
+    <TenLK>ASUS TUF Gaming Radeon RX 7900 XTX OC 24GB GDDR6</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>27990000</Gia>
+    <SoLuongTon>5</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>24GB GDDR6 · Bus 384-bit · Dài 353mm · TDP 355W · Nguồn đề xuất 850W</ThongSo>
+    <HinhAnh>/images/real-parts/vga-rtx4080.jpg</HinhAnh>
+    <MoTa><![CDATA[Dung lượng bộ nhớ đồ họa khổng lồ 24GB GDDR6 băng thông 384-bit chinh phục mọi tựa game 4K Native không cần nén khung hình.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK053" Loai="RAM" NoiBat="false">
+    <TenLK>Kingston Fury Beast 8GB (1x8GB) DDR4 3200MHz</TenLK>
+    <HangSX>Kingston</HangSX>
+    <Gia>590000</Gia>
+    <SoLuongTon>40</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn DDR4 · Dung lượng 8GB (1x8GB) · Bus 3200MHz · Độ trễ CL16 · Tản nhôm đen</ThongSo>
+    <HinhAnh>/images/real-parts/ram-trident.jpg</HinhAnh>
+    <MoTa><![CDATA[Thanh RAM lẻ 8GB DDR4 chính hãng dễ dàng lắp đơn cho máy văn phòng hoặc nâng cấp thêm khe trống sẵn có.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK054" Loai="RAM" NoiBat="false">
+    <TenLK>G.Skill Ripjaws V 32GB (2x16GB) DDR4 3600MHz</TenLK>
+    <HangSX>G.Skill</HangSX>
+    <Gia>1890000</Gia>
+    <SoLuongTon>22</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn DDR4 · Dung lượng 32GB (2x16GB) · Bus 3600MHz · Độ trễ CL18 · XMP 2.0</ThongSo>
+    <HinhAnh>/images/real-parts/ram-trident.jpg</HinhAnh>
+    <MoTa><![CDATA[Kit RAM 32GB DDR4 không LED tập trung tối đa vào hiệu năng thuần và mức giá dưới 2 triệu đồng cực hời.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK055" Loai="RAM" NoiBat="false">
+    <TenLK>TeamGroup T-Force Delta RGB 32GB (2x16GB) DDR5 6000MHz CL30</TenLK>
+    <HangSX>TeamGroup</HangSX>
+    <Gia>3190000</Gia>
+    <SoLuongTon>19</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn DDR5 · Dung lượng 32GB (2x16GB) · Bus 6000MHz · Độ trễ CL30 · LED RGB 120°</ThongSo>
+    <HinhAnh>/images/real-parts/ram-dominator.jpg</HinhAnh>
+    <MoTa><![CDATA[Điểm ngọt hiệu năng Bus 6000MHz CL30 với mức giá cực tốt cho cả nền tảng AMD EXPO lẫn Intel XMP 3.0.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK056" Loai="RAM" NoiBat="false">
+    <TenLK>Corsair Vengeance 96GB (2x48GB) DDR5 6000MHz Workstation</TenLK>
+    <HangSX>Corsair</HangSX>
+    <Gia>9490000</Gia>
+    <SoLuongTon>6</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Chuẩn DDR5 · Dung lượng 96GB (2x48GB) · Bus 6000MHz · Máy trạm AI, Docker &amp; VFX</ThongSo>
+    <HinhAnh>/images/real-parts/ram-dominator.jpg</HinhAnh>
+    <MoTa><![CDATA[Bộ nhớ dung lượng siêu lớn 96GB trên 2 thanh duy nhất, giữ xung nhịp ổn định 6000MHz cho kỹ sư AI và dựng đại cảnh 3D.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK057" Loai="SSD" NoiBat="false">
+    <TenLK>SSD Lexar NM620 256GB M.2 NVMe PCIe Gen3 x4</TenLK>
+    <HangSX>Lexar</HangSX>
+    <Gia>650000</Gia>
+    <SoLuongTon>35</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Dung lượng 256GB · Chuẩn M.2 NVMe · Đọc 3300 MB/s · Ghi 1300 MB/s · Tiết kiệm</ThongSo>
+    <HinhAnh>/images/real-parts/ssd-990pro.jpg</HinhAnh>
+    <MoTa><![CDATA[Ổ cứng khởi động Windows 11 siêu tốc cho cấu hình PC văn phòng, kế toán và học tập trực tuyến.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK058" Loai="SSD" NoiBat="false">
+    <TenLK>SSD Crucial P3 Plus 1TB M.2 NVMe PCIe Gen4 x4</TenLK>
+    <HangSX>Crucial</HangSX>
+    <Gia>1690000</Gia>
+    <SoLuongTon>27</SoLuongTon>
+    <BaoHanh>36 tháng</BaoHanh>
+    <ThongSo>Dung lượng 1TB · Chuẩn M.2 NVMe Gen4 · Đọc 5000 MB/s · Ghi 3600 MB/s · Chip Micron</ThongSo>
+    <HinhAnh>/images/real-parts/ssd-990pro.jpg</HinhAnh>
+    <MoTa><![CDATA[Ổ cứng 1TB chuẩn Gen4 sử dụng chip nhớ Micron chính hãng Mỹ, dung lượng thoải mái cài đặt hàng chục tựa game lớn.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK059" Loai="SSD" NoiBat="false">
+    <TenLK>SSD Kingston KC3000 2TB M.2 NVMe PCIe Gen4 x4</TenLK>
+    <HangSX>Kingston</HangSX>
+    <Gia>3890000</Gia>
+    <SoLuongTon>15</SoLuongTon>
+    <BaoHanh>60 tháng</BaoHanh>
+    <ThongSo>Dung lượng 2TB · Chuẩn M.2 NVMe Gen4 · Đọc 7000 MB/s · Ghi 7000 MB/s · Tản Graphene</ThongSo>
+    <HinhAnh>/images/real-parts/ssd-990pro.jpg</HinhAnh>
+    <MoTa><![CDATA[Tốc độ đọc ghi đối xứng 7.000 MB/s kèm bộ đệm DRAM rời và lá tản nhiệt nhôm Graphene siêu mỏng.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK060" Loai="SSD" NoiBat="false">
+    <TenLK>SSD Samsung 990 PRO 4TB M.2 NVMe PCIe Gen4 x4</TenLK>
+    <HangSX>Samsung</HangSX>
+    <Gia>8990000</Gia>
+    <SoLuongTon>6</SoLuongTon>
+    <BaoHanh>60 tháng</BaoHanh>
+    <ThongSo>Dung lượng 4TB · Chuẩn M.2 NVMe Gen4 · Đọc 7450 MB/s · Ghi 6900 MB/s · Lưu trữ 8K</ThongSo>
+    <HinhAnh>/images/real-parts/ssd-990pro.jpg</HinhAnh>
+    <MoTa><![CDATA[Không gian lưu trữ khổng lồ 4TB tốc độ cao nhất phân khúc PCIe 4.0 dành cho Studio quay dựng phim chuyên nghiệp.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK061" Loai="PSU" NoiBat="false">
+    <TenLK>Nguồn MSI MAG A550BN 550W 80 Plus Bronze</TenLK>
+    <HangSX>MSI</HangSX>
+    <Gia>1090000</Gia>
+    <SoLuongTon>30</SoLuongTon>
+    <BaoHanh>60 tháng</BaoHanh>
+    <ThongSo>Công suất 550W · Chuẩn 80 Plus Bronze · Mạch DC-to-DC · Bảo hành 5 năm</ThongSo>
+    <HinhAnh>/images/real-parts/psu-seasonic.jpg</HinhAnh>
+    <MoTa><![CDATA[Bộ nguồn 550W công suất thực mạch DC-to-DC cực kỳ ổn định cho dàn PC phổ thông dùng RTX 3050, RTX 4060 hay RX 7600.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK062" Loai="PSU" NoiBat="false">
+    <TenLK>Nguồn ASUS TUF Gaming 850W 80 Plus Gold ATX 3.0</TenLK>
+    <HangSX>ASUS</HangSX>
+    <Gia>3590000</Gia>
+    <SoLuongTon>12</SoLuongTon>
+    <BaoHanh>120 tháng</BaoHanh>
+    <ThongSo>Công suất 850W · Chuẩn 80 Plus Gold · Full Modular · Phủ chống ẩm PCB · BH 10 năm</ThongSo>
+    <HinhAnh>/images/real-parts/psu-seasonic.jpg</HinhAnh>
+    <MoTa><![CDATA[Linh kiện cuộn cảm và tụ điện chuẩn quân đội phủ lớp bảo vệ chống ẩm, bảo hành chính hãng lên tới 10 năm.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK063" Loai="PSU" NoiBat="false">
+    <TenLK>Nguồn Corsair HX1200i 1200W 80 Plus Platinum ATX 3.1</TenLK>
+    <HangSX>Corsair</HangSX>
+    <Gia>7490000</Gia>
+    <SoLuongTon>5</SoLuongTon>
+    <BaoHanh>120 tháng</BaoHanh>
+    <ThongSo>Công suất 1200W · Chuẩn 80 Plus Platinum · Full Digital · Dual 12V-2x6 PCIe 5.1</ThongSo>
+    <HinhAnh>/images/real-parts/psu-seasonic.jpg</HinhAnh>
+    <MoTa><![CDATA[Bộ nguồn kỹ thuật số 1200W hiệu suất Platinum trên 92% dành cho siêu máy trạm chạy Core i9 / Ryzen 9 kết hợp RTX 4090.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK064" Loai="Case" NoiBat="false">
+    <TenLK>Vỏ Case Xigmatek Gaming X 3FX Mid-Tower (Kèm 3 Quạt LED)</TenLK>
+    <HangSX>Xigmatek</HangSX>
+    <Gia>850000</Gia>
+    <SoLuongTon>28</SoLuongTon>
+    <BaoHanh>12 tháng</BaoHanh>
+    <ThongSo>Hỗ trợ ATX / Micro-ATX · VGA tối đa 320mm · Hỗ trợ Rad 240mm · Kèm sẵn 3 quạt</ThongSo>
+    <HinhAnh>/images/real-parts/case-gaming.jpg</HinhAnh>
+    <MoTa><![CDATA[Vỏ thùng máy mặt lưới thoáng mát tặng kèm sẵn 3 quạt LED và vách kính cường lực, tối ưu ngân sách cho dàn PC dưới 20 triệu.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK065" Loai="Case" NoiBat="false">
+    <TenLK>Vỏ Case Corsair 4000D Airflow Tempered Glass Mid-Tower</TenLK>
+    <HangSX>Corsair</HangSX>
+    <Gia>2290000</Gia>
+    <SoLuongTon>14</SoLuongTon>
+    <BaoHanh>24 tháng</BaoHanh>
+    <ThongSo>Hỗ trợ ATX / Micro-ATX · VGA tối đa 360mm · Hỗ trợ Rad 360mm · Khay đi dây RapidRoute</ThongSo>
+    <HinhAnh>/images/real-parts/case-gaming.jpg</HinhAnh>
+    <MoTa><![CDATA[Mẫu vỏ case đối lưu khí tốt nhất tầm giá 2 triệu đồng với thép dày chắc chắn và rãnh giấu dây RapidRoute cực gọn.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK066" Loai="Case" NoiBat="false">
+    <TenLK>Vỏ Case DeepCool CH370 Micro-ATX Kính Cường Lực Có Giá Đỡ VGA</TenLK>
+    <HangSX>DeepCool</HangSX>
+    <Gia>1190000</Gia>
+    <SoLuongTon>19</SoLuongTon>
+    <BaoHanh>12 tháng</BaoHanh>
+    <ThongSo>Chỉ hỗ trợ Micro-ATX · VGA tối đa 320mm · Hỗ trợ Rad 240mm · Giá đỡ tai nghe &amp; VGA</ThongSo>
+    <HinhAnh>/images/real-parts/case-gaming.jpg</HinhAnh>
+    <MoTa><![CDATA[Thiết kế gọn đẹp cho bo mạch chủ Micro-ATX, tích hợp sẵn thanh chống xệ VGA và móc treo tai nghe tiện lợi.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK067" Loai="Cooler" NoiBat="true">
+    <TenLK>Tản Nhiệt Khí Thermalright Peerless Assassin 120 SE ARGB</TenLK>
+    <HangSX>Thermalright</HangSX>
+    <Gia>950000</Gia>
+    <SoLuongTon>25</SoLuongTon>
+    <BaoHanh>24 tháng</BaoHanh>
+    <ThongSo>Tản khí tháp đôi · Hỗ trợ LGA1851/LGA1700/AM5/AM4 · Giải nhiệt tối đa 220W · 6 Ống đồng</ThongSo>
+    <HinhAnh>/images/real-parts/cooler-cpu.jpg</HinhAnh>
+    <MoTa><![CDATA[Huyền thoại hiệu năng trên giá dưới 1 triệu đồng với thiết kế tháp đôi 6 ống đồng cân mượt cả Core i5-14600K lẫn Ryzen 7 9800X3D.]]></MoTa>
+  </LinhKien>
+  <LinhKien MaLK="LK068" Loai="Cooler" NoiBat="false">
+    <TenLK>Tản Nhiệt Nước AIO DeepCool LT520 240mm ARGB Gương Vô Cực</TenLK>
+    <HangSX>DeepCool</HangSX>
+    <Gia>2190000</Gia>
+    <SoLuongTon>13</SoLuongTon>
+    <BaoHanh>60 tháng</BaoHanh>
+    <ThongSo>Tản nước Rad 240mm · Hỗ trợ LGA1851/LGA1700/AM5/AM4 · Giải nhiệt tối đa 260W · Bơm Gen4</ThongSo>
+    <HinhAnh>/images/real-parts/cooler-cpu.jpg</HinhAnh>
+    <MoTa><![CDATA[Tản nhiệt nước 240mm lắp vừa mọi loại vỏ case kể cả Micro-ATX nhỏ gọn, block gương vô cực 3D sang trọng.]]></MoTa>
+  </LinhKien>
+</CuaHangPC>

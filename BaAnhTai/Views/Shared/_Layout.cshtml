@@ -1,0 +1,304 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    var isLoggedIn = Context.Session.IsLoggedIn();
+    var currentRole = Context.Session.GetCurrentRole();
+    var currentName = Context.Session.GetCurrentFullName();
+    var cartCount = isLoggedIn ? Context.Session.GetCartTotalQuantity() : 0;
+    var compareCount = Context.Session.GetCompareIds().Count;
+}
+<!DOCTYPE html>
+<html lang="vi" data-tech-theme="cyber-cyan">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>@(ViewData["Title"] ?? "Ba Anh Tài Tech — Linh Kiện PC & Build Cấu Hình Chính Hãng")</title>
+    <meta name="description" content="Hệ thống phân phối Linh kiện PC chính hãng, Xây dựng cấu hình tự động kiểm tra tương thích & Tư vấn AI." />
+    <link rel="alternate" type="application/rss+xml" title="Ba Anh Tài Tech - Linh Kiện Mới RSS 2.0" href="/rss/san-pham-moi.xml" />
+    <script>
+        document.documentElement.className += " js";
+        try {
+            var savedTheme = localStorage.getItem("ba_anh_tai_theme");
+            if (savedTheme) document.documentElement.setAttribute("data-tech-theme", savedTheme);
+            if (localStorage.getItem("ba_anh_tai_font_lg") === "1") document.documentElement.setAttribute("data-font-scale", "lg");
+            window.__pause3DMotion = localStorage.getItem("ba_anh_tai_pause_3d") === "1";
+            window.__disableSpray = localStorage.getItem("ba_anh_tai_no_spray") === "1";
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="~/css/sylva-store.css" asp-append-version="true" />
+</head>
+<body data-user-role="@currentRole">
+    <canvas id="tech-bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Thanh tiêu đề kính trung tâm gọn gàng, căn giữa chuẩn không tràn xuống -->
+    <div class="dock-wrap">
+        <nav class="dock par-dock" style="--pd:5" data-spec aria-label="Điều hướng cửa hàng">
+            <a class="dock-item dock-mark" data-dock data-spec data-burst href="/" style="--d:100ms" title="Trang chủ Ba Anh Tài Tech">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="5" width="14" height="14" rx="3" />
+                    <rect x="9" y="9" width="6" height="6" rx="1" />
+                    <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+                </svg>
+            </a>
+
+            <a class="dock-item @(currentController == "Products" ? "is-active" : "")" data-dock data-spec data-burst href="/Products" style="--d:140ms">
+                <span class="glyph" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2" /><path d="M6 6h4v4H6z" /></svg>
+                </span>
+                <span>Linh Kiện</span>
+            </a>
+
+            <a class="dock-item @(currentController == "Builder" ? "is-active" : "")" data-dock data-spec data-burst
+               href="/Builder" @(isLoggedIn ? "" : "data-require-login=/Builder") style="--d:175ms">
+                <span class="glyph" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><path d="M2.5 4.5L8 2l5.5 2.5L8 7 2.5 4.5z" /><path d="M2.5 8L8 10.5 13.5 8" /><path d="M2.5 11.5L8 14l5.5-2.5" /></svg>
+                </span>
+                <span>Build PC</span>
+            </a>
+
+            <a class="dock-item @(currentController == "Compare" ? "is-active" : "")" data-dock data-spec data-burst href="/Compare" style="--d:210ms">
+                <span class="glyph" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><path d="M3 3v10M13 3v10M6 6h4M6 10h4" /></svg>
+                </span>
+                <span>So Sánh</span>
+                <span class="dock-cart-badge" data-compare-badge>@compareCount</span>
+            </a>
+
+            <a class="dock-item @(currentController == "Deals" ? "is-active" : "")" data-dock data-spec data-burst href="/Deals" style="--d:245ms">
+                <span class="glyph" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><path d="M2.5 6.5h11v7h-11z" /><path d="M8 6.5v7M2 4.5h12v2H2z" /></svg>
+                </span>
+                <span>Ưu Đãi</span>
+            </a>
+
+            <a class="dock-item @(currentController == "Orders" ? "is-active" : "")" data-dock data-spec data-burst href="/Orders/Track" style="--d:280ms">
+                <span class="glyph" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><circle cx="7.2" cy="7.2" r="4.3" /><path d="m10.5 10.5 3 3" /></svg>
+                </span>
+                <span>Tra Cứu BH</span>
+            </a>
+
+            @if (!isLoggedIn)
+            {
+                <a class="dock-item dock-item--enter @(currentController == "Account" ? "is-active" : "")"
+                   data-dock data-spec data-burst data-open-auth-modal href="/Account/Login" style="--d:320ms">
+                    <span class="glyph" aria-hidden="true">
+                        <svg viewBox="0 0 16 16"><circle cx="8" cy="5.2" r="2.5" /><path d="M3.2 13.5c.7-2.4 2.5-3.8 4.8-3.8s4.1 1.4 4.8 3.8" /></svg>
+                    </span>
+                    <span>Đăng Nhập</span>
+                </a>
+            }
+            else
+            {
+                @if (currentRole == "STAFF" || currentRole == "MAIN")
+                {
+                    <a class="dock-item @(currentController == "Staff" ? "is-active" : "")" data-dock data-spec data-burst href="/Staff" style="--d:310ms">
+                        <span class="glyph" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="9" rx="1.5" /><path d="M5.5 7h5M5.5 9.8h3" /></svg>
+                        </span>
+                        <span>Nhân Viên</span>
+                    </a>
+                }
+
+                @if (currentRole == "MAIN")
+                {
+                    <a class="dock-item @(currentController == "Admin" ? "is-active" : "")" data-dock data-spec data-burst href="/Admin" style="--d:330ms">
+                        <span class="glyph" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M8 2l5 2.2v3.8c0 3.1-2.1 5.3-5 6-2.9-.7-5-2.9-5-6V4.2L8 2z" /></svg>
+                        </span>
+                        <span>Quản Trị</span>
+                    </a>
+                }
+
+                <a class="dock-item @(currentController == "Customer" ? "is-active" : "")" data-dock data-spec data-burst href="/Customer" style="--d:350ms" title="Hồ sơ cá nhân (@currentName)">
+                    <span class="glyph" aria-hidden="true">
+                        <svg viewBox="0 0 16 16"><circle cx="8" cy="5.2" r="2.5" /><path d="M3.2 13.5c.7-2.4 2.5-3.8 4.8-3.8s4.1 1.4 4.8 3.8" /></svg>
+                    </span>
+                    <span>Hồ Sơ</span>
+                </a>
+
+                <form method="post" action="/Account/Logout" style="display:inline-flex;margin:0;">
+                    <button type="submit" class="dock-item dock-item--enter" data-dock data-spec style="--d:370ms" title="Đăng xuất (@currentName)">
+                        <span class="glyph" aria-hidden="true">
+                            <svg viewBox="0 0 16 16"><path d="M6.5 2.5h-3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3" /><path d="M10.5 5.2 13.5 8l-3 2.8" /><path d="M6 8h7.2" /></svg>
+                        </span>
+                        <span>Thoát</span>
+                    </button>
+                </form>
+            }
+        </nav>
+    </div>
+
+    <!-- Cụm nút Icon Giỏ Hàng Nhỏ Gọn (Số nhỏ màu đỏ) & Cài Đặt Tổng Hợp ở góc trên phải -->
+    <div class="corner-utility-cluster">
+        <a class="corner-btn corner-btn--icon corner-btn--cart-icon @(currentController == "Cart" ? "is-active" : "")"
+           href="/Cart" data-require-login="/Cart" aria-label="Giỏ hàng của bạn" title="Giỏ hàng của bạn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h2.2l1.8 9.2h9.6L19 7H6.2" />
+                <circle cx="9" cy="18.2" r="1.6" />
+                <circle cx="16" cy="18.2" r="1.6" />
+            </svg>
+            <span class="corner-cart-red-badge" data-cart-badge>@cartCount</span>
+        </a>
+
+        <button type="button" class="corner-btn corner-btn--icon" id="btn-open-settings" aria-label="Cài đặt hiển thị & hiệu ứng" title="Cài đặt hệ thống">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.2" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+        </button>
+
+        <!-- Bảng Cài Đặt Chung Cho Tất Cả -->
+        <div class="settings-popover" id="global-settings-popover" role="dialog" aria-label="Cài đặt giao diện và hiệu ứng">
+            <div class="settings-popover__title">
+                <span>Cài Đặt Hệ Thống</span>
+                <button type="button" id="btn-close-settings" style="background:none;border:0;color:var(--ink-soft);cursor:pointer;font-size:16px;">&#10005;</button>
+            </div>
+
+            <div class="settings-group">
+                <span class="settings-group__label">Chủ đề ánh sáng 3D</span>
+                <div class="theme-swatch-grid">
+                    <button type="button" class="theme-swatch-btn" data-set-theme="cyber-cyan">
+                        <span class="theme-swatch-dot" style="background:#00e5ff;"></span>
+                        <span>Cyan</span>
+                    </button>
+                    <button type="button" class="theme-swatch-btn" data-set-theme="holo-violet">
+                        <span class="theme-swatch-dot" style="background:#c084fc;"></span>
+                        <span>Violet</span>
+                    </button>
+                    <button type="button" class="theme-swatch-btn" data-set-theme="emerald-tech">
+                        <span class="theme-swatch-dot" style="background:#10b981;"></span>
+                        <span>Emerald</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <span class="settings-group__label">Hiển thị &amp; Hiệu năng</span>
+                <div class="settings-row">
+                    <span>Chuyển động nền 3D</span>
+                    <button type="button" class="switch-toggle is-on" id="toggle-3d-motion" aria-label="Bật tắt chuyển động 3D"></button>
+                </div>
+                <div class="settings-row">
+                    <span>Hạt sáng trỏ chuột</span>
+                    <button type="button" class="switch-toggle is-on" id="toggle-cursor-spray" aria-label="Bật tắt hạt sáng chuột"></button>
+                </div>
+                <div class="settings-row">
+                    <span>Cỡ chữ lớn dễ đọc</span>
+                    <button type="button" class="switch-toggle" id="toggle-font-lg" aria-label="Bật tắt cỡ chữ lớn"></button>
+                </div>
+            </div>
+
+            <div class="settings-group" style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
+                <a href="/News" class="cat-pill" style="font-size:12px;padding:6px 11px;">Bản Tin</a>
+                <a href="/rss/san-pham-moi.xml" target="_blank" class="cat-pill" style="font-size:12px;padding:6px 11px;">RSS 2.0</a>
+                <a href="/api/xml/products" target="_blank" class="cat-pill" style="font-size:12px;padding:6px 11px;">XML API</a>
+            </div>
+        </div>
+    </div>
+
+    @RenderBody()
+
+    <partial name="_StoreFooterPartial" />
+
+    <!-- Cụm Icon Hỗ Trợ Khách Hàng (Zalo, SMS, Messenger, Gọi 0853094839) & Icon Trợ Lý AI Làm Mờ Góc Dưới Phải -->
+    <div class="floating-assist-dock" id="floating-assist-dock">
+        @if (currentRole != "STAFF" && currentRole != "MAIN" && currentController != "Admin" && currentController != "Staff")
+        {
+            <a href="tel:0853094839" class="assist-icon-btn assist-icon-btn--phone" title="Gọi nhân viên hỗ trợ: 0853 094 839" aria-label="Gọi 0853 094 839">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+            </a>
+
+            <a href="sms:0853094839?body=Xin%20chao%20Ba%20Anh%20Tai%20Tech,%20toi%20can%20nhan%20vien%20ho%20tro" class="assist-icon-btn assist-icon-btn--sms" title="Nhắn tin SMS hỗ trợ: 0853 094 839" aria-label="Nhắn SMS 0853 094 839">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    <path d="M8 10h8M8 13h5" />
+                </svg>
+            </a>
+
+            <a href="https://m.me/baanhtaitech" target="_blank" rel="noopener" class="assist-icon-btn assist-icon-btn--messenger" title="Chat Facebook Messenger với nhân viên" aria-label="Chat Messenger">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.15 2 11.26c0 2.91 1.45 5.5 3.72 7.2V22l3.4-1.87c.91.25 1.88.39 2.88.39 5.52 0 10-4.15 10-9.26S17.52 2 12 2z" />
+                    <path d="m7.5 13.2 3.1-3.3 2.3 2.3 3.5-3.3" />
+                </svg>
+            </a>
+
+            <a href="https://zalo.me/0853094839" target="_blank" rel="noopener" class="assist-icon-btn assist-icon-btn--zalo" title="Chat Zalo nhân viên: 0853 094 839" aria-label="Chat Zalo 0853 094 839">
+                <span>Zalo</span>
+            </a>
+        }
+
+        <button type="button" class="ai-chat-fab" id="ai-chat-fab" title="Trợ lý AI Tư vấn PC (Bấm để mở hoặc kéo để di chuyển)" aria-label="Trợ lý AI Tư vấn PC">
+            <span class="ai-chat-fab__logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <rect x="4" y="8" width="16" height="11" rx="4" />
+                    <path d="M12 3v5M9 3h6" />
+                    <circle cx="9.2" cy="13" r="1.2" />
+                    <circle cx="14.8" cy="13" r="1.2" />
+                    <path d="M9.5 16.2h5M2 12v3M22 12v3" />
+                </svg>
+            </span>
+            <span class="ai-chat-fab__dot"></span>
+        </button>
+    </div>
+
+    <div class="ai-chat-panel" id="ai-chat-panel" role="dialog" aria-label="Trợ lý AI Tư vấn cấu hình PC">
+        <div class="ai-chat-header" id="ai-chat-drag-header" title="Kéo thanh tiêu đề để di chuyển khung chat">
+            <div class="ai-chat-header__info">
+                <div class="ai-chat-header__avatar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4" y="8" width="16" height="11" rx="4" />
+                        <path d="M12 3v5M9 3h6" />
+                        <circle cx="9.2" cy="13" r="1.2" />
+                        <circle cx="14.8" cy="13" r="1.2" />
+                        <path d="M9.5 16.2h5M2 12v3M22 12v3" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="ai-chat-header__title">Trợ Lý AI Ba Anh Tài</div>
+                    <div class="ai-chat-header__sub">● Đang trực tuyến · Kho thực tế</div>
+                </div>
+            </div>
+            <button type="button" id="ai-chat-close" style="background:none;border:0;color:var(--ink-soft);cursor:pointer;font-size:18px;padding:4px;">&#10005;</button>
+        </div>
+
+        <div class="ai-chat-quick-chips">
+            <button type="button" class="ai-quick-chip" data-ai-prompt="Tư vấn dàn PC Gaming 2K tầm 25 triệu còn hàng">Gaming 2K ~25Tr</button>
+            <button type="button" class="ai-quick-chip" data-ai-prompt="Build máy đồ họa 3D Render tầm 40 triệu">Đồ họa 3D ~40Tr</button>
+            <button type="button" class="ai-quick-chip" data-ai-prompt="Cấu hình PC văn phòng lập trình tiết kiệm điện">Lập trình / Văn phòng</button>
+            <button type="button" class="ai-quick-chip" data-ai-prompt="So sánh Ryzen 7 9800X3D và Core Ultra 7 265K">9800X3D vs 265K</button>
+        </div>
+
+        <div class="ai-chat-messages" id="ai-chat-messages">
+            <div class="ai-msg ai-msg--bot">
+                Xin chào! Mình là <strong>AI Kỹ Thuật Ba Anh Tài</strong>. Bạn cần build PC theo ngân sách bao nhiêu, chơi game gì hay nâng cấp máy cũ? Mình sẽ lọc đúng linh kiện đang sẵn kho cho bạn!
+            </div>
+        </div>
+
+        <form class="ai-chat-input-bar" id="ai-chat-form">
+            <input type="text" id="ai-chat-input" placeholder="Nhập ngân sách, nhu cầu game/đồ họa..." autocomplete="off" />
+            <button type="submit" id="ai-chat-send" aria-label="Gửi tin nhắn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 2 11 13" /><path d="m22 2-7 20-4-9-9-4 20-7z" />
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    @if (!isLoggedIn)
+    {
+        ViewData["IsAuthModal"] = true;
+        <div class="auth-modal-backdrop" id="global-auth-modal" role="dialog" aria-modal="true" aria-label="Đăng nhập hoặc Đăng ký tài khoản">
+            <div class="auth-modal-card" data-spec>
+                <partial name="_AuthCardPartial" />
+            </div>
+        </div>
+    }
+
+    <script src="/landing-pages/inner-green-assets/three.min.js"></script>
+    <script src="~/js/sylva-3d-engine.js" asp-append-version="true"></script>
+    <script src="~/js/xml-dom-pcbuilder.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

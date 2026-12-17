@@ -1,0 +1,47 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="NhanVien" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="NhanVien">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaNV" type="xs:string" minOccurs="0" />
+                <xs:element name="HoTen" type="xs:string" minOccurs="0" />
+                <xs:element name="GioiTinh" type="xs:string" minOccurs="0" />
+                <xs:element name="DiaChi" type="xs:string" minOccurs="0" />
+                <xs:element name="SDTNV" type="xs:string" minOccurs="0" />
+                <xs:element name="ChucVu" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <NhanVien>
+    <MaNV>NV001</MaNV>
+    <HoTen>Nguyễn Nhuận Trị</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+    <SDTNV>0853094839</SDTNV>
+    <ChucVu>Quản lý cửa hàng</ChucVu>
+  </NhanVien>
+  <NhanVien>
+    <MaNV>NV002</MaNV>
+    <HoTen>Phan Minh Anh Tuấn</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <DiaChi>125 Nguyễn Văn Linh, Thanh Khê, ĐN</DiaChi>
+    <SDTNV>0905123456</SDTNV>
+    <ChucVu>Nhân viên bán hàng</ChucVu>
+  </NhanVien>
+  <NhanVien>
+    <MaNV>NV003</MaNV>
+    <HoTen>Nguyễn Tiến Hoàng</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <DiaChi>62 Ngô Quyền, Sơn Trà, Đà Nẵng</DiaChi>
+    <SDTNV>0935654321</SDTNV>
+    <ChucVu>Nhân viên kỹ thuật &amp; Kho</ChucVu>
+  </NhanVien>
+</NewDataSet>

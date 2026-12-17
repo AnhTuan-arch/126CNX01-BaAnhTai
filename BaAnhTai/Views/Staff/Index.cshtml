@@ -1,0 +1,138 @@
+@model BaAnhTai.Models.StaffPortalViewModel
+@{
+    ViewData["Title"] = "Cổng Nghiệp Vụ Nhân Viên — Ba Anh Tài Tech";
+}
+
+<div class="subpage-world">
+    <div class="container-xl">
+        <div class="page-hero-banner" data-spec>
+            <div>
+                <p class="eyebrow">Không Gian Làm Việc Nhân Viên · @Model.StaffAccount.FullName</p>
+                <h1 class="section-title">Điều Phối Đơn Online, Cảnh Báo Tồn Kho &amp; Bảo Hành</h1>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="/Orders/Track" class="btn-pill btn-pill--ghost">Tra cứu Serial BH</a>
+                @if (Model.StaffAccount.Role == "MAIN")
+                {
+                    <a href="/Admin" class="btn-pill btn-pill--primary">Tới Quản Trị Chính &#8594;</a>
+                }
+            </div>
+        </div>
+
+        @if (TempData["ToastSuccess"] is string okMsg)
+        {
+            <div class="alert-banner alert-banner--ok">@okMsg</div>
+        }
+        @if (TempData["ToastError"] is string errMsg)
+        {
+            <div class="alert-banner alert-banner--err">@errMsg</div>
+        }
+
+        <div class="kpi-grid">
+            <div class="kpi-box">
+                <p class="kpi-box__label">Tổng Đơn Hàng Online</p>
+                <p class="kpi-box__val">@Model.OnlineOrders.Count đơn</p>
+                <p class="kpi-box__sub">Sẵn sàng duyệt &amp; bàn giao vận chuyển</p>
+            </div>
+            <div class="kpi-box">
+                <p class="kpi-box__label">Hết Hàng (0 SP)</p>
+                <p class="kpi-box__val" style="color:#f87171;">@Model.OutOfStockItems.Count mã</p>
+                <p class="kpi-box__sub">Cần báo bộ phận thu mua nhập gấp</p>
+            </div>
+            <div class="kpi-box">
+                <p class="kpi-box__label">Sắp Hết (&lt; 10 SP)</p>
+                <p class="kpi-box__val" style="color:#fbbf24;">@Model.LowStockItems.Count mã</p>
+                <p class="kpi-box__sub">Theo dõi tồn kho an toàn tại quầy</p>
+            </div>
+            <div class="kpi-box">
+                <p class="kpi-box__label">Hồ Sơ Bảo Hành 36 Tháng</p>
+                <p class="kpi-box__val">@Model.RecentWarranties.Count S/N</p>
+                <p class="kpi-box__sub">Đang hiệu lực trên hệ thống</p>
+            </div>
+        </div>
+
+        <div class="glass-card" data-spec style="margin-bottom:26px;">
+            <p class="eyebrow">Xử Lý Đơn Hàng Trực Tuyến</p>
+            <h2 style="font-size:21px;font-weight:600;margin-bottom:16px;">Duyệt Tiến Trình Đơn Hàng 4 Bước</h2>
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã Đơn</th>
+                            <th>Thời Gian</th>
+                            <th>Khách Hàng &amp; SĐT</th>
+                            <th>Tổng Tiền</th>
+                            <th>Cập Nhật Trạng Thái</th>
+                            <th>Phiếu Xuất</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var dh in Model.OnlineOrders)
+                        {
+                            <tr>
+                                <td><strong style="color:var(--accent);">#@dh.MaDH</strong></td>
+                                <td>@dh.NgayLap</td>
+                                <td>
+                                    <strong>@dh.HoTen</strong> — @dh.SoDienThoai
+                                    <div style="font-size:13px;color:var(--ink-soft);">@dh.DiaChi</div>
+                                </td>
+                                <td style="font-weight:700;">@dh.TongTien.ToString("N0") ₫</td>
+                                <td>
+                                    <form method="post" action="/Staff/UpdateOrderStatus" style="display:flex;gap:8px;align-items:center;">
+                                        <input type="hidden" name="maDh" value="@dh.MaDH" />
+                                        <select name="trangThai" class="field-select" style="width:170px;padding:7px 10px;">
+                                            @foreach (var st in new[] { "Đang xử lý", "Đã xác nhận", "Đang giao hàng", "Đã hoàn thành" })
+                                            {
+                                                <option value="@st" selected="@(dh.TrangThai == st)">@st</option>
+                                            }
+                                        </select>
+                                        <button type="submit" class="btn-pill btn-pill--primary btn-pill--sm">Lưu</button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <a href="/Home/HoaDonXslt?maDh=@dh.MaDH" target="_blank" class="btn-pill btn-pill--ghost btn-pill--sm">In phiếu &#8599;</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="glass-card" data-spec>
+            <p class="eyebrow">Cảnh Báo Kho Hàng</p>
+            <h2 style="font-size:21px;font-weight:600;margin-bottom:14px;">Danh Sách Linh Kiện Sắp Hết (&lt; 10 SP) &amp; Hết Hàng</h2>
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Mã SP</th>
+                            <th>Linh Kiện</th>
+                            <th>Nhóm</th>
+                            <th>Tồn Thực Tế</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var lk in Model.OutOfStockItems.Concat(Model.LowStockItems))
+                        {
+                            <tr>
+                                <td>
+                                    <span class="thumb-contain-box"><img src="@lk.HinhAnh" alt="@lk.TenLK" /></span>
+                                </td>
+                                <td><strong>@lk.MaLK</strong></td>
+                                <td><strong>@lk.TenLK</strong></td>
+                                <td><span class="badge-cat">@lk.Loai</span></td>
+                                <td>
+                                    <strong style="color:@(lk.SoLuongTon <= 0 ? "#f87171" : "#fbbf24");">
+                                        @(lk.SoLuongTon <= 0 ? "Hết hàng (0 SP)" : $"Sắp hết ({lk.SoLuongTon} SP)")
+                                    </strong>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

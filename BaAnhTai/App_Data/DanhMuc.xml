@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachDanhMuc>
+  <DanhMuc MaLoai="CPU" TenHienThi="Vi xử lý (CPU)" ThuTu="1" BatBuocBuild="true">
+    <MoTa>Trái tim tính toán đa nhân cho kết xuất 3D và AI</MoTa>
+  </DanhMuc>
+  <DanhMuc MaLoai="VGA" TenHienThi="Card đồ họa (VGA)" ThuTu="2" BatBuocBuild="true">
+    <MoTa>Sức mạnh xử lý shader WebGL, Ray Tracing và đồ họa chuyên nghiệp</MoTa>
+  </DanhMuc>
+  <DanhMuc MaLoai="Mainboard" TenHienThi="Bo mạch chủ" ThuTu="3" BatBuocBuild="true">
+    <MoTa>Nền tảng kết nối mạch điện và băng thông PCIe thế hệ mới</MoTa>
+  </DanhMuc>
+  <DanhMuc MaLoai="RAM" TenHienThi="Bộ nhớ RAM" ThuTu="4" BatBuocBuild="true">
+    <MoTa>Bộ nhớ DDR5 tốc độ cao, độ trễ thấp</MoTa>
+  </DanhMuc>
+  <DanhMuc MaLoai="SSD" TenHienThi="Ổ cứng SSD" ThuTu="5" BatBuocBuild="true">
+    <MoTa>Lưu trữ NVMe tốc độ đọc ghi hàng nghìn MB/s</MoTa>
+  </DanhMuc>
+  <DanhMuc MaLoai="PSU" TenHienThi="Nguồn máy tính" ThuTu="6" BatBuocBuild="true">
+    <MoTa>Nguồn điện sạch chuẩn 80 Plus Gold ATX 3.1</MoTa>
+  </DanhMuc>
+  <DanhMuc MaLoai="Case" TenHienThi="Vỏ máy (Case)" ThuTu="7" BatBuocBuild="false">
+    <MoTa>Khung vỏ nhôm &amp; gỗ tự nhiên tản nhiệt luồng khí tối ưu</MoTa>
+  </DanhMuc>
+  <DanhMuc MaLoai="Cooler" TenHienThi="Tản nhiệt" ThuTu="8" BatBuocBuild="false">
+    <MoTa>Giải pháp làm mát yên tĩnh tuyệt đối cho hệ thống</MoTa>
+  </DanhMuc>
+</DanhSachDanhMuc>

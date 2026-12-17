@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="48%" r="62%">
+      <stop offset="0%" stop-color="#b6ceb0" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#1e231c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e352a"/>
+      <stop offset="100%" stop-color="#1c211a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#bg)"/>
+  <rect width="480" height="300" fill="url(#glow)"/>
+  <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="300"/>
+    <line x1="240" y1="0" x2="240" y2="300"/>
+    <line x1="360" y1="0" x2="360" y2="300"/>
+    <line x1="0" y1="140" x2="480" y2="140"/>
+  </g>
+  <text x="26" y="34" fill="rgba(238,243,231,0.55)" font-family="Segoe UI, Arial, sans-serif" font-size="11" letter-spacing="2.2">16GB GDDR6X · TRI-FAN</text>
+  <rect x='84' y='78' width='312' height='124' rx='18' fill='#282e25' stroke='#b6ceb0' stroke-width='2'/><circle cx='144' cy='140' r='38' fill='#1f241c' stroke='rgba(255,255,255,0.22)'/><circle cx='240' cy='140' r='38' fill='#1f241c' stroke='rgba(255,255,255,0.22)'/><circle cx='336' cy='140' r='38' fill='#1f241c' stroke='rgba(255,255,255,0.22)'/><circle cx='144' cy='140' r='11' fill='#b6ceb0' fill-opacity='0.35'/><circle cx='240' cy='140' r='11' fill='#b6ceb0' fill-opacity='0.35'/><circle cx='336' cy='140' r='11' fill='#b6ceb0' fill-opacity='0.35'/><rect x='115' y='202' width='130' height='10' rx='3' fill='#b6ceb0' fill-opacity='0.55'/>
+  <text x="26" y="262" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="0.5">RTX 4070 Ti</text>
+  <text x="26" y="281" fill="#b6ceb0" font-family="Segoe UI, Arial, sans-serif" font-size="11" letter-spacing="1.8">SUPER VENTUS 3X</text>
+</svg>

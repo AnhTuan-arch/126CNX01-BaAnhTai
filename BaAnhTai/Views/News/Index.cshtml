@@ -1,0 +1,54 @@
+@model List<BaAnhTai.Models.RssTinTucModel>
+@{
+    ViewData["Title"] = "Bản Tin Phần Cứng & Công Nghệ Bán Dẫn — Ba Anh Tài Tech";
+    var heroNews = Model.FirstOrDefault();
+    var restNews = Model.Skip(1).ToList();
+}
+
+<div class="subpage-world">
+    <div class="container-xl">
+        <div class="page-hero-banner" data-spec>
+            <div>
+                <p class="eyebrow">Chuyên Trang Công Nghệ &amp; Đánh Giá Phần Cứng</p>
+                <h1 class="section-title">Bản Tin Phần Cứng &amp; Công Nghệ Bán Dẫn</h1>
+            </div>
+            <div style="display:flex;gap:10px;">
+                <a href="/Products" class="btn-pill btn-pill--ghost">Khám phá linh kiện mới</a>
+                <a href="/Builder" class="btn-pill btn-pill--primary">Tư vấn cấu hình PC</a>
+            </div>
+        </div>
+
+        @if (heroNews is not null)
+        {
+            <div class="glass-card" data-spec style="margin-bottom:28px;padding:0;overflow:hidden;">
+                <div class="detail-grid" style="margin-bottom:0;gap:0;">
+                    <img src="@heroNews.ImageUrl" alt="@heroNews.Title" style="width:100%;height:100%;min-height:280px;object-fit:cover;display:block;" />
+                    <div style="padding:32px;display:flex;flex-direction:column;justify-content:center;">
+                        <p class="eyebrow">Tiêu Điểm Công Nghệ</p>
+                        <h2 style="font-size:24px;font-weight:600;line-height:1.35;margin-bottom:12px;">@heroNews.Title</h2>
+                        <p style="font-size:14.5px;color:var(--ink-soft);line-height:1.65;margin-bottom:18px;">@heroNews.Description</p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                            <span style="font-size:12.5px;color:var(--ink-faint);">@heroNews.PubDate</span>
+                            <a href="@heroNews.Link" target="_blank" rel="noopener" class="btn-pill btn-pill--primary btn-pill--sm">Đọc bài chi tiết &#8599;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="rss-grid">
+            @foreach (var item in restNews)
+            {
+                <a class="rss-card" href="@item.Link" target="_blank" rel="noopener">
+                    <img class="rss-card__photo" src="@item.ImageUrl" alt="@item.Title" loading="lazy" />
+                    <div class="rss-card__content">
+                        <p class="rss-card__source">@item.Source</p>
+                        <h3 class="rss-card__title">@item.Title</h3>
+                        <p class="rss-card__desc">@item.Description</p>
+                        <p class="rss-card__date">@item.PubDate</p>
+                    </div>
+                </a>
+            }
+        </div>
+    </div>
+</div>

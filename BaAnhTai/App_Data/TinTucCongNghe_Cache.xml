@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Bản Tin Phần Cứng &amp; Công Nghệ Bán Dẫn — Ba Anh Tài Tech</title>
+    <link>https://vnexpress.net/so-hoa</link>
+    <description>Cập nhật xu hướng vi xử lý, card đồ họa, bộ nhớ DDR5 và kiến trúc máy trạm mới nhất</description>
+    <language>vi-VN</language>
+    <item>
+      <title>Đánh giá thực tế kiến trúc CPU 3D V-Cache thế hệ mới: Bước nhảy vọt cho màn hình 240Hz - 360Hz</title>
+      <link>https://vnexpress.net/so-hoa</link>
+      <pubDate>10/12/2026 · Chuyên mục Vi xử lý</pubDate>
+      <description>Việc thay đổi vị trí lớp bộ nhớ đệm L3 xuống dưới cụm nhân CCD giúp xung nhịp duy trì ổn định hơn 400MHz khi tải nặng và giảm nhiệt độ vận hành tới 8 độ C.</description>
+    </item>
+    <item>
+      <title>Kinh nghiệm chọn nguồn chuẩn ATX 3.1 và cáp 12V-2x6 cho các dòng GPU 16GB VRAM công suất lớn</title>
+      <link>https://vnexpress.net/so-hoa</link>
+      <pubDate>09/12/2026 · Tư vấn cấu hình</pubDate>
+      <description>Chuẩn nguồn ATX 3.1 chịu được xung đỉnh tức thời gấp đôi công suất danh định, bảo vệ an toàn tuyệt đối cho dàn máy chơi game 4K và dựng hình 3D.</description>
+    </item>
+    <item>
+      <title>RAM DDR5 Bus 6000-6400MHz CL30 đang trở thành điểm ngọt hiệu năng/giá thành cho năm 2026</title>
+      <link>https://vnexpress.net/khoa-hoc-cong-nghe</link>
+      <pubDate>08/12/2026 · Bộ nhớ &amp; Lưu trữ</pubDate>
+      <description>Thử nghiệm trên 15 ứng dụng đồ họa và tựa game AAA cho thấy cặp RAM Dual-Channel 32GB/64GB độ trễ thấp rút ngắn rõ rệt thời gian render và hạn chế sụt khung hình.</description>
+    </item>
+    <item>
+      <title>Xu hướng vỏ case kính cường lực vô cực Panoramic kết hợp luồng gió âm dương tối ưu nhiệt độ</title>
+      <link>https://vnexpress.net/so-hoa</link>
+      <pubDate>07/12/2026 · Góc Setup PC</pubDate>
+      <description>Không chỉ phô diễn trọn vẹn linh kiện và dải sáng ARGB tinh tế, thiết kế 2 buồng độc lập giúp tách biệt nhiệt lượng từ bộ nguồn khỏi khu vực card đồ họa.</description>
+    </item>
+    <item>
+      <title>SSD NVMe Gen4 tốc độ 7.450 MB/s phát huy sức mạnh với DirectStorage trên các tựa game thế hệ mới</title>
+      <link>https://vnexpress.net/khoa-hoc-cong-nghe</link>
+      <pubDate>06/12/2026 · Lưu trữ tốc độ cao</pubDate>
+      <description>Công nghệ giải nén tài nguyên trực tiếp qua GPU giúp thời gian chuyển cảnh trong các trò chơi thế giới mở giảm xuống dưới 1.5 giây.</description>
+    </item>
+    <item>
+      <title>So sánh tản nhiệt khí tháp đôi cao cấp và tản nhiệt nước AIO 360mm cho máy trạm chạy 24/7</title>
+      <link>https://vnexpress.net/so-hoa</link>
+      <pubDate>05/12/2026 · Giải pháp tản nhiệt</pubDate>
+      <description>Tản khí tháp đôi 6-8 ống đồng ghi điểm tuyệt đối về độ bền cơ học và độ êm dưới 25 dBA, trong khi AIO 360mm phù hợp cho các vỏ máy kính hiện đại.</description>
+    </item>
+  </channel>
+</rss>

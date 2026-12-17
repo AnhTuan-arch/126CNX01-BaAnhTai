@@ -1,0 +1,111 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="CTHoaDon" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="CTHoaDon">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaHD" type="xs:string" minOccurs="0" />
+                <xs:element name="MaLK" type="xs:string" minOccurs="0" />
+                <xs:element name="SLMua" type="xs:int" minOccurs="0" />
+                <xs:element name="DonGia" type="xs:decimal" minOccurs="0" />
+                <xs:element name="ThanhTien" type="xs:decimal" minOccurs="0" />
+                <xs:element name="SerialBaoHanh" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <CTHoaDon>
+    <MaHD>HD001</MaHD>
+    <MaLK>LK001</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>4690000</DonGia>
+    <ThanhTien>4690000</ThanhTien>
+    <SerialBaoHanh>SN-LK001-261201</SerialBaoHanh>
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD001</MaHD>
+    <MaLK>LK004</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>3890000</DonGia>
+    <ThanhTien>3890000</ThanhTien>
+    <SerialBaoHanh>SN-LK004-261201</SerialBaoHanh>
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD001</MaHD>
+    <MaLK>LK007</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>1190000</DonGia>
+    <ThanhTien>1190000</ThanhTien>
+    <SerialBaoHanh>SN-LK007-261201</SerialBaoHanh>
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD001</MaHD>
+    <MaLK>LK009</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>8490000</DonGia>
+    <ThanhTien>8490000</ThanhTien>
+    <SerialBaoHanh>SN-LK009-261201</SerialBaoHanh>
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD001</MaHD>
+    <MaLK>LK012</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>1090000</DonGia>
+    <ThanhTien>1090000</ThanhTien>
+    <SerialBaoHanh>SN-LK012-261201</SerialBaoHanh>
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD002</MaHD>
+    <MaLK>LK010</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>23490000</DonGia>
+    <ThanhTien>23490000</ThanhTien>
+    <SerialBaoHanh>SN-LK010-261202</SerialBaoHanh>
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD002</MaHD>
+    <MaLK>LK011</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>2890000</DonGia>
+    <ThanhTien>2890000</ThanhTien>
+    <SerialBaoHanh>SN-LK011-261202</SerialBaoHanh>
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD003</MaHD>
+    <MaLK>LK003</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>13690000</DonGia>
+    <ThanhTien>13690000</ThanhTien>
+    <SerialBaoHanh />
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD003</MaHD>
+    <MaLK>LK006</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>5990000</DonGia>
+    <ThanhTien>5990000</ThanhTien>
+    <SerialBaoHanh />
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD003</MaHD>
+    <MaLK>LK008</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>3290000</DonGia>
+    <ThanhTien>3290000</ThanhTien>
+    <SerialBaoHanh />
+  </CTHoaDon>
+  <CTHoaDon>
+    <MaHD>HD004</MaHD>
+    <MaLK>LK011</MaLK>
+    <SLMua>1</SLMua>
+    <DonGia>2890000</DonGia>
+    <ThanhTien>2890000</ThanhTien>
+    <SerialBaoHanh />
+  </CTHoaDon>
+</NewDataSet>

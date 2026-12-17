@@ -1,0 +1,50 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="NhaCungCap" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="NhaCungCap">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaNCC" type="xs:string" minOccurs="0" />
+                <xs:element name="TenNCC" type="xs:string" minOccurs="0" />
+                <xs:element name="DiaChi" type="xs:string" minOccurs="0" />
+                <xs:element name="SDT" type="xs:string" minOccurs="0" />
+                <xs:element name="Email" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <NhaCungCap>
+    <MaNCC>NCC001</MaNCC>
+    <TenNCC>Công ty TNHH Phân Phối Synnex FPT</TenNCC>
+    <DiaChi>KCN Đà Nẵng, Quận Sơn Trà, Đà Nẵng</DiaChi>
+    <SDT>02363888999</SDT>
+    <Email>sales.dn@synnexfpt.com</Email>
+  </NhaCungCap>
+  <NhaCungCap>
+    <MaNCC>NCC002</MaNCC>
+    <TenNCC>Công ty Cổ phần Tin Học Viễn Sơn</TenNCC>
+    <DiaChi>162B Bùi Thị Xuân, Quận 1, TP. Hồ Chí Minh</DiaChi>
+    <SDT>02838326090</SDT>
+    <Email>kinhdoanh@microstar.vn</Email>
+  </NhaCungCap>
+  <NhaCungCap>
+    <MaNCC>NCC003</MaNCC>
+    <TenNCC>Công ty Thương mại Quốc tế Thủy Linh</TenNCC>
+    <DiaChi>33 Thái Hà, Đống Đa, Hà Nội</DiaChi>
+    <SDT>02435371525</SDT>
+    <Email>contact@thuylinh.vn</Email>
+  </NhaCungCap>
+  <NhaCungCap>
+    <MaNCC>NCC004</MaNCC>
+    <TenNCC>Công ty Cổ phần Thế Giới Số (Digiworld)</TenNCC>
+    <DiaChi>195 Nguyễn Văn Trỗi, Phú Nhuận, TP.HCM</DiaChi>
+    <SDT>02839290059</SDT>
+    <Email>partner@dgw.com.vn</Email>
+  </NhaCungCap>
+</NewDataSet>

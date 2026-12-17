@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Đăng Nhập Hệ Thống Quản Trị — Ba Anh Tài Tech";
+}
+
+<div class="subpage-world" style="display:grid;place-items:center;">
+    <div class="glass-card" data-spec style="width:min(440px, calc(100% - 32px));padding:36px;">
+        <p class="eyebrow">Cổng Quản Lý Cửa Hàng</p>
+        <h1 style="font-size:24px;font-weight:600;margin-bottom:8px;">Đăng Nhập Quản Trị Viên</h1>
+        <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:22px;">
+            Đăng nhập để quản lý kho linh kiện, cập nhật tiến trình đơn hàng, ưu đãi và xuất báo cáo cửa hàng.
+        </p>
+
+        @if (ViewBag.LoginError is string err)
+        {
+            <div class="alert-banner alert-banner--err">@err</div>
+        }
+
+        <form method="post" action="/Admin/Login">
+            <div class="form-group">
+                <label class="form-label">Tài khoản quản trị</label>
+                <input type="text" name="username" value="admin" required class="field-input" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mật khẩu</label>
+                <input type="password" name="password" value="123456" required class="field-input" />
+            </div>
+
+            <button type="submit" class="btn-pill btn-pill--primary" style="width:100%;height:44px;margin-top:10px;">
+                Đăng Nhập Hệ Thống
+            </button>
+        </form>
+    </div>
+</div>

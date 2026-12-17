@@ -1,0 +1,148 @@
+@model BaAnhTai.Models.OrderDetailViewModel
+@{
+    var dh = Model.DonHang;
+    ViewData["Title"] = $"Chi Tiết Đơn Hàng #{dh.MaDH} — Ba Anh Tài Tech";
+    var step = dh.TrangThai switch
+    {
+        "Đã hoàn thành" => 4,
+        "Đang giao hàng" => 3,
+        "Đã xác nhận" => 2,
+        _ => 1
+    };
+}
+
+<div class="subpage-world">
+    <div class="compact-track-shell">
+        <div class="page-hero-banner" data-spec>
+            <div>
+                <p class="eyebrow">Xác Nhận Đơn Đặt Hàng</p>
+                <h1 class="section-title">Chi Tiết Đơn Hàng #@dh.MaDH</h1>
+                <div style="font-size:14px;color:var(--ink-soft);margin-top:4px;">
+                    Ngày đặt: <strong style="color:#fff;">@dh.NgayLap</strong> · Trạng thái: <span class="badge-cat">@dh.TrangThai</span>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="/Home/HoaDonXslt?maDh=@dh.MaDH&mau=le" target="_blank" class="btn-pill btn-pill--primary btn-pill--sm">
+                    In Hóa Đơn Bán Lẻ &#8599;
+                </a>
+                <a href="/Home/HoaDonXslt?maDh=@dh.MaDH&mau=doanhnghiep" target="_blank" class="btn-pill btn-pill--ghost btn-pill--sm">
+                    Hóa Đơn VAT &#8599;
+                </a>
+                <a href="/Products" class="btn-pill btn-pill--ghost btn-pill--sm">
+                    Tiếp tục mua sắm
+                </a>
+            </div>
+        </div>
+
+        @if (TempData["ToastSuccess"] is string okMsg)
+        {
+            <div class="alert-banner alert-banner--ok">@okMsg</div>
+        }
+
+        <!-- Thanh tiến trình 4 bước của đơn hàng -->
+        <div class="glass-card" data-spec style="margin-bottom:20px;padding:20px 24px;">
+            <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--accent);margin-bottom:10px;">
+                Tiến Trình Xử Lý &amp; Giao Nhận
+            </div>
+            <div class="order-steps" style="margin:0;">
+                <div class="order-step @(step >= 1 ? "is-done" : "")">1. Đã tiếp nhận đơn</div>
+                <div class="order-step @(step >= 2 ? "is-done" : "")">2. Đã xác nhận kho</div>
+                <div class="order-step @(step >= 3 ? "is-done" : "")">3. Đang vận chuyển</div>
+                <div class="order-step @(step >= 4 ? "is-done" : "")">4. Giao hoàn tất</div>
+            </div>
+        </div>
+
+        <!-- Thông tin người nhận & Ghi chú đơn -->
+        <div class="form-grid-2" style="margin-bottom:20px;">
+            <div class="glass-card" data-spec style="padding:20px 24px;">
+                <p class="eyebrow" style="margin-bottom:6px;">Thông Tin Người Nhận</p>
+                <div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:6px;">@dh.HoTen</div>
+                <div style="font-size:14px;color:var(--ink-soft);line-height:1.7;">
+                    <div><strong>Số điện thoại:</strong> @dh.SoDienThoai</div>
+                    @if (!string.IsNullOrWhiteSpace(dh.Email))
+                    {
+                        <div><strong>Email:</strong> @dh.Email</div>
+                    }
+                    <div><strong>Địa chỉ giao hàng:</strong> @dh.DiaChi</div>
+                </div>
+            </div>
+
+            <div class="glass-card" data-spec style="padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                    <p class="eyebrow" style="margin-bottom:6px;">Tóm Tắt Thanh Toán</p>
+                    <div style="font-size:14px;color:var(--ink-soft);line-height:1.7;">
+                        <div><strong>Số lượng linh kiện:</strong> @dh.ChiTiet.Sum(x => x.SoLuong) sản phẩm</div>
+                        <div><strong>Chế độ bảo hành:</strong> Chính hãng 36 tháng (1 đổi 1 trong 30 ngày)</div>
+                        @if (!string.IsNullOrWhiteSpace(dh.GhiChu))
+                        {
+                            <div><strong>Ghi chú đơn hàng:</strong> @dh.GhiChu</div>
+                        }
+                    </div>
+                </div>
+                <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:baseline;">
+                    <span style="font-size:14.5px;font-weight:600;">Tổng thanh toán:</span>
+                    <span style="font-size:23px;font-weight:800;color:var(--accent);">@dh.TongTien.ToString("N0") ₫</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh sách sản phẩm đã đặt -->
+        <div class="glass-card" data-spec style="margin-bottom:20px;padding:22px 24px;">
+            <h2 style="font-size:18.5px;font-weight:600;margin-bottom:14px;">Danh Sách Linh Kiện Trong Đơn (@dh.ChiTiet.Count mã SP)</h2>
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sản Phẩm</th>
+                            <th style="white-space:nowrap;">Đơn Giá</th>
+                            <th style="white-space:nowrap;">SL</th>
+                            <th style="text-align:right;white-space:nowrap;">Thành Tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ct in dh.ChiTiet)
+                        {
+                            var img = Model.ProductImages.TryGetValue(ct.MaLK, out var u) ? u : "/images/real-parts/cpu-intel.jpg";
+                            <tr>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:14px;">
+                                        <a class="thumb-contain-box" href="/Products/Detail/@ct.MaLK">
+                                            <img src="@img" alt="@ct.TenLK" />
+                                        </a>
+                                        <div>
+                                            <a href="/Products/Detail/@ct.MaLK" style="color:#fff;font-weight:600;text-decoration:none;font-size:15px;">@ct.TenLK</a>
+                                            <div style="font-size:12.5px;color:var(--ink-faint);">Mã SP: @ct.MaLK · Bảo hành 36 tháng</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="white-space:nowrap;font-variant-numeric:tabular-nums;">@ct.DonGia.ToString("N0") ₫</td>
+                                <td>@ct.SoLuong</td>
+                                <td style="text-align:right;font-weight:700;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;">
+                                    @ct.ThanhTien.ToString("N0") ₫
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @if (Model.Serials.Count > 0)
+        {
+            <div class="glass-card" data-spec style="padding:20px 24px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                    <h3 style="font-size:16.5px;font-weight:600;">Mã Serial Bảo Hành Điện Tử Cấp Theo Đơn (@Model.Serials.Count)</h3>
+                    <a href="/Orders/Track?q=@dh.MaDH" class="btn-pill btn-pill--ghost btn-pill--sm">Mở trang Tra cứu BH &#8594;</a>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    @foreach (var s in Model.Serials)
+                    {
+                        <span class="spec-pill-box" style="padding:7px 12px;font-size:12.5px;">
+                            <strong style="color:var(--accent);">@s.SerialNumber</strong> · @s.ProductId (Hạn: @s.ExpiryDate)
+                        </span>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

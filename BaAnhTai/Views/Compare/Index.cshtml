@@ -1,0 +1,404 @@
+@using System.Text.RegularExpressions
+@model BaAnhTai.Models.CompareViewModel
+@{
+    ViewData["Title"] = "So Sánh Linh Kiện Cùng Loại & Chấm Điểm P/P — Ba Anh Tài Tech";
+    var items = Model.DanhSachSoSanh;
+    var hasMulti = items.Count >= 2;
+    var selectedCodes = items.Select(x => x.MaLK).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+    int? ParseTdpWatts(string spec)
+    {
+        var m = Regex.Match(spec ?? "", @"TDP\s*(\d+)\s*W", RegexOptions.IgnoreCase);
+        if (m.Success && int.TryParse(m.Groups[1].Value, out var t)) return t;
+        return null;
+    }
+
+    double ComputePerfIndex(BaAnhTai.Models.LinhKienModel sp)
+    {
+        double score = 68.0;
+        var s = sp.ThongSo ?? "";
+
+        var cores = Regex.Match(s, @"(\d+)\s*Nhân", RegexOptions.IgnoreCase);
+        if (cores.Success && double.TryParse(cores.Groups[1].Value, out var c)) score += c * 1.1;
+
+        if (s.Contains("3D V-Cache", StringComparison.OrdinalIgnoreCase)) score += 16.5;
+
+        var vram = Regex.Match(s, @"(\d+)\s*GB\s*GDDR", RegexOptions.IgnoreCase);
+        if (vram.Success && double.TryParse(vram.Groups[1].Value, out var vr)) score += vr * 1.35;
+
+        var cuda = Regex.Match(s, @"(\d{4,5})\s*Nhân\s*CUDA", RegexOptions.IgnoreCase);
+        if (cuda.Success && double.TryParse(cuda.Groups[1].Value, out var cd)) score += cd / 900.0;
+
+        var mhz = Regex.Match(s, @"(\d{4})\s*(MHz|MB/s)", RegexOptions.IgnoreCase);
+        if (mhz.Success && double.TryParse(mhz.Groups[1].Value, out var spd)) score += spd / 420.0;
+
+        var psuW = Regex.Match(s, @"Công suất\s*(\d{3,4})W", RegexOptions.IgnoreCase);
+        if (psuW.Success && double.TryParse(psuW.Groups[1].Value, out var pw)) score += pw / 50.0;
+
+        return Math.Round(Math.Clamp(score, 70.0, 99.0), 1);
+    }
+
+    double ComputePpScore(BaAnhTai.Models.LinhKienModel sp)
+    {
+        var perf = ComputePerfIndex(sp);
+        var priceM = Math.Max(1.1, (double)sp.Gia / 1_000_000.0);
+        var rawRatio = (perf / Math.Pow(priceM, 0.22)) / 3.95;
+        return Math.Round(Math.Clamp(rawRatio, 7.6, 9.8), 2);
+    }
+
+    var perfScores = items.ToDictionary(x => x.MaLK, ComputePerfIndex);
+    var ppScores = items.ToDictionary(x => x.MaLK, ComputePpScore);
+    var tdps = items.ToDictionary(x => x.MaLK, x => ParseTdpWatts(x.ThongSo));
+
+    var minPrice = items.Count > 0 ? items.Min(x => x.Gia) : 0m;
+    var maxPerf = items.Count > 0 ? perfScores.Values.Max() : 0;
+    var maxPp = items.Count > 0 ? ppScores.Values.Max() : 0;
+    var maxStock = items.Count > 0 ? items.Max(x => x.SoLuongTon) : 0;
+    var validTdps = tdps.Values.Where(v => v.HasValue).Select(v => v!.Value).ToList();
+    var minTdp = validTdps.Count >= 2 ? validTdps.Min() : -1;
+}
+
+<div class="subpage-world">
+    <div class="container-xl">
+        <div class="page-hero-banner" data-spec>
+            <div>
+                <p class="eyebrow">Chỉ So Sánh Các Linh Kiện Cùng Loại · Tự Động Chấm Điểm P/P</p>
+                <h1 class="section-title">
+                    So Sánh Đối Đầu Linh Kiện PC (@items.Count/3 SP)
+                    @if (!string.IsNullOrEmpty(Model.LockedCategoryName))
+                    {
+                        <span class="badge-cat" style="font-size:14px;margin-left:8px;vertical-align:middle;">Nhóm: @Model.LockedCategoryName</span>
+                    }
+                </h1>
+            </div>
+            @if (items.Count > 0)
+            {
+                <form method="post" action="/Compare/Clear">
+                    <button type="submit" class="btn-pill btn-pill--danger btn-pill--sm">&#10005; Xóa Bảng So Sánh (Đổi nhóm khác)</button>
+                </form>
+            }
+        </div>
+
+        @if (TempData["ToastSuccess"] is string okMsg)
+        {
+            <div class="alert-banner alert-banner--ok">@okMsg</div>
+        }
+        @if (TempData["ToastError"] is string errMsg)
+        {
+            <div class="alert-banner alert-banner--err">@errMsg</div>
+        }
+
+        <!-- BẢNG SO SÁNH (ĐỂ TRỐNG KHI CHƯA CHỌN, KHÔNG DÙNG DỮ LIỆU MẪU) -->
+        @if (items.Count == 0)
+        {
+            <div class="glass-card" data-spec style="text-align:center;padding:34px 20px;margin-bottom:24px;">
+                <h2 style="font-size:19px;font-weight:600;margin-bottom:8px;">Bảng so sánh hiện đang trống</h2>
+                <p style="color:var(--ink-soft);max-width:660px;margin:0 auto;font-size:14.5px;">
+                    Hãy dùng <strong>bộ lọc linh kiện bên dưới</strong> để chọn từ <strong>2 đến 3 sản phẩm cùng loại</strong> (ví dụ: cùng là CPU hoặc cùng là Card đồ họa VGA). Hệ thống sẽ tự động khóa cùng nhóm và chấm điểm tiêu chí tốt hơn cho bạn!
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="glass-card" data-spec style="margin-bottom:28px;">
+                <div class="data-table-wrap">
+                    <table class="data-table compare-table">
+                        <thead>
+                            <tr>
+                                <th>Tiêu Chí Đối Chiếu</th>
+                                @foreach (var sp in items)
+                                {
+                                    <th>
+                                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                                            <span class="badge-cat">@sp.Loai</span>
+                                            <form method="post" action="/Compare/Remove">
+                                                <input type="hidden" name="maLk" value="@sp.MaLK" />
+                                                <button type="submit" class="btn-pill btn-pill--ghost btn-pill--sm">Bỏ &#10005;</button>
+                                            </form>
+                                        </div>
+                                    </th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hình ảnh &amp; Sản phẩm</strong></td>
+                                @foreach (var sp in items)
+                                {
+                                    <td>
+                                        <a class="compare-media-frame" href="/Products/Detail/@sp.MaLK">
+                                            <img src="@sp.HinhAnh" alt="@sp.TenLK" />
+                                        </a>
+                                        <a class="compare-product-title" href="/Products/Detail/@sp.MaLK">@sp.TenLK</a>
+                                        <div style="font-size:12.5px;color:var(--ink-faint);margin-top:4px;">@sp.HangSX · Mã @sp.MaLK</div>
+                                    </td>
+                                }
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong style="color:var(--accent);">Chỉ số Hiệu năng / Giá</strong>
+                                    <div style="font-size:12px;color:var(--ink-faint);">P/P Score (Thang 10)</div>
+                                </td>
+                                @foreach (var sp in items)
+                                {
+                                    var pp = ppScores[sp.MaLK];
+                                    var isWin = hasMulti && Math.Abs(pp - maxPp) < 0.001 && ppScores.Values.Count(v => Math.Abs(v - maxPp) < 0.001) == 1;
+                                    <td class="@(isWin ? "compare-cell-win" : "")">
+                                        <span style="font-size:20px;font-weight:800;color:@(isWin ? "#4ade80" : "#ffffff");">@pp.ToString("0.00") / 10</span>
+                                        @if (isWin)
+                                        {
+                                            <span class="winner-badge">&#9733; Đáng mua nhất (P/P)</span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+
+                            <tr>
+                                <td><strong>Giá bán (Đã gồm VAT)</strong></td>
+                                @foreach (var sp in items)
+                                {
+                                    var isWin = hasMulti && sp.Gia == minPrice && items.Count(x => x.Gia == minPrice) == 1;
+                                    <td class="@(isWin ? "compare-cell-win" : "")">
+                                        <span class="compare-product-price">@sp.Gia.ToString("N0") ₫</span>
+                                        @if (isWin)
+                                        {
+                                            <span class="winner-badge">&#10003; Giá tiết kiệm hơn</span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+
+                            <tr>
+                                <td><strong>Điểm hiệu năng phần cứng</strong></td>
+                                @foreach (var sp in items)
+                                {
+                                    var pf = perfScores[sp.MaLK];
+                                    var isWin = hasMulti && Math.Abs(pf - maxPerf) < 0.01 && perfScores.Values.Count(v => Math.Abs(v - maxPerf) < 0.01) == 1;
+                                    <td class="@(isWin ? "compare-cell-win" : "")">
+                                        <strong style="font-size:16.5px;color:#fff;">@pf.ToString("0.0") / 100 điểm</strong>
+                                        @if (isWin)
+                                        {
+                                            <span class="winner-badge">&#10003; Hiệu năng cao hơn</span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+
+                            @if (validTdps.Count > 0)
+                            {
+                                <tr>
+                                    <td><strong>Mức tiêu thụ điện (TDP)</strong></td>
+                                    @foreach (var sp in items)
+                                    {
+                                        var tdp = tdps[sp.MaLK];
+                                        var isWin = hasMulti && minTdp > 0 && tdp.HasValue && tdp.Value == minTdp && validTdps.Count(v => v == minTdp) == 1;
+                                        <td class="@(isWin ? "compare-cell-win" : "")">
+                                            @if (tdp.HasValue)
+                                            {
+                                                <strong>@tdp.Value W</strong>
+                                                @if (isWin)
+                                                {
+                                                    <span class="winner-badge">&#10003; Mát &amp; tiết kiệm điện</span>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <span style="color:var(--ink-faint);">Tiêu chuẩn</span>
+                                            }
+                                        </td>
+                                    }
+                                </tr>
+                            }
+
+                            <tr>
+                                <td><strong>Bảo hành &amp; Tồn kho</strong></td>
+                                @foreach (var sp in items)
+                                {
+                                    var isWin = hasMulti && sp.SoLuongTon == maxStock && maxStock > 0 && items.Count(x => x.SoLuongTon == maxStock) == 1;
+                                    <td class="@(isWin ? "compare-cell-win" : "")">
+                                        Bảo hành <strong>@sp.BaoHanh</strong> ·
+                                        <span style="color:@(sp.SoLuongTon > 0 ? "#4ade80" : "#f87171");">
+                                            @(sp.SoLuongTon > 0 ? $"Sẵn {sp.SoLuongTon} SP" : "Tạm hết")
+                                        </span>
+                                        @if (isWin)
+                                        {
+                                            <span class="winner-badge">&#10003; Sẵn kho nhiều hơn</span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+
+                            <tr>
+                                <td><strong>Thông số kỹ thuật</strong></td>
+                                @foreach (var sp in items)
+                                {
+                                    <td>
+                                        @foreach (var line in sp.TachThongSo())
+                                        {
+                                            <div style="padding:3px 0;color:var(--ink-soft);font-size:13.5px;">• @line</div>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+
+                            <tr>
+                                <td><strong>Hành động</strong></td>
+                                @foreach (var sp in items)
+                                {
+                                    <td>
+                                        <div style="display:flex;gap:8px;">
+                                            <form method="post" action="/Cart/Add" data-ajax-cart data-require-login="/Compare" style="flex:1;">
+                                                <input type="hidden" name="maLk" value="@sp.MaLK" />
+                                                <button type="submit" class="btn-pill btn-pill--primary" style="width:100%;" @(sp.SoLuongTon <= 0 ? "disabled" : "")>+ Thêm vào giỏ</button>
+                                            </form>
+                                            <a href="/Products/Detail/@sp.MaLK" class="btn-pill btn-pill--ghost">Chi tiết</a>
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        <!-- BỘ LỌC LINH KIỆN ĐỂ CHỌN ĐƯA VÀO SO SÁNH (GIỐNG HÌNH 11 + KHÓA CÙNG LOẠI) -->
+        <div class="filter-panel" data-spec style="margin-bottom:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                <strong style="font-size:16px;color:#fff;">
+                    @(Model.LockedCategory is not null
+                        ? $"Tìm & Chọn thêm linh kiện cùng nhóm [{Model.LockedCategoryName}] để so sánh:"
+                        : "Lọc & Chọn linh kiện đưa vào bảng so sánh:")
+                </strong>
+                @if (Model.LockedCategory is not null)
+                {
+                    <span style="font-size:12.5px;color:var(--accent);">
+                        Đang khóa lọc nhóm @Model.LockedCategoryName để đảm bảo so sánh cùng loại chính xác
+                    </span>
+                }
+            </div>
+
+            <form method="get" action="/Compare" class="filter-grid">
+                <input type="text" name="tuKhoa" value="@Model.TuKhoa" class="field-input" placeholder="Tìm theo tên linh kiện, hãng, socket LGA1851, AM5, RTX..." />
+
+                <select name="loai" class="field-select">
+                    @if (Model.LockedCategory is null)
+                    {
+                        <option value="">Tất cả danh mục (@Model.TatCaLinhKien.Count)</option>
+                        @foreach (var dm in Model.DanhMuc)
+                        {
+                            <option value="@dm.MaLoai" selected="@(string.Equals(Model.LoaiLoc, dm.MaLoai, StringComparison.OrdinalIgnoreCase))">
+                                @dm.TenHienThi
+                            </option>
+                        }
+                    }
+                    else
+                    {
+                        @foreach (var dm in Model.DanhMuc.Where(d => d.MaLoai.Equals(Model.LockedCategory, StringComparison.OrdinalIgnoreCase)))
+                        {
+                            <option value="@dm.MaLoai" selected>@dm.TenHienThi (Cùng loại)</option>
+                        }
+                    }
+                </select>
+
+                <select name="hang" class="field-select">
+                    <option value="">Tất cả thương hiệu</option>
+                    @foreach (var h in Model.CacHangSX)
+                    {
+                        <option value="@h" selected="@(string.Equals(Model.HangLoc, h, StringComparison.OrdinalIgnoreCase))">@h</option>
+                    }
+                </select>
+
+                <select name="mucGia" class="field-select">
+                    <option value="" selected="@(string.IsNullOrEmpty(Model.MucGia))">Mọi mức giá</option>
+                    <option value="duoi-5m" selected="@(Model.MucGia == "duoi-5m")">Dưới 5.000.000 ₫</option>
+                    <option value="5m-15m" selected="@(Model.MucGia == "5m-15m")">Từ 5 – 15 triệu ₫</option>
+                    <option value="15m-25m" selected="@(Model.MucGia == "15m-25m")">Từ 15 – 25 triệu ₫</option>
+                    <option value="tren-25m" selected="@(Model.MucGia == "tren-25m")">Trên 25.000.000 ₫</option>
+                </select>
+
+                <select name="sapXep" class="field-select">
+                    <option value="" selected="@(string.IsNullOrEmpty(Model.SapXep))">Đề xuất nổi bật</option>
+                    <option value="gia-tang" selected="@(Model.SapXep == "gia-tang")">Giá thấp → cao</option>
+                    <option value="gia-giam" selected="@(Model.SapXep == "gia-giam")">Giá cao → thấp</option>
+                    <option value="ton-kho" selected="@(Model.SapXep == "ton-kho")">Sẵn hàng nhiều nhất</option>
+                    <option value="ten-az" selected="@(Model.SapXep == "ten-az")">Tên A → Z</option>
+                </select>
+
+                <div style="display:flex;gap:8px;">
+                    <button type="submit" class="btn-pill btn-pill--primary">Lọc ngay</button>
+                    @if (!string.IsNullOrWhiteSpace(Model.TuKhoa) || !string.IsNullOrWhiteSpace(Model.HangLoc) || !string.IsNullOrWhiteSpace(Model.MucGia) || (Model.LockedCategory is null && !string.IsNullOrWhiteSpace(Model.LoaiLoc)))
+                    {
+                        <a href="/Compare" class="btn-pill btn-pill--ghost">Xóa lọc</a>
+                    }
+                </div>
+            </form>
+
+            @if (Model.LockedCategory is null)
+            {
+                <div class="category-pills">
+                    <a class="cat-pill @(string.IsNullOrEmpty(Model.LoaiLoc) ? "is-active" : "")" href="/Compare">Tất cả</a>
+                    @foreach (var dm in Model.DanhMuc)
+                    {
+                        var active = string.Equals(Model.LoaiLoc, dm.MaLoai, StringComparison.OrdinalIgnoreCase);
+                        <a class="cat-pill @(active ? "is-active" : "")" href="/Compare?loai=@dm.MaLoai">@dm.TenHienThi</a>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- DANH SÁCH KẾT QUẢ LỌC ĐỂ BẤM CHỌN SO SÁNH TRỰC TIẾP -->
+        <div class="parts-grid">
+            @foreach (var lk in Model.DanhSachGoiYLoc)
+            {
+                var alreadyIn = selectedCodes.Contains(lk.MaLK);
+                var wrongCat = Model.LockedCategory is not null && !lk.Loai.Equals(Model.LockedCategory, StringComparison.OrdinalIgnoreCase);
+
+                <article class="part-card">
+                    <a class="part-card__media" href="/Products/Detail/@lk.MaLK">
+                        <img src="@lk.HinhAnh" alt="@lk.TenLK" loading="lazy" />
+                        <div class="part-card__badges">
+                            <span class="badge-code">@lk.HangSX</span>
+                            <span class="badge-cat">@lk.Loai</span>
+                        </div>
+                    </a>
+                    <div class="part-card__body">
+                        <div class="part-card__meta">
+                            <span>Mã: @lk.MaLK</span>
+                            <span>BH @lk.BaoHanh</span>
+                        </div>
+                        <a class="part-card__title" href="/Products/Detail/@lk.MaLK">@lk.TenLK</a>
+                        <p class="part-card__spec">@lk.ThongSo</p>
+                        <div class="part-card__foot">
+                            <div>
+                                <span class="part-card__price">@lk.Gia.ToString("N0") ₫</span>
+                                <span class="part-card__stock">Sẵn hàng (@lk.SoLuongTon)</span>
+                            </div>
+                            <div class="part-card__actions">
+                                @if (alreadyIn)
+                                {
+                                    <form method="post" action="/Compare/Remove">
+                                        <input type="hidden" name="maLk" value="@lk.MaLK" />
+                                        <button type="submit" class="btn-pill btn-pill--ghost btn-pill--sm" title="Bỏ khỏi bảng so sánh">✓ Đã chọn</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form method="post" action="/Compare/Add">
+                                        <input type="hidden" name="maLk" value="@lk.MaLK" />
+                                        <input type="hidden" name="returnUrl" value="/Compare" />
+                                        <button type="submit" class="btn-pill btn-pill--primary btn-pill--sm" @(wrongCat ? "disabled" : "")>
+                                            + So sánh
+                                        </button>
+                                    </form>
+                                }
+                                <a href="/Products/Detail/@lk.MaLK" class="btn-pill btn-pill--ghost btn-pill--sm">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</div>

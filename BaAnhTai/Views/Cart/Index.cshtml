@@ -1,0 +1,181 @@
+@model BaAnhTai.Models.CartViewModel
+@{
+    ViewData["Title"] = "Giỏ Hàng & Thanh Toán — Ba Anh Tài Tech";
+    var acc = Model.CurrentAccount;
+}
+
+<div class="subpage-world">
+    <div class="container-xl">
+        <div class="page-hero-banner" data-spec>
+            <div>
+                <p class="eyebrow">Thanh Toán Đơn Hàng</p>
+                <h1 class="section-title">Giỏ Hàng Của Bạn (@Model.Items.Sum(x => x.SoLuong) sản phẩm)</h1>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="/Products" class="btn-pill btn-pill--ghost">&#8592; Mua thêm linh kiện</a>
+                <a href="/Deals" class="btn-pill btn-pill--ghost">Mã ưu đãi</a>
+            </div>
+        </div>
+
+        @if (TempData["ToastSuccess"] is string okMsg)
+        {
+            <div class="alert-banner alert-banner--ok">@okMsg</div>
+        }
+        @if (TempData["ToastError"] is string errMsg)
+        {
+            <div class="alert-banner alert-banner--err">@errMsg</div>
+        }
+
+        <div class="cart-layout">
+            <div class="glass-card" data-spec>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                    <h2 style="font-size:19px;font-weight:600;">Chi Tiết Sản Phẩm</h2>
+                    @if (Model.Items.Count > 0)
+                    {
+                        <form method="post" action="/Cart/Clear">
+                            <button type="submit" class="btn-pill btn-pill--ghost btn-pill--sm">Làm trống giỏ</button>
+                        </form>
+                    }
+                </div>
+
+                @if (Model.Items.Count == 0)
+                {
+                    <div style="text-align:center;padding:44px 16px;">
+                        <p style="font-size:16px;color:var(--ink-soft);margin-bottom:20px;">Chưa có sản phẩm nào trong giỏ hàng.</p>
+                        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+                            <a href="/Products" class="btn-pill btn-pill--primary">Xem linh kiện</a>
+                            <a href="/Builder" class="btn-pill btn-pill--ghost">Tự Build PC</a>
+                            <a href="/Deals" class="btn-pill btn-pill--ghost">Combo ưu đãi</a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Sản Phẩm</th>
+                                    <th style="white-space:nowrap;">Đơn Giá</th>
+                                    <th style="white-space:nowrap;">Số Lượng</th>
+                                    <th style="white-space:nowrap;">Thành Tiền</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Items)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div style="display:flex;align-items:center;gap:14px;">
+                                                <a class="thumb-contain-box" href="/Products/Detail/@item.MaLK">
+                                                    <img src="@item.HinhAnh" alt="@item.TenLK" />
+                                                </a>
+                                                <div style="min-width:0;">
+                                                    <a href="/Products/Detail/@item.MaLK" style="color:#fff;font-size:15.5px;font-weight:600;text-decoration:none;display:block;">@item.TenLK</a>
+                                                    <div style="font-size:12.5px;color:var(--ink-faint);">@item.Loai · @item.MaLK</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td style="font-variant-numeric:tabular-nums;white-space:nowrap;">@item.DonGia.ToString("N0") ₫</td>
+                                        <td>
+                                            <form method="post" action="/Cart/UpdateQuantity" style="display:flex;gap:6px;align-items:center;">
+                                                <input type="hidden" name="maLk" value="@item.MaLK" />
+                                                <input type="number" name="soLuong" value="@item.SoLuong" min="1" max="20" class="field-input" style="width:68px;padding:7px 10px;" />
+                                                <button type="submit" class="btn-pill btn-pill--ghost btn-pill--sm">Lưu</button>
+                                            </form>
+                                        </td>
+                                        <td style="font-size:17px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;">@item.ThanhTien.ToString("N0") ₫</td>
+                                        <td>
+                                            <form method="post" action="/Cart/Remove">
+                                                <input type="hidden" name="maLk" value="@item.MaLK" />
+                                                <button type="submit" class="btn-pill btn-pill--ghost btn-pill--sm" title="Xóa">&#10005;</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="margin-top:20px;padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--border-subtle);">
+                        <div style="font-size:13.5px;font-weight:600;margin-bottom:8px;">Mã giảm giá / Voucher:</div>
+                        <form method="post" action="/Cart/ApplyVoucher" style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <input type="text" name="voucherCode" value="@Model.AppliedVoucherCode" class="field-input" style="flex:1;min-width:160px;" placeholder="Nhập mã (VD: CYBER500, BUILDPC5...)" />
+                            <button type="submit" class="btn-pill btn-pill--primary">Áp Dụng</button>
+                        </form>
+                        @if (!string.IsNullOrEmpty(Model.AppliedVoucherCode))
+                        {
+                            <form method="post" action="/Cart/RemoveVoucher" style="margin-top:8px;">
+                                <span style="font-size:13px;color:#4ade80;">✓ Mã <strong>@Model.AppliedVoucherCode</strong> (-@Model.DiscountAmount.ToString("N0") ₫)</span>
+                                <button type="submit" style="background:none;border:0;color:#fca5a5;font-size:12.5px;margin-left:8px;cursor:pointer;text-decoration:underline;">Gỡ</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+                                @foreach (var v in Model.Vouchers)
+                                {
+                                    <form method="post" action="/Cart/ApplyVoucher">
+                                        <input type="hidden" name="voucherCode" value="@v.MaCode" />
+                                        <button type="submit" class="cat-pill" style="cursor:pointer;font-size:12px;padding:6px 11px;">+ @v.MaCode</button>
+                                    </form>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="glass-card" data-spec style="position:sticky;top:92px;">
+                <p class="eyebrow">Xác Nhận Đặt Hàng</p>
+                <h2 style="font-size:20px;font-weight:600;margin-bottom:14px;">Thông Tin Giao Nhận</h2>
+
+                <div style="padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);margin-bottom:16px;font-size:14px;">
+                    <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;color:var(--ink-soft);">
+                        <span>Tạm tính:</span>
+                        <span style="white-space:nowrap;font-variant-numeric:tabular-nums;">@Model.SubTotal.ToString("N0") ₫</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;color:#4ade80;">
+                        <span>Giảm giá:</span>
+                        <span style="white-space:nowrap;font-variant-numeric:tabular-nums;">-@Model.DiscountAmount.ToString("N0") ₫</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:10px;border-top:1px solid var(--border-subtle);font-weight:700;color:var(--accent);">
+                        <span style="font-size:15px;">Tổng cộng:</span>
+                        <span style="font-size:21px;white-space:nowrap;font-variant-numeric:tabular-nums;">@Model.FinalTotal.ToString("N0") ₫</span>
+                    </div>
+                </div>
+
+                <form method="post" action="/Cart/Checkout">
+                    <div class="form-group">
+                        <label class="form-label">Họ và tên người nhận *</label>
+                        <input type="text" name="hoTen" value="@(acc?.FullName)" required class="field-input" placeholder="Nhập họ và tên..." />
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Số điện thoại *</label>
+                            <input type="tel" name="soDienThoai" value="@(acc?.Phone)" required pattern="0(3|5|7|8|9)[0-9]{8}" class="field-input" placeholder="0905xxxxxx" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" value="@(acc?.Email)" class="field-input" placeholder="email@domain.com" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Địa chỉ giao hàng *</label>
+                        <input type="text" name="diaChi" value="@(acc?.Address)" required minlength="6" class="field-input" placeholder="Số nhà, đường, quận/huyện, tỉnh/TP" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ghi chú lắp ráp</label>
+                        <textarea name="ghiChu" rows="2" class="field-textarea" placeholder="VD: Shop lắp sẵn hoàn chỉnh hoặc giao nguyên hộp..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-pill btn-pill--primary" style="width:100%;height:46px;font-size:15px;margin-top:4px;"
+                            @(Model.Items.Count == 0 || Model.FinalTotal <= 0 ? "disabled" : "")>
+                        @(Model.Items.Count == 0 ? "Giỏ Hàng Đang Trống" : "Hoàn Tất Đặt Hàng")
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

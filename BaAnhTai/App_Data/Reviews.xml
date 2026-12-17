@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DanhSachDanhGia>
+  <DanhGia MaDG="DG001" MaLK="LK001" SoSao="5" Ngay="2026-12-08" DaMua="true">
+    <HoTen>Hoàng Quốc Việt</HoTen>
+    <TieuDe>Hiệu năng đa nhân cực mạnh, render mát hơn đời trước rõ rệt</TieuDe>
+    <NoiDung>Lắp chung với main Z890 chạy Blender và Premiere rất mượt, nhiệt độ full load chỉ quanh 72 độ C khi đi kèm tản khí đôi.</NoiDung>
+  </DanhGia>
+  <DanhGia MaDG="DG002" MaLK="LK002" SoSao="5" Ngay="2026-12-09" DaMua="true">
+    <HoTen>Nguyễn Đăng Khoa</HoTen>
+    <TieuDe>CPU chơi game đỉnh nhất hiện tại</TieuDe>
+    <NoiDung>FPS trong Cyberpunk 2077 và Valorant tăng vọt, mức 1% low cực kỳ ổn định không bị giật khung hình. Đóng gói hàng chính hãng rất kỹ.</NoiDung>
+  </DanhGia>
+  <DanhGia MaDG="DG003" MaLK="LK003" SoSao="5" Ngay="2026-12-09" DaMua="true">
+    <HoTen>Trần Minh Quân</HoTen>
+    <TieuDe>Thiết kế cứng cáp, quạt êm, chạy 4K max setting thoải mái</TieuDe>
+    <NoiDung>Bản ProArt nhìn ngoài đời sang trọng, gọn chỉ 2.5 slot nhưng tản nhiệt cực tốt. Làm đồ họa 3D lẫn chiến game AAA đều quá dư dả.</NoiDung>
+  </DanhGia>
+  <DanhGia MaDG="DG004" MaLK="LK007" SoSao="5" Ngay="2026-12-07" DaMua="true">
+    <HoTen>Lê Thanh Tùng</HoTen>
+    <TieuDe>Thanh nhôm hoàn thiện cao cấp, bật XMP 6400 ăn ngay</TieuDe>
+    <NoiDung>Cắm vào nhận đủ bus 6400MHz CL32 ngay lần boot đầu tiên, dải đèn LED mịn và đều màu.</NoiDung>
+  </DanhGia>
+  <DanhGia MaDG="DG005" MaLK="LK009" SoSao="5" Ngay="2026-12-10" DaMua="true">
+    <HoTen>Phạm Hải Yến</HoTen>
+    <TieuDe>Tốc độ copy project video 4K nhanh chóng mặt</TieuDe>
+    <NoiDung>Đo CrystalDiskMark đạt hơn 7400 MB/s đúng thông số công bố. Load project nặng chỉ mất vài giây.</NoiDung>
+  </DanhGia>
+  <DanhGia MaDG="DG006" MaLK="LK004" SoSao="4" Ngay="2026-12-06" DaMua="true">
+    <HoTen>Võ Thành Đạt</HoTen>
+    <TieuDe>16GB VRAM quá ngon trong tầm giá</TieuDe>
+    <NoiDung>Hiệu năng sát nút 4080 mà tiết kiệm được khá nhiều chi phí để nâng lên RAM 64GB.</NoiDung>
+  </DanhGia>
+  <DanhGia MaDG="DG007" MaLK="LK001" SoSao="4" Ngay="2026-12-16" DaMua="true">
+    <HoTen>Nguyễn Minh Anh</HoTen>
+    <TieuDe>fef</TieuDe>
+    <NoiDung>dgg</NoiDung>
+  </DanhGia>
+</DanhSachDanhGia>

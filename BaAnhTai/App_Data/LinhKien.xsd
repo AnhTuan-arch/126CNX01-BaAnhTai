@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="CuaHangPC">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="LinhKien" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TenLK">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:minLength value="3" />
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="HangSX" type="xs:string" />
+              <xs:element name="Gia">
+                <xs:simpleType>
+                  <xs:restriction base="xs:decimal">
+                    <xs:minExclusive value="0" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SoLuongTon" type="xs:nonNegativeInteger" />
+              <xs:element name="BaoHanh" type="xs:string" />
+              <xs:element name="ThongSo" type="xs:string" />
+              <xs:element name="HinhAnh" type="xs:string" />
+              <xs:element name="MoTa" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+            <!-- Ràng buộc mã linh kiện: LK + 3 chữ số (VD: LK001) -->
+            <xs:attribute name="MaLK" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="LK[0-9]{3}" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <!-- Ràng buộc danh mục linh kiện trong tập giá trị chuẩn -->
+            <xs:attribute name="Loai" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="CPU" />
+                  <xs:enumeration value="VGA" />
+                  <xs:enumeration value="Mainboard" />
+                  <xs:enumeration value="RAM" />
+                  <xs:enumeration value="SSD" />
+                  <xs:enumeration value="PSU" />
+                  <xs:enumeration value="Case" />
+                  <xs:enumeration value="Cooler" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="NoiBat" type="xs:boolean" use="optional" default="false" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- Đảm bảo khóa chính MaLK không trùng lặp trong toàn bộ tài liệu XML -->
+    <xs:unique name="UniqueMaLK">
+      <xs:selector xpath="LinhKien" />
+      <xs:field xpath="@MaLK" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

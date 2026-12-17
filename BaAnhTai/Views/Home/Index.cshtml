@@ -1,0 +1,283 @@
+@model BaAnhTai.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Ba Anh Tài Tech — Linh Kiện PC, Card Đồ Họa & Máy Trạm 3D Chính Hãng";
+    var isLoggedIn = Context.Session.IsLoggedIn();
+}
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     HERO 3D CÔNG NGHỆ ĐỔI MÀU TRỰC TIẾP + NÚT KIM LOẠI LỎNG WEBGL2
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<main class="hero" id="hero">
+    <canvas id="scene"></canvas>
+
+    <div class="stage" id="stage">
+        <div class="guides fade" style="--d:900ms" aria-hidden="true">
+            <i style="left:calc(405 * var(--u))"></i>
+            <i style="left:calc(748 * var(--u))"></i>
+            <i style="left:calc(1091 * var(--u))"></i>
+        </div>
+
+        <div class="ghost fade" style="--d:1150ms" aria-hidden="true">BA ANH TAI</div>
+
+        <!-- Thẻ Portal 1: Máy trạm tản nhiệt nước Custom -->
+        <article class="card card--about mask" style="--d:760ms; --pd:10; --pr:2.2">
+            <figure class="portal" data-delay="920">
+                <span class="portal-media">
+                    <img src="/images/real-parts/hero-rig-1.jpg" alt="Dàn PC Gaming & Đồ Họa Cao Cấp" loading="eager" decoding="async" />
+                </span>
+                <canvas class="pixel-reveal" aria-hidden="true"></canvas>
+            </figure>
+            <p class="label">Tự Tay Lắp Ráp</p>
+            <h2>Xây dựng dàn PC chuẩn hiệu năng.</h2>
+        </article>
+
+        <span class="knob-float" style="--pd:10; --pr:2.2">
+            <button class="knob knob--about mask-circle" id="hero-knob-about" style="--d:1100ms" type="button" aria-label="Mở trang Xây dựng cấu hình PC">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+                </svg>
+            </button>
+        </span>
+
+        <h1 class="headline" style="--pd:18; --pr:1.2">
+            <span><i style="--d:260ms">Sức mạnh phần cứng</i></span>
+            <span><i class="accent-line" style="--d:360ms">đồ họa &amp; gaming thế hệ mới</i></span>
+        </h1>
+
+        <p class="lede mask" style="--d:480ms; --pd:14; --pr:1">
+            Chuyên linh kiện máy tính cao cấp chính hãng: Vi xử lý đa nhân, Card đồ họa RTX, RAM DDR5 tốc độ cao và giải pháp máy trạm tối ưu nhiệt độ.
+        </p>
+
+        <!-- Nút Kim Loại Lỏng WebGL2 -->
+        <div class="pill-clip">
+            <div class="pill mask" style="--d:600ms; --pd:15; --pr:1.4">
+                <div class="liquid-stage liquid-stage--explore" data-liquid-metal="explore">
+                    <div class="liquid-plate plate" aria-hidden="true"></div>
+                    <canvas class="liquid-fx" aria-hidden="true"></canvas>
+                    <button class="liquid-button liquid-button--explore btn" id="hero-explore-btn" type="button">
+                        <svg class="ico" viewBox="0 0 115 115" aria-hidden="true">
+                            <g stroke="currentColor" stroke-width="11" stroke-linecap="round">
+                                <path d="M14 34.5 H101" />
+                                <path d="M14 57.5 H101" />
+                                <path d="M14 80.5 H68" />
+                            </g>
+                        </svg>
+                        <span class="lbl">Mua sắm linh kiện</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <span class="play-wrap" style="--pd:20">
+            <span class="play-clip">
+                <span class="play-glass mask-circle" style="--d:900ms">
+                    <span class="liquid-stage liquid-stage--play" data-liquid-metal="play">
+                        <span class="liquid-plate plate" aria-hidden="true"></span>
+                        <canvas class="liquid-fx" aria-hidden="true"></canvas>
+                        <button class="liquid-button liquid-button--play btn" id="hero-play-btn" type="button" aria-label="Tự chọn cấu hình Build PC">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8 5.2v13.6L19 12z" fill="currentColor" />
+                            </svg>
+                        </button>
+                    </span>
+                </span>
+            </span>
+            <span class="play-ring mask-circle" style="--d:840ms" aria-hidden="true"></span>
+        </span>
+
+        <dl class="stat stat--a mask" style="--d:700ms; --pd:12">
+            <span class="mark" aria-hidden="true">
+                <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                    <circle cx="15" cy="15" r="10.5" stroke-dasharray="1.2 3.2" />
+                    <circle cx="15" cy="15" r="5.6" />
+                </svg>
+            </span>
+            <div>
+                <dt>Bảo hành chính hãng</dt>
+                <dd>Lên đến 10 năm</dd>
+            </div>
+        </dl>
+
+        <dl class="stat stat--b mask" style="--d:770ms; --pd:13">
+            <span class="mark" aria-hidden="true">
+                <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M15 3.5v5M15 21.5v5M3.5 15h5M21.5 15h5" />
+                    <circle cx="15" cy="15" r="4" />
+                </svg>
+            </span>
+            <div>
+                <dt>Ưu đãi lắp trọn bộ</dt>
+                <dd>Giảm đến 3.5 Triệu</dd>
+            </div>
+        </dl>
+
+        <!-- Thẻ Portal 2: Combo PC dựng sẵn -->
+        <article class="card card--stove mask" style="--d:880ms; --pd:22; --pr:2.4">
+            <p class="label">Combo Flagship</p>
+            <h2>RTX 4080 SUPER Rig</h2>
+            <figure class="portal" data-delay="1080">
+                <span class="portal-media">
+                    <img src="/images/real-parts/combo-workstation.jpg" alt="Trọn bộ PC Gaming Flagship" loading="eager" decoding="async" />
+                </span>
+                <canvas class="pixel-reveal" aria-hidden="true"></canvas>
+            </figure>
+            <button class="knob" id="hero-knob-featured" type="button" aria-label="Xem ưu đãi Combo PC">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+                </svg>
+            </button>
+        </article>
+
+        <a class="scroll mask" style="--d:1040ms; --pd:9" href="#featured">Khám phá<span class="track"></span></a>
+    </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     NỘI DUNG TRANG CHỦ (NỀN ĐỘNG 3D CHẠY MƯỢT PHÍA SAU)
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div class="store-world">
+    <div class="container-xl">
+        <!-- 4 Cam kết dịch vụ -->
+        <div class="trust-strip">
+            <div class="trust-item">
+                <div class="trust-icon">01</div>
+                <div>
+                    <strong>100% Chính Hãng Mới Nguyên Seal</strong>
+                    <span>Đầy đủ tem nhà phân phối &amp; hóa đơn VAT</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">02</div>
+                <div>
+                    <strong>1 Đổi 1 Trong 30 Ngày Đầu</strong>
+                    <span>Tra cứu bảo hành điện tử nhanh bằng SĐT</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">03</div>
+                <div>
+                    <strong>Lắp Ráp &amp; Đi Dây Chuẩn Studio</strong>
+                    <span>Tối ưu luồng gió và cập nhật BIOS miễn phí</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">04</div>
+                <div>
+                    <strong>Hỗ Trợ Kiểm Tra Tương Thích</strong>
+                    <span>Tự động đối chiếu Socket &amp; công suất nguồn</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh mục linh kiện nhanh -->
+        <section class="section-block">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Danh Mục Sản Phẩm</p>
+                    <h2 class="section-title">Chọn Nhanh Theo Nhóm Linh Kiện</h2>
+                </div>
+                <a href="/Products" class="btn-pill btn-pill--ghost">Xem tất cả @Model.TongSoLinhKienKho sản phẩm &#8594;</a>
+            </div>
+
+            <div class="category-pills" style="margin-top:0;">
+                @foreach (var dm in Model.DanhMuc)
+                {
+                    <a class="cat-pill" style="padding:10px 18px;font-size:13.5px;" href="/Products?loai=@dm.MaLoai">
+                        @dm.TenHienThi
+                    </a>
+                }
+            </div>
+        </section>
+
+        <!-- Sản phẩm nổi bật -->
+        <section class="section-block" id="featured">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Sản Phẩm Bán Chạy</p>
+                    <h2 class="section-title">Linh Kiện Flagship Đáng Nâng Cấp Nhất</h2>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <a href="/Compare" class="btn-pill btn-pill--ghost">So sánh cấu hình</a>
+                    <a href="/Products" class="btn-pill btn-pill--primary">Vào Cửa Hàng Linh Kiện &#8594;</a>
+                </div>
+            </div>
+
+            <div class="parts-grid">
+                @foreach (var lk in Model.LinhKienNoiBat)
+                {
+                    <partial name="_ProductCard" model="lk" />
+                }
+            </div>
+        </section>
+
+        <!-- Combo PC dựng sẵn nổi bật -->
+        <section class="section-block">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Cấu Hình Tối Ưu Sẵn</p>
+                    <h2 class="section-title">Combo PC Gaming &amp; Đồ Họa Trọn Bộ</h2>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <a href="/Builder" @(isLoggedIn ? "" : "data-require-login=/Builder") class="btn-pill btn-pill--ghost">Tự Build Cấu Hình Riêng</a>
+                    <a href="/Deals" class="btn-pill btn-pill--primary">Xem Combo &amp; Kho Mã Giảm Giá &#8594;</a>
+                </div>
+            </div>
+
+            <div class="combo-grid">
+                @foreach (var cb in Model.ComboNoiBat)
+                {
+                    <article class="combo-card">
+                        <img class="combo-card__img" src="@cb.HinhAnh" alt="@cb.TenCombo" loading="lazy" />
+                        <div class="combo-card__body">
+                            <span class="eyebrow" style="margin-bottom:4px;">@cb.PhanKhuc</span>
+                            <h3 style="font-size:18px;font-weight:600;margin-bottom:8px;">@cb.TenCombo</h3>
+                            <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;">@cb.MoTaNgan</p>
+                            <div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:16px;flex:1;">
+                                @foreach (var part in cb.LinhKien.Take(4))
+                                {
+                                    <div style="padding:3px 0;">• <strong>@part.Loai:</strong> @part.TenLK</div>
+                                }
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border-subtle);">
+                                <div>
+                                    <div style="font-size:12px;text-decoration:line-through;color:var(--ink-faint);">@cb.GiaGoc.ToString("N0") ₫</div>
+                                    <div style="font-size:20px;font-weight:700;color:var(--accent);">@cb.GiaCombo.ToString("N0") ₫</div>
+                                </div>
+                                <form method="post" action="/Cart/AddCombo" data-require-login="/Deals">
+                                    <input type="hidden" name="maCombo" value="@cb.MaCombo" />
+                                    <button type="submit" class="btn-pill btn-pill--primary">Đặt trọn bộ</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        </section>
+
+        <!-- Điểm tin công nghệ mới -->
+        <section class="section-block">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Góc Công Nghệ</p>
+                    <h2 class="section-title">Tin Mới Phần Cứng &amp; Kinh Nghiệm Lắp Máy</h2>
+                </div>
+                <a href="/News" class="btn-pill btn-pill--ghost">Đọc toàn bộ Bản tin &#8594;</a>
+            </div>
+
+            <div class="rss-grid">
+                @foreach (var news in Model.TinTucMoi)
+                {
+                    <a class="rss-card" href="/News">
+                        <img class="rss-card__photo" src="@news.ImageUrl" alt="@news.Title" loading="lazy" />
+                        <div class="rss-card__content">
+                            <p class="rss-card__source">@news.Source</p>
+                            <h3 class="rss-card__title">@news.Title</h3>
+                            <p class="rss-card__desc">@news.Description</p>
+                            <p class="rss-card__date">@news.PubDate</p>
+                        </div>
+                    </a>
+                }
+            </div>
+        </section>
+    </div>
+</div>

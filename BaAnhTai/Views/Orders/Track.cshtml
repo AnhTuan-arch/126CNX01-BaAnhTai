@@ -1,0 +1,176 @@
+@model BaAnhTai.Models.OrderTrackViewModel
+@{
+    ViewData["Title"] = "Tra Cứu Bảo Hành & Đơn Hàng — Ba Anh Tài Tech";
+}
+
+<div class="subpage-world">
+    <div class="compact-track-shell">
+        <div class="page-hero-banner" data-spec style="padding:20px 24px;margin-bottom:16px;">
+            <div>
+                <p class="eyebrow" style="margin-bottom:4px;">Bảo Hành Chính Hãng 36 Tháng</p>
+                <h1 class="section-title" style="font-size:clamp(20px,2.2vw,26px);">Tra Cứu Đơn Hàng &amp; Serial Bảo Hành</h1>
+            </div>
+            @if (!Model.IsGuest)
+            {
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <a href="/Orders/Track?q=DH0001" class="cat-pill" style="font-size:12px;padding:6px 12px;">#DH0001</a>
+                    <a href="/Orders/Track?q=SN-LK002-20261209-01" class="cat-pill" style="font-size:12px;padding:6px 12px;">SN-LK002</a>
+                </div>
+            }
+        </div>
+
+        @if (TempData["ToastSuccess"] is string okMsg)
+        {
+            <div class="alert-banner alert-banner--ok">@okMsg</div>
+        }
+
+        <div class="glass-card" data-spec style="padding:16px 18px;margin-bottom:18px;">
+            <form method="get" action="/Orders/Track" style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input type="text" name="q" value="@Model.TuKhoa" required class="field-input" style="flex:1;min-width:240px;"
+                       placeholder="Nhập SĐT 10 số, Mã đơn (DH0001) hoặc Mã Serial (SN-LK002-...)..." />
+                <button type="submit" class="btn-pill btn-pill--primary" style="padding:0 22px;">Tra Cứu</button>
+            </form>
+        </div>
+
+        @if (Model.IsGuest && !Model.DaTraCuu)
+        {
+            <div class="glass-card" style="text-align:center;padding:32px 20px;">
+                <h3 style="font-size:18px;font-weight:600;margin-bottom:8px;">Tra cứu bảo mật theo SĐT / Mã đơn / Serial</h3>
+                <p style="color:var(--ink-soft);font-size:14px;max-width:520px;margin:0 auto 16px;">
+                    Nhập Số điện thoại mua hàng, Mã đơn hoặc Serial linh kiện ở ô trên để kiểm tra hạn bảo hành.
+                </p>
+                <a href="/Account/Login?returnUrl=/Orders/Track" data-open-auth-modal class="btn-pill btn-pill--ghost btn-pill--sm">
+                    Đăng nhập xem thiết bị của tôi
+                </a>
+            </div>
+        }
+        else if (Model.DaTraCuu && Model.KetQua.Count == 0 && Model.KetQuaBaoHanh.Count == 0)
+        {
+            <div class="glass-card" style="text-align:center;padding:32px 20px;">
+                <h3 style="font-size:18px;font-weight:600;margin-bottom:6px;">Không tìm thấy hồ sơ "@Model.TuKhoa"</h3>
+                <p style="color:var(--ink-soft);font-size:14px;">Vui lòng kiểm tra lại đúng Số điện thoại 10 số, Mã đơn hàng hoặc Mã Serial.</p>
+            </div>
+        }
+        else
+        {
+            @if (Model.KetQuaBaoHanh.Count > 0)
+            {
+                <div class="glass-card" data-spec style="padding:20px 22px;margin-bottom:18px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                        <h2 style="font-size:17.5px;font-weight:600;">Thiết Bị Bảo Hành Điện Tử (@Model.KetQuaBaoHanh.Count)</h2>
+                        <span style="font-size:12.5px;color:var(--ink-faint);">1 đổi 1 trong 30 ngày đầu</span>
+                    </div>
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã Serial</th>
+                                    <th>Linh Kiện</th>
+                                    <th>Đơn</th>
+                                    <th>Thời Hạn BH</th>
+                                    <th style="text-align:right;">Trạng Thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var w in Model.KetQuaBaoHanh)
+                                {
+                                    <tr>
+                                        <td style="white-space:nowrap;"><strong style="color:var(--accent);font-size:13.5px;">@w.SerialNumber</strong></td>
+                                        <td>
+                                            <div style="font-weight:600;font-size:14px;color:#fff;">@w.ProductName</div>
+                                            <div style="font-size:12px;color:var(--ink-faint);">@w.CustomerName · @w.Phone</div>
+                                        </td>
+                                        <td style="white-space:nowrap;font-size:13.5px;">#@w.OrderId</td>
+                                        <td style="white-space:nowrap;font-size:13.5px;">@w.PurchaseDate → <strong>@w.ExpiryDate</strong></td>
+                                        <td style="text-align:right;white-space:nowrap;">
+                                            <span class="badge-cat" style="white-space:nowrap;">@w.Status</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+
+            @foreach (var dh in Model.KetQua)
+            {
+                var step = dh.TrangThai switch
+                {
+                    "Đã hoàn thành" => 4,
+                    "Đang giao hàng" => 3,
+                    "Đã xác nhận" => 2,
+                    _ => 1
+                };
+
+                <div class="glass-card" data-spec style="padding:20px 22px;margin-bottom:18px;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border-subtle);">
+                        <div>
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap;">
+                                <span style="font-size:18px;font-weight:700;color:var(--accent);">Đơn #@dh.MaDH</span>
+                                <span class="badge-cat" style="white-space:nowrap;">@dh.TrangThai</span>
+                            </div>
+                            <div style="font-size:13.5px;color:var(--ink-soft);">
+                                <strong style="color:#fff;">@dh.HoTen</strong> · @dh.SoDienThoai · @dh.NgayLap
+                            </div>
+                            <div style="font-size:13px;color:var(--ink-faint);margin-top:2px;">Giao tới: @dh.DiaChi</div>
+                        </div>
+
+                        <!-- 1 Dữ liệu XML -> 3 Mẫu In XSLT Chuyên Nghiệp -->
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <a href="/Home/HoaDonXslt?maDh=@dh.MaDH&mau=le" target="_blank" class="btn-pill btn-pill--primary btn-pill--sm">
+                                In Báo Giá Lẻ &#8599;
+                            </a>
+                            <a href="/Home/HoaDonXslt?maDh=@dh.MaDH&mau=doanhnghiep" target="_blank" class="btn-pill btn-pill--ghost btn-pill--sm" title="Mẫu hóa đơn VAT doanh nghiệp (XSLT)">
+                                Hóa Đơn VAT
+                            </a>
+                            <a href="/Home/HoaDonXslt?maDh=@dh.MaDH&mau=kythuat" target="_blank" class="btn-pill btn-pill--ghost btn-pill--sm" title="Phiếu xuất kho lắp ráp ẩn giá tiền (XSLT)">
+                                Phiếu Kỹ Thuật
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="order-steps" style="margin:12px 0;">
+                        <div class="order-step @(step >= 1 ? "is-done" : "")" style="padding:8px;font-size:12.5px;">1. Chờ xử lý</div>
+                        <div class="order-step @(step >= 2 ? "is-done" : "")" style="padding:8px;font-size:12.5px;">2. Xác nhận</div>
+                        <div class="order-step @(step >= 3 ? "is-done" : "")" style="padding:8px;font-size:12.5px;">3. Đang giao</div>
+                        <div class="order-step @(step >= 4 ? "is-done" : "")" style="padding:8px;font-size:12.5px;">4. Hoàn thành</div>
+                    </div>
+
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã</th>
+                                    <th>Linh Kiện</th>
+                                    <th style="white-space:nowrap;">SL</th>
+                                    <th style="white-space:nowrap;">Bảo Hành</th>
+                                    <th style="text-align:right;white-space:nowrap;">Thành Tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ct in dh.ChiTiet)
+                                {
+                                    <tr>
+                                        <td style="white-space:nowrap;"><strong>@ct.MaLK</strong></td>
+                                        <td><a href="/Products/Detail/@ct.MaLK" style="color:#fff;text-decoration:none;font-size:14px;">@ct.TenLK</a></td>
+                                        <td>@ct.SoLuong</td>
+                                        <td style="white-space:nowrap;"><span style="color:#4ade80;font-size:13px;">✓ 36 tháng</span></td>
+                                        <td style="text-align:right;font-weight:600;white-space:nowrap;">@ct.ThanhTien.ToString("N0") ₫</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px;">
+                        <span style="font-size:13px;color:var(--ink-faint);">@dh.GhiChu</span>
+                        <div style="font-size:18px;font-weight:700;color:var(--accent);white-space:nowrap;">
+                            Tổng cộng: @dh.TongTien.ToString("N0") ₫
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

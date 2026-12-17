@@ -1,0 +1,41 @@
+@model BaAnhTai.Models.LinhKienModel
+
+<article class="part-card">
+    <a class="part-card__media" href="/Products/Detail/@Model.MaLK">
+        <img src="@Model.HinhAnh" alt="@Model.TenLK" loading="lazy" />
+        <div class="part-card__badges">
+            <span class="badge-code">@Model.HangSX</span>
+            <span class="badge-cat">@Model.Loai</span>
+        </div>
+    </a>
+
+    <div class="part-card__body">
+        <div class="part-card__meta">
+            <span>Mã: @Model.MaLK</span>
+            <span>BH @Model.BaoHanh</span>
+        </div>
+
+        <a class="part-card__title" href="/Products/Detail/@Model.MaLK">@Model.TenLK</a>
+        <p class="part-card__spec">@Model.ThongSo</p>
+
+        <div class="part-card__foot">
+            <div>
+                <span class="part-card__price">@Model.Gia.ToString("N0") ₫</span>
+                <span class="part-card__stock" style="@(Model.SoLuongTon <= 0 ? "color:#f87171;" : "")">
+                    @(Model.SoLuongTon > 0 ? $"Sẵn hàng ({Model.SoLuongTon})" : "Tạm hết hàng")
+                </span>
+            </div>
+            <div class="part-card__actions">
+                <form method="post" action="/Compare/Add" data-ajax-compare>
+                    <input type="hidden" name="maLk" value="@Model.MaLK" />
+                    <button type="submit" class="btn-pill btn-pill--ghost btn-pill--sm" title="Đưa vào bảng So sánh">
+                        So sánh
+                    </button>
+                </form>
+                <a href="/Products/Detail/@Model.MaLK" class="btn-pill btn-pill--primary btn-pill--sm">
+                    Chi tiết
+                </a>
+            </div>
+        </div>
+    </div>
+</article>

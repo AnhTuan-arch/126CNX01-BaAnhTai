@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Notifications>
+  <Notification id="NT001" type="NEW_ORDER" ref_id="DH0002" is_read="false" created_at="2026-12-10 09:45">
+    <Title>Đơn đặt hàng mới #DH0002</Title>
+    <Message>Khách hàng Trần Bảo Ngọc vừa đặt đơn hàng trị giá 13.870.000 ₫ đang chờ xác nhận.</Message>
+  </Notification>
+</Notifications>

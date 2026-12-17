@@ -1,0 +1,293 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DanhSachDonHang>
+  <DonHang MaDH="DH0001" NgayLap="2026-12-09 15:20" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Nguyễn Minh Tuấn</HoTen>
+      <SoDienThoai>0905123888</SoDienThoai>
+      <Email>minhtuan.studio@gmail.com</Email>
+      <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu>Lắp ráp hoàn chỉnh cấu hình Studio 3D và cài sẵn driver WebGL</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK002" TenLK="AMD Ryzen 7 9800X3D 3D V-Cache" Loai="CPU" DonGia="13690000" SoLuong="1" ThanhTien="13690000" />
+      <DongDonHang MaLK="LK003" TenLK="ASUS ProArt GeForce RTX 4080 SUPER 16GB OC" Loai="VGA" DonGia="31990000" SoLuong="1" ThanhTien="31990000" />
+      <DongDonHang MaLK="LK011" TenLK="Fractal Design Terra Jade Aluminum &amp; Walnut" Loai="Case" DonGia="4850000" SoLuong="1" ThanhTien="4850000" />
+    </ChiTietDonHang>
+    <TongTien>50530000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0002" NgayLap="2026-12-10 09:45" TrangThai="Đang xử lý">
+    <KhachHang>
+      <HoTen>Trần Bảo Ngọc</HoTen>
+      <SoDienThoai>0934882910</SoDienThoai>
+      <Email>baongoc.arch@outlook.com</Email>
+      <DiaChi>122 Nguyễn Văn Linh, Thanh Khê, Đà Nẵng</DiaChi>
+      <GhiChu>Xuất hóa đơn XSLT kèm phiếu bảo hành chính hãng</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK007" TenLK="Corsair Dominator Titanium 32GB (2x16GB) DDR5-6400" Loai="RAM" DonGia="4690000" SoLuong="1" ThanhTien="4690000" />
+      <DongDonHang MaLK="LK009" TenLK="Samsung 990 PRO 2TB NVMe M.2 PCIe Gen4" Loai="SSD" DonGia="4590000" SoLuong="2" ThanhTien="9180000" />
+    </ChiTietDonHang>
+    <TongTien>13870000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0003" NgayLap="2026-12-16 16:59" TrangThai="Đang xử lý">
+    <KhachHang>
+      <HoTen>sgr</HoTen>
+      <SoDienThoai>ssg</SoDienThoai>
+      <Email></Email>
+      <DiaChi>123</DiaChi>
+      <GhiChu>432 (Áp mã CYBER500: -500,000 ₫)</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK001" TenLK="Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)" Loai="CPU" DonGia="11490000" SoLuong="1" ThanhTien="11490000" />
+    </ChiTietDonHang>
+    <TongTien>10990000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0004" NgayLap="2026-12-16 22:03" TrangThai="Đang xử lý">
+    <KhachHang>
+      <HoTen>Quản Trị Viên Chính (Main)</HoTen>
+      <SoDienThoai>0796777437</SoDienThoai>
+      <Email>main@baanhtai.vn</Email>
+      <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu>Áp mã BUILDPC5: -2,000,000 ₫</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK002" TenLK="AMD Ryzen 7 9800X3D (Up to 5.2GHz, 8 Nhân 16 Luồng, 104MB Cache)" Loai="CPU" DonGia="13690000" SoLuong="1" ThanhTien="13690000" />
+      <DongDonHang MaLK="LK006" TenLK="MSI MAG B650 Tomahawk WiFi DDR5" Loai="Mainboard" DonGia="6490000" SoLuong="1" ThanhTien="6490000" />
+      <DongDonHang MaLK="LK004" TenLK="GeForce RTX 4070 Ti SUPER 16GB GDDR6X Overclocked" Loai="VGA" DonGia="23490000" SoLuong="1" ThanhTien="23490000" />
+      <DongDonHang MaLK="LK008" TenLK="G.Skill Trident Z5 Neo 64GB (2x32GB) DDR5 6000MHz CL30" Loai="RAM" DonGia="5890000" SoLuong="1" ThanhTien="5890000" />
+      <DongDonHang MaLK="LK009" TenLK="SSD Samsung 990 PRO 2TB M.2 NVMe PCIe Gen4 x4" Loai="SSD" DonGia="4590000" SoLuong="1" ThanhTien="4590000" />
+      <DongDonHang MaLK="LK010" TenLK="Nguồn Seasonic VERTEX GX-1000 1000W 80 Plus Gold ATX 3.1" Loai="PSU" DonGia="4990000" SoLuong="1" ThanhTien="4990000" />
+      <DongDonHang MaLK="LK011" TenLK="Vỏ Case Panoramic Tempered Glass Mid-Tower ARGB" Loai="Case" DonGia="3650000" SoLuong="1" ThanhTien="3650000" />
+      <DongDonHang MaLK="LK012" TenLK="Tản Nhiệt Khí Noctua Dual-Tower Premium 6 Heatpipes" Loai="Cooler" DonGia="2890000" SoLuong="1" ThanhTien="2890000" />
+    </ChiTietDonHang>
+    <TongTien>63680000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0005" NgayLap="2026-12-16 22:04" TrangThai="Đang xử lý">
+    <KhachHang>
+      <HoTen>Quản Trị Viên Chính (Main)</HoTen>
+      <SoDienThoai>0796777437</SoDienThoai>
+      <Email>main@baanhtai.vn</Email>
+      <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu></GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK001" TenLK="Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)" Loai="CPU" DonGia="11490000" SoLuong="1" ThanhTien="11490000" />
+      <DongDonHang MaLK="LK005" TenLK="ASUS ROG Strix Z890-F Gaming WiFi 7 DDR5" Loai="Mainboard" DonGia="13990000" SoLuong="1" ThanhTien="13990000" />
+      <DongDonHang MaLK="LK003" TenLK="GeForce RTX 4080 SUPER 16GB GDDR6X Triple-Fan OC" Loai="VGA" DonGia="31990000" SoLuong="1" ThanhTien="31990000" />
+      <DongDonHang MaLK="LK007" TenLK="Corsair Dominator Platinum RGB 32GB (2x16GB) DDR5 6400MHz" Loai="RAM" DonGia="4690000" SoLuong="1" ThanhTien="4690000" />
+      <DongDonHang MaLK="LK009" TenLK="SSD Samsung 990 PRO 2TB M.2 NVMe PCIe Gen4 x4" Loai="SSD" DonGia="4590000" SoLuong="1" ThanhTien="4590000" />
+      <DongDonHang MaLK="LK010" TenLK="Nguồn Seasonic VERTEX GX-1000 1000W 80 Plus Gold ATX 3.1" Loai="PSU" DonGia="4990000" SoLuong="1" ThanhTien="4990000" />
+      <DongDonHang MaLK="LK011" TenLK="Vỏ Case Panoramic Tempered Glass Mid-Tower ARGB" Loai="Case" DonGia="3650000" SoLuong="1" ThanhTien="3650000" />
+      <DongDonHang MaLK="LK012" TenLK="Tản Nhiệt Khí Noctua Dual-Tower Premium 6 Heatpipes" Loai="Cooler" DonGia="2890000" SoLuong="1" ThanhTien="2890000" />
+    </ChiTietDonHang>
+    <TongTien>78280000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0006" NgayLap="2026-12-16 22:05" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Quản Trị Viên Chính (Main)</HoTen>
+      <SoDienThoai>0796777437</SoDienThoai>
+      <Email>main@baanhtai.vn</Email>
+      <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu></GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK001" TenLK="Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)" Loai="CPU" DonGia="11490000" SoLuong="1" ThanhTien="11490000" />
+      <DongDonHang MaLK="LK005" TenLK="ASUS ROG Strix Z890-F Gaming WiFi 7 DDR5" Loai="Mainboard" DonGia="13990000" SoLuong="1" ThanhTien="13990000" />
+      <DongDonHang MaLK="LK003" TenLK="GeForce RTX 4080 SUPER 16GB GDDR6X Triple-Fan OC" Loai="VGA" DonGia="31990000" SoLuong="1" ThanhTien="31990000" />
+      <DongDonHang MaLK="LK007" TenLK="Corsair Dominator Platinum RGB 32GB (2x16GB) DDR5 6400MHz" Loai="RAM" DonGia="4690000" SoLuong="1" ThanhTien="4690000" />
+      <DongDonHang MaLK="LK009" TenLK="SSD Samsung 990 PRO 2TB M.2 NVMe PCIe Gen4 x4" Loai="SSD" DonGia="4590000" SoLuong="1" ThanhTien="4590000" />
+      <DongDonHang MaLK="LK010" TenLK="Nguồn Seasonic VERTEX GX-1000 1000W 80 Plus Gold ATX 3.1" Loai="PSU" DonGia="4990000" SoLuong="1" ThanhTien="4990000" />
+      <DongDonHang MaLK="LK011" TenLK="Vỏ Case Panoramic Tempered Glass Mid-Tower ARGB" Loai="Case" DonGia="3650000" SoLuong="1" ThanhTien="3650000" />
+      <DongDonHang MaLK="LK012" TenLK="Tản Nhiệt Khí Noctua Dual-Tower Premium 6 Heatpipes" Loai="Cooler" DonGia="2890000" SoLuong="1" ThanhTien="2890000" />
+    </ChiTietDonHang>
+    <TongTien>78280000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0007" NgayLap="2026-12-17 18:39" TrangThai="Đang xử lý">
+    <KhachHang>
+      <HoTen>Nguyễn Minh Anh</HoTen>
+      <SoDienThoai>0905123888</SoDienThoai>
+      <Email>minhanh.customer@gmail.com</Email>
+      <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu></GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK001" TenLK="Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)" Loai="CPU" DonGia="11490000" SoLuong="1" ThanhTien="11490000" />
+    </ChiTietDonHang>
+    <TongTien>11490000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0008" NgayLap="2024-11-18 10:15" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Lê Hoàng Nam</HoTen>
+      <SoDienThoai>0912345678</SoDienThoai>
+      <Email>hoangnam.dev@gmail.com</Email>
+      <DiaChi>88 Điện Biên Phủ, Thanh Khê, Đà Nẵng</DiaChi>
+      <GhiChu>Dàn PC Gaming phổ thông lắp sẵn</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK016" TenLK="Intel Core i5-12400F (Up to 4.4GHz, 6 Nhân 12 Luồng)" Loai="CPU" DonGia="2990000" SoLuong="2" ThanhTien="5980000" />
+      <DongDonHang MaLK="LK021" TenLK="ASUS TUF Gaming B760M-Plus WiFi D4 (Hỗ trợ DDR4)" Loai="Mainboard" DonGia="3990000" SoLuong="2" ThanhTien="7980000" />
+      <DongDonHang MaLK="LK025" TenLK="GIGABYTE GeForce RTX 4060 Gaming OC 8GB GDDR6" Loai="VGA" DonGia="8490000" SoLuong="2" ThanhTien="16980000" />
+      <DongDonHang MaLK="LK028" TenLK="Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz" Loai="RAM" DonGia="1090000" SoLuong="2" ThanhTien="2180000" />
+    </ChiTietDonHang>
+    <TongTien>33120000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0009" NgayLap="2025-05-20 14:30" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Phạm Quốc Huy</HoTen>
+      <SoDienThoai>0987654321</SoDienThoai>
+      <Email>quochuy.media@gmail.com</Email>
+      <DiaChi>15 Lê Duẩn, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu>Nâng cấp máy dựng phim 4K</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK015" TenLK="Intel Core i7-14700K (Up to 5.6GHz, 20 Nhân 28 Luồng)" Loai="CPU" DonGia="10290000" SoLuong="1" ThanhTien="10290000" />
+      <DongDonHang MaLK="LK020" TenLK="GIGABYTE Z790 AORUS Elite AX DDR5" Loai="Mainboard" DonGia="7190000" SoLuong="1" ThanhTien="7190000" />
+      <DongDonHang MaLK="LK024" TenLK="MSI GeForce RTX 4070 SUPER 12GB GDDR6X Gaming X Slim" Loai="VGA" DonGia="17990000" SoLuong="1" ThanhTien="17990000" />
+      <DongDonHang MaLK="LK055" TenLK="TeamGroup T-Force Delta RGB 32GB (2x16GB) DDR5 6000MHz CL30" Loai="RAM" DonGia="3190000" SoLuong="1" ThanhTien="3190000" />
+      <DongDonHang MaLK="LK029" TenLK="SSD WD Black SN850X 1TB M.2 NVMe PCIe Gen4 x4" Loai="SSD" DonGia="2490000" SoLuong="1" ThanhTien="2490000" />
+    </ChiTietDonHang>
+    <TongTien>41150000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0010" NgayLap="2025-10-12 11:05" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Đặng Thu Thảo</HoTen>
+      <SoDienThoai>0935112233</SoDienThoai>
+      <Email>thuthao.design@gmail.com</Email>
+      <DiaChi>210 Nguyễn Hữu Thọ, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu>Máy trạm kiến trúc Nội thất</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK039" TenLK="Intel Core i5-14600K (Up to 5.3GHz, 14 Nhân 20 Luồng)" Loai="CPU" DonGia="7490000" SoLuong="1" ThanhTien="7490000" />
+      <DongDonHang MaLK="LK048" TenLK="ASUS Dual GeForce RTX 4060 Ti OC Edition 8GB GDDR6" Loai="VGA" DonGia="10990000" SoLuong="2" ThanhTien="21980000" />
+      <DongDonHang MaLK="LK032" TenLK="Nguồn MSI MAG A750GL PCIE5 750W 80 Plus Gold" Loai="PSU" DonGia="2490000" SoLuong="2" ThanhTien="4980000" />
+      <DongDonHang MaLK="LK067" TenLK="Tản Nhiệt Khí Thermalright Peerless Assassin 120 SE ARGB" Loai="Cooler" DonGia="950000" SoLuong="2" ThanhTien="1900000" />
+    </ChiTietDonHang>
+    <TongTien>36350000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0011" NgayLap="2026-03-15 16:40" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Võ Minh Khôi</HoTen>
+      <SoDienThoai>0905998877</SoDienThoai>
+      <Email>minhkhoi.ai@gmail.com</Email>
+      <DiaChi>56 Hàm Nghi, Thanh Khê, Đà Nẵng</DiaChi>
+      <GhiChu>Cấu hình AI Deep Learning 24GB VRAM</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK017" TenLK="AMD Ryzen 9 9950X (Up to 5.7GHz, 16 Nhân 32 Luồng)" Loai="CPU" DonGia="16490000" SoLuong="1" ThanhTien="16490000" />
+      <DongDonHang MaLK="LK023" TenLK="ASUS ROG Strix GeForce RTX 4090 24GB GDDR6X OC Edition" Loai="VGA" DonGia="56900000" SoLuong="1" ThanhTien="56900000" />
+      <DongDonHang MaLK="LK056" TenLK="Corsair Vengeance 96GB (2x48GB) DDR5 6000MHz Workstation" Loai="RAM" DonGia="9490000" SoLuong="1" ThanhTien="9490000" />
+      <DongDonHang MaLK="LK063" TenLK="Nguồn Corsair HX1200i 1200W 80 Plus Platinum ATX 3.1" Loai="PSU" DonGia="7490000" SoLuong="1" ThanhTien="7490000" />
+    </ChiTietDonHang>
+    <TongTien>90370000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0012" NgayLap="2026-07-08 09:20" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Ngô Thanh Tùng</HoTen>
+      <SoDienThoai>0978123456</SoDienThoai>
+      <Email>thanhtung.esport@gmail.com</Email>
+      <DiaChi>102 Ngô Quyền, Sơn Trà, Đà Nẵng</DiaChi>
+      <GhiChu>Lắp phòng Streamer Gaming</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK042" TenLK="AMD Ryzen 5 7600X (Up to 5.3GHz, 6 Nhân 12 Luồng)" Loai="CPU" DonGia="5390000" SoLuong="2" ThanhTien="10780000" />
+      <DongDonHang MaLK="LK044" TenLK="GIGABYTE B650M Gaming X AX WiFi DDR5" Loai="Mainboard" DonGia="4290000" SoLuong="2" ThanhTien="8580000" />
+      <DongDonHang MaLK="LK051" TenLK="SAPPHIRE NITRO+ AMD Radeon RX 7800 XT 16GB GDDR6" Loai="VGA" DonGia="14790000" SoLuong="2" ThanhTien="29580000" />
+      <DongDonHang MaLK="LK058" TenLK="SSD Crucial P3 Plus 1TB M.2 NVMe PCIe Gen4 x4" Loai="SSD" DonGia="1690000" SoLuong="2" ThanhTien="3380000" />
+    </ChiTietDonHang>
+    <TongTien>52320000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0013" NgayLap="2026-10-22 15:10" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Bùi Phương Linh</HoTen>
+      <SoDienThoai>0944556677</SoDienThoai>
+      <Email>phuonglinh.arch@gmail.com</Email>
+      <DiaChi>34 Bạch Đằng, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu>Xuất hóa đơn VAT công ty thiết kế</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK014" TenLK="Intel Core Ultra 5 245K (Up to 5.2GHz, 14 Nhân 14 Luồng)" Loai="CPU" DonGia="8390000" SoLuong="1" ThanhTien="8390000" />
+      <DongDonHang MaLK="LK019" TenLK="MSI MAG B860M Mortar WiFi 7 DDR5" Loai="Mainboard" DonGia="5890000" SoLuong="1" ThanhTien="5890000" />
+      <DongDonHang MaLK="LK024" TenLK="MSI GeForce RTX 4070 SUPER 12GB GDDR6X Gaming X Slim" Loai="VGA" DonGia="17990000" SoLuong="1" ThanhTien="17990000" />
+      <DongDonHang MaLK="LK065" TenLK="Vỏ Case Corsair 4000D Airflow Tempered Glass Mid-Tower" Loai="Case" DonGia="2290000" SoLuong="1" ThanhTien="2290000" />
+    </ChiTietDonHang>
+    <TongTien>34560000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0014" NgayLap="2026-11-19 17:45" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Hoàng Gia Bảo</HoTen>
+      <SoDienThoai>0918776655</SoDienThoai>
+      <Email>giabao.it@gmail.com</Email>
+      <DiaChi>79 Nguyễn Văn Thoại, Sơn Trà, Đà Nẵng</DiaChi>
+      <GhiChu>Combo nâng cấp Gaming 2K</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK002" TenLK="AMD Ryzen 7 9800X3D (Up to 5.2GHz, 8 Nhân 16 Luồng, 104MB Cache)" Loai="CPU" DonGia="13690000" SoLuong="1" ThanhTien="13690000" />
+      <DongDonHang MaLK="LK004" TenLK="ASUS GeForce RTX 4070 Ti SUPER 16GB GDDR6X Overclocked" Loai="VGA" DonGia="23490000" SoLuong="1" ThanhTien="23490000" />
+      <DongDonHang MaLK="LK031" TenLK="Nguồn Corsair RM850e 850W 80 Plus Gold ATX 3.0 PCIe 5.0" Loai="PSU" DonGia="3390000" SoLuong="1" ThanhTien="3390000" />
+      <DongDonHang MaLK="LK036" TenLK="Tản Nhiệt Nước AIO NZXT Kraken Elite 360 RGB Màn Hình LCD" Loai="Cooler" DonGia="6290000" SoLuong="1" ThanhTien="6290000" />
+    </ChiTietDonHang>
+    <TongTien>46860000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0015" NgayLap="2026-12-12 13:25" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Trương Quang Vinh</HoTen>
+      <SoDienThoai>0966889900</SoDienThoai>
+      <Email>quangvinh.game@gmail.com</Email>
+      <DiaChi>195 Lê Đình Lý, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu>Giao lắp tận nhà buổi chiều</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK041" TenLK="AMD Ryzen 5 5600 (Up to 4.4GHz, 6 Nhân 12 Luồng, 35MB Cache)" Loai="CPU" DonGia="2890000" SoLuong="2" ThanhTien="5780000" />
+      <DongDonHang MaLK="LK022" TenLK="MSI B550M PRO-VDH WiFi (Socket AM4 / DDR4)" Loai="Mainboard" DonGia="2590000" SoLuong="2" ThanhTien="5180000" />
+      <DongDonHang MaLK="LK025" TenLK="GIGABYTE GeForce RTX 4060 Gaming OC 8GB GDDR6" Loai="VGA" DonGia="8490000" SoLuong="2" ThanhTien="16980000" />
+      <DongDonHang MaLK="LK061" TenLK="Nguồn MSI MAG A550BN 550W 80 Plus Bronze" Loai="PSU" DonGia="1090000" SoLuong="2" ThanhTien="2180000" />
+      <DongDonHang MaLK="LK064" TenLK="Vỏ Case Xigmatek Gaming X 3FX Mid-Tower (Kèm 3 Quạt LED)" Loai="Case" DonGia="850000" SoLuong="2" ThanhTien="1700000" />
+    </ChiTietDonHang>
+    <TongTien>31820000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0016" NgayLap="2026-12-14 19:10" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Đỗ Khánh Duy</HoTen>
+      <SoDienThoai>0905334455</SoDienThoai>
+      <Email>khanhduy.vfx@gmail.com</Email>
+      <DiaChi>18 Trần Phú, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu>Nâng cấp lưu trữ &amp; RAM DDR5</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK055" TenLK="TeamGroup T-Force Delta RGB 32GB (2x16GB) DDR5 6000MHz CL30" Loai="RAM" DonGia="3190000" SoLuong="2" ThanhTien="6380000" />
+      <DongDonHang MaLK="LK059" TenLK="SSD Kingston KC3000 2TB M.2 NVMe PCIe Gen4 x4" Loai="SSD" DonGia="3890000" SoLuong="2" ThanhTien="7780000" />
+      <DongDonHang MaLK="LK068" TenLK="Tản Nhiệt Nước AIO DeepCool LT520 240mm ARGB Gương Vô Cực" Loai="Cooler" DonGia="2190000" SoLuong="1" ThanhTien="2190000" />
+    </ChiTietDonHang>
+    <TongTien>16350000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0017" NgayLap="2026-12-15 10:50" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Phan Thanh Sơn</HoTen>
+      <SoDienThoai>0932445566</SoDienThoai>
+      <Email>thanhson.render@gmail.com</Email>
+      <DiaChi>62 Nguyễn Tri Phương, Thanh Khê, Đà Nẵng</DiaChi>
+      <GhiChu>Dàn máy đồ họa 3dsMax Corona</GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK013" TenLK="Intel Core Ultra 9 285K (Up to 5.7GHz, 24 Nhân 24 Luồng)" Loai="CPU" DonGia="16990000" SoLuong="1" ThanhTien="16990000" />
+      <DongDonHang MaLK="LK005" TenLK="ASUS ROG Strix Z890-F Gaming WiFi 7 DDR5" Loai="Mainboard" DonGia="13990000" SoLuong="1" ThanhTien="13990000" />
+      <DongDonHang MaLK="LK049" TenLK="GIGABYTE GeForce RTX 4060 Ti Aero OC 16GB GDDR6" Loai="VGA" DonGia="13490000" SoLuong="1" ThanhTien="13490000" />
+      <DongDonHang MaLK="LK008" TenLK="G.Skill Trident Z5 Neo 64GB (2x32GB) DDR5 6000MHz CL30" Loai="RAM" DonGia="5890000" SoLuong="1" ThanhTien="5890000" />
+      <DongDonHang MaLK="LK062" TenLK="Nguồn ASUS TUF Gaming 850W 80 Plus Gold ATX 3.0" Loai="PSU" DonGia="3590000" SoLuong="1" ThanhTien="3590000" />
+    </ChiTietDonHang>
+    <TongTien>53950000</TongTien>
+  </DonHang>
+  <DonHang MaDH="DH0018" NgayLap="2026-12-17 21:46" TrangThai="Đã hoàn thành">
+    <KhachHang>
+      <HoTen>Nguyễn Minh Anh</HoTen>
+      <SoDienThoai>0905123888</SoDienThoai>
+      <Email>minhanh.customer@gmail.com</Email>
+      <DiaChi>48 Cao Thắng, Hải Châu, Đà Nẵng</DiaChi>
+      <GhiChu></GhiChu>
+    </KhachHang>
+    <ChiTietDonHang>
+      <DongDonHang MaLK="LK001" TenLK="Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)" Loai="CPU" DonGia="11490000" SoLuong="1" ThanhTien="11490000" />
+    </ChiTietDonHang>
+    <TongTien>11490000</TongTien>
+  </DonHang>
+</DanhSachDonHang>

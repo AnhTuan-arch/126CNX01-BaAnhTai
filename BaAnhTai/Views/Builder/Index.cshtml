@@ -1,0 +1,176 @@
+@{
+    ViewData["Title"] = "Xây Dựng Cấu Hình PC Tự Động Lọc Tương Thích — Ba Anh Tài Tech";
+}
+
+<div class="subpage-world">
+    <div class="container-xl">
+        <div class="page-hero-banner" data-spec>
+            <div>
+                <p class="eyebrow">Lắp Ráp Máy Tính Thông Minh · Tự Động Lọc Đúng Linh Kiện Phù Hợp</p>
+                <h1 class="section-title">Xây Dựng Cấu Hình PC Theo Ý Bạn</h1>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-export-build-xml" class="btn-pill btn-pill--primary btn-pill--sm" title="Lưu cấu hình đang chọn thành tệp về máy để gửi bạn bè hoặc mở lại sau">
+                    &#8681; Lưu Cấu Hình Về Máy
+                </button>
+                <button type="button" id="btn-toggle-upgrade-mode" class="btn-pill btn-pill--ghost btn-pill--sm">
+                    Nâng Cấp Máy Cũ
+                </button>
+                <button type="button" id="btn-reset-builder" class="btn-pill btn-pill--danger btn-pill--sm" title="Xóa sạch toàn bộ các ô đang chọn về trạng thái trống">
+                    &#10005; Xóa Tất Cả
+                </button>
+            </div>
+        </div>
+
+        <!-- CHIA SẺ & MỞ LẠI CẤU HÌNH ĐÃ LƯU (NGÔN NGỮ THÂN THIỆN DỄ HIỂU) -->
+        <div class="xml-dropzone" id="builder-xml-dropzone" style="margin-bottom:18px;">
+            <input type="file" id="builder-xml-file" accept=".xml,text/xml,application/xml" style="display:none;" />
+            <div style="font-size:15px;font-weight:600;color:#fff;">
+                Chia sẻ &amp; Mở lại cấu hình đã lưu — Kéo thả file cấu hình vào đây hoặc <span style="color:var(--accent);text-decoration:underline;">bấm để tải lên</span>
+            </div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:4px;">
+                Dễ dàng gửi file cấu hình cho bạn bè xem hoặc mở lại dàn máy bạn đã lưu — hệ thống tự động điền lại linh kiện theo giá mới nhất và báo ngay nếu có món vừa hết hàng.
+            </div>
+        </div>
+        <div id="builder-xml-status" style="display:none;margin-bottom:18px;"></div>
+
+        <!-- CHẾ ĐỘ NÂNG CẤP PC CŨ -->
+        <div class="glass-card" id="pc-upgrade-panel" data-spec style="display:none;margin-bottom:20px;border-color:var(--border-accent);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                <div>
+                    <p class="eyebrow" style="margin-bottom:2px;">Tối Ưu Chi Phí Nâng Cấp</p>
+                    <h2 style="font-size:18px;font-weight:600;">Giữ Lại Linh Kiện Cũ Ở Nhà &amp; Chọn Đồ Nâng Cấp Phù Hợp</h2>
+                </div>
+                <button type="button" id="btn-clear-upgrade-mode" class="btn-pill btn-pill--ghost btn-pill--sm">Tắt chế độ nâng cấp</button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end;">
+                <div>
+                    <label class="form-label">Bo mạch chủ (Mainboard) đang có sẵn</label>
+                    <select id="upg-existing-socket" class="field-select">
+                        <option value="">-- Mua mới toàn bộ --</option>
+                        <option value="AM5">Đang dùng Main AMD Socket AM5 (Chạy RAM DDR5)</option>
+                        <option value="LGA1851">Đang dùng Main Intel Socket LGA1851 (Chạy RAM DDR5)</option>
+                        <option value="LGA1700">Đang dùng Main Intel Socket LGA1700</option>
+                        <option value="AM4">Đang dùng Main AMD Socket AM4 (Chạy RAM DDR4)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Bộ nguồn (PSU) cũ đang dùng</label>
+                    <select id="upg-existing-psu" class="field-select">
+                        <option value="0">-- Chưa có / Mua nguồn mới --</option>
+                        <option value="550">Nguồn cũ 550W</option>
+                        <option value="650">Nguồn cũ 650W</option>
+                        <option value="750">Nguồn cũ 750W</option>
+                        <option value="850">Nguồn cũ 850W</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Ngân sách nâng cấp dự kiến</label>
+                    <select id="upg-budget" class="field-select">
+                        <option value="15000000">Khoảng 15 Triệu</option>
+                        <option value="25000000" selected>Khoảng 25 Triệu</option>
+                        <option value="40000000">Khoảng 40 Triệu</option>
+                        <option value="99000000">Không giới hạn</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="button" id="btn-apply-upgrade-advisor" class="btn-pill btn-pill--primary" style="width:100%;height:42px;">
+                        Khóa Đồ Cũ &amp; Lọc Đồ Tương Thích
+                    </button>
+                </div>
+            </div>
+            <div id="upg-advisor-msg" style="margin-top:10px;font-size:13.5px;color:var(--accent);"></div>
+        </div>
+
+        <form method="post" action="/Cart/AddBuild" class="builder-layout" id="builder-main-form">
+            <div class="glass-card" data-spec>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+                    <div>
+                        <h2 style="font-size:18.5px;font-weight:600;">Chọn Từng Linh Kiện (Tự Động Ẩn Món Không Phù Hợp)</h2>
+                        <div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;">
+                            Khi bạn chọn CPU, Mainboard, RAM hay Vỏ Case, các ô còn lại sẽ tự động lọc chỉ hiển thị những linh kiện lắp vừa với nhau.
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="cat-pill" style="font-size:12px;padding:5px 11px;cursor:pointer;" data-preset-build="budget">Gợi ý Phổ thông ~17Tr</button>
+                        <button type="button" class="cat-pill" style="font-size:12px;padding:5px 11px;cursor:pointer;" data-preset-build="gaming">Gợi ý Gaming 2K</button>
+                        <button type="button" class="cat-pill" style="font-size:12px;padding:5px 11px;cursor:pointer;" data-preset-build="workstation">Gợi ý Đồ họa 4K</button>
+                        <button type="button" class="cat-pill" style="font-size:12px;padding:5px 11px;cursor:pointer;color:#fca5a5;border-color:rgba(248,113,113,.35);" data-clear-all-slots>&#10005; Xóa tất cả</button>
+                    </div>
+                </div>
+
+                <div id="xml-pc-builder-slots" class="builder-slots">
+                    <div class="builder-row-card">Đang tải danh sách 68 linh kiện chính hãng trong kho...</div>
+                </div>
+            </div>
+
+            <div class="glass-card" data-spec style="position:sticky;top:84px;">
+                <p class="eyebrow">Kiểm Tra Tương Thích &amp; Dự Toán</p>
+                <h2 style="font-size:19px;font-weight:600;margin-bottom:12px;">Tổng Hợp Dàn Máy</h2>
+
+                <div id="builder-compat-badge" class="compat-badge">Hãy chọn linh kiện đầu tiên — hệ thống sẽ tự lọc các món tương thích cho bạn.</div>
+
+                <div style="padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border-subtle);margin-bottom:14px;">
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;">
+                        <span style="color:var(--ink-soft);">Công suất tiêu thụ ước tính:</span>
+                        <strong id="builder-wattage-text" style="color:var(--accent);">0W</strong>
+                    </div>
+                    <div class="power-meter">
+                        <div id="builder-wattage-bar" class="power-meter__bar" style="width:0%;"></div>
+                    </div>
+                </div>
+
+                <!-- ĐỊNH GIÁ THU CŨ ĐỔI MỚI -->
+                <div style="padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.035);border:1px dashed var(--border-accent);margin-bottom:14px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <strong style="font-size:13.5px;color:#fff;">Thu Cũ Đổi Mới (Trợ giá trực tiếp)</strong>
+                        <span id="tradein-credit-badge" style="font-size:13px;font-weight:700;color:#4ade80;">-0 ₫</span>
+                    </div>
+                    <select id="tradein-old-part" class="field-select" style="margin-bottom:8px;padding:8px 10px;font-size:13px;">
+                        <option value="0">-- Không có linh kiện cũ đổi mới --</option>
+                        <option value="2400000">VGA cũ GTX 1660 Super / RTX 2060 (~2.4Tr)</option>
+                        <option value="4200000">VGA cũ RTX 3060 12GB (~4.2Tr)</option>
+                        <option value="6500000">VGA cũ RTX 3070 / 3070 Ti (~6.5Tr)</option>
+                        <option value="2100000">CPU cũ Core i5-12400F / Ryzen 5 5600X (~2.1Tr)</option>
+                        <option value="4500000">CPU cũ Core i7-12700K / Ryzen 7 5800X (~4.5Tr)</option>
+                        <option value="750000">RAM cũ DDR4 16GB Bus 3200 (~750K)</option>
+                    </select>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);">
+                        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+                            <input type="checkbox" id="tradein-box" checked /> Còn hộp (+10%)
+                        </label>
+                        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+                            <input type="checkbox" id="tradein-warranty" /> Còn BH hãng (+15%)
+                        </label>
+                        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+                            <input type="checkbox" id="tradein-mint" checked /> Đẹp 98% (+10%)
+                        </label>
+                    </div>
+                </div>
+
+                <div id="builder-summary-items" style="margin-bottom:14px;max-height:210px;overflow-y:auto;"></div>
+
+                <div style="padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--border-accent);">
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);margin-bottom:4px;">
+                        <span id="builder-part-count">0 linh kiện đã chọn</span>
+                        <span id="builder-raw-price">Tạm tính: 0 ₫</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                        <span style="font-size:13.5px;font-weight:600;color:#fff;">Tổng dự toán:</span>
+                        <div id="builder-total-price" style="font-size:23px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;">0 ₫</div>
+                    </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:9px;margin-top:15px;">
+                    <button type="submit" id="btn-builder-checkout" class="btn-pill btn-pill--primary" style="width:100%;height:46px;font-size:14.5px;" disabled>
+                        Chọn Linh Kiện Để Thêm Vào Giỏ
+                    </button>
+                    <button type="button" class="btn-pill btn-pill--ghost" style="width:100%;" data-clear-all-slots>
+                        &#10005; Xóa Tất Cả Để Chọn Lại Từ Đầu
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

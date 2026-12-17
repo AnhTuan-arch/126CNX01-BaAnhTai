@@ -1,0 +1,71 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="TaiKhoan" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="TaiKhoan">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="TenDangNhap" type="xs:string" minOccurs="0" />
+                <xs:element name="MatKhau" type="xs:string" minOccurs="0" />
+                <xs:element name="Quyen" type="xs:int" minOccurs="0" />
+                <xs:element name="MaNV" type="xs:string" minOccurs="0" />
+                <xs:element name="MaKH" type="xs:string" minOccurs="0" />
+                <xs:element name="TrangThai" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <TaiKhoan>
+    <TenDangNhap>admin</TenDangNhap>
+    <MatKhau>Abc123</MatKhau>
+    <Quyen>1</Quyen>
+    <MaNV>NV001</MaNV>
+    <MaKH />
+    <TrangThai>Hoạt động</TrangThai>
+  </TaiKhoan>
+  <TaiKhoan>
+    <TenDangNhap>nhanvien</TenDangNhap>
+    <MatKhau>Nv1234</MatKhau>
+    <Quyen>2</Quyen>
+    <MaNV>NV002</MaNV>
+    <MaKH />
+    <TrangThai>Hoạt động</TrangThai>
+  </TaiKhoan>
+  <TaiKhoan>
+    <TenDangNhap>kythuat</TenDangNhap>
+    <MatKhau>Kt1234</MatKhau>
+    <Quyen>2</Quyen>
+    <MaNV>NV003</MaNV>
+    <MaKH />
+    <TrangThai>Hoạt động</TrangThai>
+  </TaiKhoan>
+  <TaiKhoan>
+    <TenDangNhap>minhanh</TenDangNhap>
+    <MatKhau>1234</MatKhau>
+    <Quyen>3</Quyen>
+    <MaNV />
+    <MaKH>KH001</MaKH>
+    <TrangThai>Hoạt động</TrangThai>
+  </TaiKhoan>
+  <TaiKhoan>
+    <TenDangNhap>quocbao</TenDangNhap>
+    <MatKhau>1234</MatKhau>
+    <Quyen>3</Quyen>
+    <MaNV />
+    <MaKH>KH002</MaKH>
+    <TrangThai>Hoạt động</TrangThai>
+  </TaiKhoan>
+  <TaiKhoan>
+    <TenDangNhap>thuha</TenDangNhap>
+    <MatKhau>1234</MatKhau>
+    <Quyen>3</Quyen>
+    <MaNV />
+    <MaKH>KH003</MaKH>
+    <TrangThai>Hoạt động</TrangThai>
+  </TaiKhoan>
+</NewDataSet>

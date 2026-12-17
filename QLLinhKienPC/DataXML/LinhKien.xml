@@ -1,0 +1,265 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="LinhKien" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="LinhKien">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaLK" type="xs:string" minOccurs="0" />
+                <xs:element name="TenLK" type="xs:string" minOccurs="0" />
+                <xs:element name="MaLoai" type="xs:string" minOccurs="0" />
+                <xs:element name="HangSX" type="xs:string" minOccurs="0" />
+                <xs:element name="ThongSo" type="xs:string" minOccurs="0" />
+                <xs:element name="BaoHanh" type="xs:int" minOccurs="0" />
+                <xs:element name="SoLuongTon" type="xs:int" minOccurs="0" />
+                <xs:element name="DonGia" type="xs:decimal" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <LinhKien>
+    <MaLK>LK001</MaLK>
+    <TenLK>Intel Core i5-13400F (10 Nhân 16 Luồng)</TenLK>
+    <MaLoai>CPU</MaLoai>
+    <HangSX>Intel</HangSX>
+    <ThongSo>Socket LGA1700 | DDR4/DDR5 | TDP 65W</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>25</SoLuongTon>
+    <DonGia>4690000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK002</MaLK>
+    <TenLK>Intel Core Ultra 7 265K (20 Nhân 20 Luồng)</TenLK>
+    <MaLoai>CPU</MaLoai>
+    <HangSX>Intel</HangSX>
+    <ThongSo>Socket LGA1851 | DDR5 | TDP 125W</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>14</SoLuongTon>
+    <DonGia>11490000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK003</MaLK>
+    <TenLK>AMD Ryzen 7 9800X3D (8 Nhân 16 Luồng 3D V-Cache)</TenLK>
+    <MaLoai>CPU</MaLoai>
+    <HangSX>AMD</HangSX>
+    <ThongSo>Socket AM5 | DDR5 | TDP 120W</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>10</SoLuongTon>
+    <DonGia>13690000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK004</MaLK>
+    <TenLK>ASUS TUF Gaming B760M-PLUS WiFi D4</TenLK>
+    <MaLoai>MAIN</MaLoai>
+    <HangSX>ASUS</HangSX>
+    <ThongSo>Socket LGA1700 | DDR4 | mATX</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>20</SoLuongTon>
+    <DonGia>3890000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK005</MaLK>
+    <TenLK>GIGABYTE Z890 AORUS ELITE WIFI7</TenLK>
+    <MaLoai>MAIN</MaLoai>
+    <HangSX>GIGABYTE</HangSX>
+    <ThongSo>Socket LGA1851 | DDR5 | ATX</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>12</SoLuongTon>
+    <DonGia>7990000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK006</MaLK>
+    <TenLK>MSI MAG B650 Tomahawk WiFi DDR5</TenLK>
+    <MaLoai>MAIN</MaLoai>
+    <HangSX>MSI</HangSX>
+    <ThongSo>Socket AM5 | DDR5 | ATX</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>15</SoLuongTon>
+    <DonGia>5990000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK007</MaLK>
+    <TenLK>Kingston Fury Beast 16GB (2x8GB) Bus 3200</TenLK>
+    <MaLoai>RAM</MaLoai>
+    <HangSX>Kingston</HangSX>
+    <ThongSo>DDR4 | 3200MHz | CL16</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>40</SoLuongTon>
+    <DonGia>1190000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK008</MaLK>
+    <TenLK>Corsair Vengeance RGB 32GB (2x16GB) Bus 6000</TenLK>
+    <MaLoai>RAM</MaLoai>
+    <HangSX>Corsair</HangSX>
+    <ThongSo>DDR5 | 6000MHz | Intel XMP / AMD EXPO</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>28</SoLuongTon>
+    <DonGia>3290000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK009</MaLK>
+    <TenLK>GIGABYTE GeForce RTX 4060 Gaming OC 8GB</TenLK>
+    <MaLoai>VGA</MaLoai>
+    <HangSX>GIGABYTE</HangSX>
+    <ThongSo>8GB GDDR6 | Nguồn đề xuất 550W | TDP 115W</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>18</SoLuongTon>
+    <DonGia>8490000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK010</MaLK>
+    <TenLK>ASUS TUF GeForce RTX 4070 Ti SUPER 16GB</TenLK>
+    <MaLoai>VGA</MaLoai>
+    <HangSX>ASUS</HangSX>
+    <ThongSo>16GB GDDR6X | Nguồn đề xuất 750W | TDP 285W</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>9</SoLuongTon>
+    <DonGia>23490000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK011</MaLK>
+    <TenLK>Samsung 990 PRO 1TB NVMe PCIe Gen4x4</TenLK>
+    <MaLoai>SSD</MaLoai>
+    <HangSX>Samsung</HangSX>
+    <ThongSo>M.2 NVMe | Đọc 7450MB/s | Ghi 6900MB/s</ThongSo>
+    <BaoHanh>60</BaoHanh>
+    <SoLuongTon>32</SoLuongTon>
+    <DonGia>2890000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK012</MaLK>
+    <TenLK>Kingston NV3 500GB M.2 PCIe 4.0</TenLK>
+    <MaLoai>SSD</MaLoai>
+    <HangSX>Kingston</HangSX>
+    <ThongSo>M.2 NVMe | Đọc 5000MB/s | Ghi 3000MB/s</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>45</SoLuongTon>
+    <DonGia>1090000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK013</MaLK>
+    <TenLK>Corsair CX650 650W 80 Plus Bronze</TenLK>
+    <MaLoai>PSU</MaLoai>
+    <HangSX>Corsair</HangSX>
+    <ThongSo>Công suất 650W | 80 Plus Bronze | ATX</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>26</SoLuongTon>
+    <DonGia>1490000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK014</MaLK>
+    <TenLK>MSI MAG A850GL PCIE5 850W 80 Plus Gold</TenLK>
+    <MaLoai>PSU</MaLoai>
+    <HangSX>MSI</HangSX>
+    <ThongSo>Công suất 850W | ATX 3.0 PCIe 5.0 | Full Mod</ThongSo>
+    <BaoHanh>60</BaoHanh>
+    <SoLuongTon>16</SoLuongTon>
+    <DonGia>2990000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK015</MaLK>
+    <TenLK>NZXT H6 Flow Panoramic Tempered Glass</TenLK>
+    <MaLoai>CASE</MaLoai>
+    <HangSX>NZXT</HangSX>
+    <ThongSo>Mid Tower | Hỗ trợ ATX / mATX | Kính cường lực</ThongSo>
+    <BaoHanh>24</BaoHanh>
+    <SoLuongTon>15</SoLuongTon>
+    <DonGia>2790000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK016</MaLK>
+    <TenLK>Thermalright Peerless Assassin 120 SE ARGB</TenLK>
+    <MaLoai>COOLER</MaLoai>
+    <HangSX>Thermalright</HangSX>
+    <ThongSo>Tản khí tháp đôi | LGA1700 / LGA1851 / AM5</ThongSo>
+    <BaoHanh>24</BaoHanh>
+    <SoLuongTon>30</SoLuongTon>
+    <DonGia>990000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK017</MaLK>
+    <TenLK>AMD Ryzen 5 7600 (6 Nhân 12 Luồng)</TenLK>
+    <MaLoai>CPU</MaLoai>
+    <HangSX>AMD</HangSX>
+    <ThongSo>Socket AM5 | DDR5 | TDP 65W</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>19</SoLuongTon>
+    <DonGia>5190000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK018</MaLK>
+    <TenLK>ASRock B760M Pro RS DDR5</TenLK>
+    <MaLoai>MAIN</MaLoai>
+    <HangSX>ASRock</HangSX>
+    <ThongSo>Socket LGA1700 | DDR5 | mATX</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>16</SoLuongTon>
+    <DonGia>3490000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK019</MaLK>
+    <TenLK>MSI GeForce RTX 4080 SUPER 16GB Ventus 3X</TenLK>
+    <MaLoai>VGA</MaLoai>
+    <HangSX>MSI</HangSX>
+    <ThongSo>16GB GDDR6X | Nguồn đề xuất 850W | TDP 320W</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>4</SoLuongTon>
+    <DonGia>29990000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK020</MaLK>
+    <TenLK>DeepCool LS720 SE 360mm ARGB Liquid Cooler</TenLK>
+    <MaLoai>COOLER</MaLoai>
+    <HangSX>DeepCool</HangSX>
+    <ThongSo>Tản nước AIO 360mm | LGA1700 / LGA1851 / AM5</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>11</SoLuongTon>
+    <DonGia>2390000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK021</MaLK>
+    <TenLK>Corsair RM750e 750W 80 Plus Gold ATX 3.0</TenLK>
+    <MaLoai>PSU</MaLoai>
+    <HangSX>Corsair</HangSX>
+    <ThongSo>Công suất 750W | 80 Plus Gold | ATX 3.0</ThongSo>
+    <BaoHanh>60</BaoHanh>
+    <SoLuongTon>18</SoLuongTon>
+    <DonGia>2490000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK022</MaLK>
+    <TenLK>Xigmatek Gaming X Mini Tempered Glass</TenLK>
+    <MaLoai>CASE</MaLoai>
+    <HangSX>Xigmatek</HangSX>
+    <ThongSo>Mini Tower | Hỗ trợ mATX | Kính cường lực</ThongSo>
+    <BaoHanh>24</BaoHanh>
+    <SoLuongTon>22</SoLuongTon>
+    <DonGia>890000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK023</MaLK>
+    <TenLK>Cooler Master Hyper 212 Spectrum V3</TenLK>
+    <MaLoai>COOLER</MaLoai>
+    <HangSX>Cooler Master</HangSX>
+    <ThongSo>Tản khí đơn | LGA1700 / AM4</ThongSo>
+    <BaoHanh>24</BaoHanh>
+    <SoLuongTon>25</SoLuongTon>
+    <DonGia>490000</DonGia>
+  </LinhKien>
+  <LinhKien>
+    <MaLK>LK024</MaLK>
+    <TenLK>G.Skill Trident Z5 Neo RGB 32GB Bus 6000</TenLK>
+    <MaLoai>RAM</MaLoai>
+    <HangSX>G.Skill</HangSX>
+    <ThongSo>DDR5 | 6000MHz | AMD EXPO</ThongSo>
+    <BaoHanh>36</BaoHanh>
+    <SoLuongTon>20</SoLuongTon>
+    <DonGia>3390000</DonGia>
+  </LinhKien>
+</NewDataSet>

@@ -1,0 +1,233 @@
+@model BaAnhTai.Models.ProductDetailViewModel
+@{
+    var sp = Model.SanPham;
+    ViewData["Title"] = $"{sp.TenLK} — Ba Anh Tài Tech";
+    var specs = sp.TachThongSo();
+    var isLoggedIn = Context.Session.IsLoggedIn();
+    var currentFullName = Context.Session.GetCurrentFullName();
+}
+
+<div class="subpage-world">
+    <div class="container-xl">
+        <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);margin-bottom:18px;flex-wrap:wrap;">
+            <a href="/" style="color:var(--ink-soft);text-decoration:none;">Trang chủ</a>
+            <span>/</span>
+            <a href="/Products" style="color:var(--ink-soft);text-decoration:none;">Linh kiện PC</a>
+            <span>/</span>
+            <a href="/Products?loai=@sp.Loai" style="color:var(--accent);text-decoration:none;">@Model.TenDanhMuc</a>
+            <span>/</span>
+            <span style="color:#ffffff;">@sp.TenLK</span>
+        </div>
+
+        @if (TempData["ToastSuccess"] is string okMsg)
+        {
+            <div class="alert-banner alert-banner--ok">@okMsg</div>
+        }
+
+        <div class="detail-grid">
+            <div class="glass-card" data-spec>
+                <div class="detail-photo-box">
+                    <img id="detail-main-photo" src="@sp.HinhAnh" alt="@sp.TenLK" />
+                </div>
+
+                @if (Model.GalleryImages.Count > 1)
+                {
+                    <div class="detail-thumbs">
+                        @for (var i = 0; i < Model.GalleryImages.Count; i++)
+                        {
+                            var img = Model.GalleryImages[i];
+                            <button type="button" class="detail-thumb @(i == 0 ? "is-active" : "")" data-gallery-src="@img">
+                                <img src="@img" alt="Góc nhìn @(i + 1)" />
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="glass-card" data-spec>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                    <span class="badge-cat">@sp.Loai</span>
+                    <span class="badge-code">Thương hiệu: @sp.HangSX</span>
+                    <span class="badge-code">Mã SP: @sp.MaLK</span>
+                </div>
+
+                <h1 style="font-size:clamp(22px, 2.3vw, 29px);font-weight:600;line-height:1.32;margin-bottom:10px;">
+                    @sp.TenLK
+                </h1>
+
+                <div style="display:flex;align-items:center;gap:14px;font-size:14.5px;color:var(--ink-soft);flex-wrap:wrap;">
+                    <span>
+                        <strong class="stars">★★★★★</strong>
+                        <strong style="color:#ffffff;margin-left:4px;">@Model.DiemTrungBinh.ToString("0.0")</strong>
+                        (@Model.DanhSachDanhGia.Count đánh giá)
+                    </span>
+                    <span>•</span>
+                    <span>Bảo hành chính hãng: <strong style="color:#ffffff;">@sp.BaoHanh</strong></span>
+                    <span>•</span>
+                    <span style="color:@(sp.SoLuongTon > 0 ? "#4ade80" : "#f87171");font-weight:600;">
+                        @(sp.SoLuongTon > 0 ? $"Còn {sp.SoLuongTon} sản phẩm sẵn kho" : "Tạm hết hàng")
+                    </span>
+                </div>
+
+                <div class="detail-price-tag">@sp.Gia.ToString("N0") ₫</div>
+
+                <p style="font-size:15px;color:var(--ink-soft);line-height:1.65;margin-bottom:16px;">
+                    @sp.MoTa
+                </p>
+
+                <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:10px;">
+                    Thông số kỹ thuật nổi bật
+                </div>
+                <div class="spec-list">
+                    @foreach (var s in specs)
+                    {
+                        <div class="spec-pill-box">✓ @s</div>
+                    }
+                </div>
+
+                <div style="padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed var(--border-accent);font-size:14px;color:var(--ink-soft);margin-bottom:20px;">
+                    <strong style="color:#ffffff;display:block;margin-bottom:4px;">Đặc quyền khi mua tại Ba Anh Tài Tech:</strong>
+                    • Miễn phí lắp đặt, bôi keo tản nhiệt cao cấp và cập nhật BIOS mới nhất.<br />
+                    • Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu nếu lỗi nhà sản xuất).
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <form method="post" action="/Cart/Add" data-require-login="/Products/Detail/@sp.MaLK" style="flex:1;min-width:170px;">
+                        <input type="hidden" name="maLk" value="@sp.MaLK" />
+                        <input type="hidden" name="soLuong" value="1" />
+                        <input type="hidden" name="buyNow" value="true" />
+                        <button type="submit" class="btn-pill btn-pill--primary" style="width:100%;height:46px;" @(sp.SoLuongTon <= 0 ? "disabled" : "")>
+                            Mua Ngay
+                        </button>
+                    </form>
+
+                    <form method="post" action="/Cart/Add" data-ajax-cart data-require-login="/Products/Detail/@sp.MaLK" style="flex:1;min-width:170px;">
+                        <input type="hidden" name="maLk" value="@sp.MaLK" />
+                        <input type="hidden" name="soLuong" value="1" />
+                        <button type="submit" class="btn-pill btn-pill--ghost" style="width:100%;height:46px;" @(sp.SoLuongTon <= 0 ? "disabled" : "")>
+                            + Thêm Vào Giỏ Hàng
+                        </button>
+                    </form>
+
+                    <a href="/Builder?add=@sp.MaLK" @(isLoggedIn ? "" : $"data-require-login=/Builder?add={sp.MaLK}") class="btn-pill btn-pill--ghost" style="height:46px;">
+                        Lắp Vào Build PC
+                    </a>
+
+                    <form method="post" action="/Compare/Add" data-ajax-compare>
+                        <input type="hidden" name="maLk" value="@sp.MaLK" />
+                        <button type="submit" class="btn-pill btn-pill--ghost" style="height:46px;">
+                            So Sánh
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khối Đánh Giá Sao & Nhận Xét (Guest chỉ đọc, đăng nhập mới được viết) -->
+        <div class="builder-layout" id="reviews" style="margin-bottom:42px;">
+            <div class="glass-card" data-spec>
+                <p class="eyebrow">Trải Nghiệm Thực Tế</p>
+                <h2 style="font-size:22px;font-weight:600;margin-bottom:18px;">
+                    Đánh Giá Từ Khách Hàng (@Model.DanhSachDanhGia.Count)
+                </h2>
+
+                @if (Model.DanhSachDanhGia.Count == 0)
+                {
+                    <p style="color:var(--ink-soft);font-size:15px;">Chưa có nhận xét nào cho sản phẩm này.</p>
+                }
+                else
+                {
+                    @foreach (var dg in Model.DanhSachDanhGia)
+                    {
+                        <div class="review-item">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:8px;">
+                                <div>
+                                    <strong style="color:#ffffff;font-size:15.5px;">@dg.HoTen</strong>
+                                    <span style="font-size:12.5px;color:#4ade80;margin-left:8px;">✓ Đã mua hàng</span>
+                                </div>
+                                <span style="font-size:13px;color:var(--ink-faint);">@dg.Ngay</span>
+                            </div>
+                            <div class="stars" style="font-size:14px;margin-bottom:6px;">
+                                @(new string('★', dg.SoSao))@(new string('☆', 5 - dg.SoSao))
+                            </div>
+                            <div style="font-weight:600;font-size:15.5px;margin-bottom:4px;">@dg.TieuDe</div>
+                            <p style="font-size:14.5px;color:var(--ink-soft);">@dg.NoiDung</p>
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="glass-card" data-spec>
+                <p class="eyebrow">Chia Sẻ Trải Nghiệm</p>
+                <h2 style="font-size:21px;font-weight:600;margin-bottom:16px;">Viết Đánh Giá Sản Phẩm</h2>
+
+                @if (!isLoggedIn)
+                {
+                    <div style="padding:26px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed var(--border-accent);text-align:center;">
+                        <p style="font-size:15px;color:var(--ink-soft);margin-bottom:16px;">
+                            Khách vãng lai chỉ có quyền xem đánh giá. Vui lòng đăng nhập tài khoản để gửi đánh giá 5 sao và bình luận sản phẩm.
+                        </p>
+                        <a href="/Account/Login?returnUrl=/Products/Detail/@sp.MaLK" data-open-auth-modal class="btn-pill btn-pill--primary">
+                            Đăng Nhập Để Viết Đánh Giá
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <form method="post" action="/Products/AddReview">
+                        <input type="hidden" name="maLk" value="@sp.MaLK" />
+                        <div class="form-group">
+                            <label class="form-label">Người đánh giá</label>
+                            <input type="text" name="hoTen" value="@currentFullName" readonly class="field-input" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Mức độ hài lòng (Tích hoặc vuốt kéo để chọn số sao)</label>
+                            <input type="hidden" name="soSao" id="review-star-input" value="5" />
+                            <div class="star-swipe-widget" id="star-swipe-widget">
+                                <div class="star-swipe-row">
+                                    <div class="star-swipe-track" id="star-swipe-track" role="radiogroup" aria-label="Chọn số sao đánh giá">
+                                        <button type="button" class="star-tick-item is-lit" data-star-val="1" aria-label="1 sao">★</button>
+                                        <button type="button" class="star-tick-item is-lit" data-star-val="2" aria-label="2 sao">★</button>
+                                        <button type="button" class="star-tick-item is-lit" data-star-val="3" aria-label="3 sao">★</button>
+                                        <button type="button" class="star-tick-item is-lit" data-star-val="4" aria-label="4 sao">★</button>
+                                        <button type="button" class="star-tick-item is-lit" data-star-val="5" aria-label="5 sao">★</button>
+                                    </div>
+                                    <span class="star-level-badge" id="review-star-label">✓ 5 sao — Rất hài lòng</span>
+                                </div>
+                                <input type="range" min="1" max="5" step="1" value="5" id="review-star-slider" class="star-swipe-slider" aria-label="Vuốt chọn mức sao" />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tiêu đề ngắn *</label>
+                            <input type="text" name="tieuDe" required class="field-input" placeholder="VD: Hiệu năng vượt mong đợi, chạy rất mát" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nội dung nhận xét chi tiết *</label>
+                            <textarea name="noiDung" rows="3" required class="field-textarea" placeholder="Chia sẻ cảm nhận thực tế về sản phẩm..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-pill btn-pill--primary" style="width:100%;" id="btn-submit-review">Gửi Đánh Giá</button>
+                    </form>
+                }
+            </div>
+        </div>
+
+        <section class="section-block" style="padding-top:12px;">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Gợi Ý Nâng Cấp Đồng Bộ</p>
+                    <h2 class="section-title">Linh Kiện Phối Ghép Tương Thích Tốt Nhất</h2>
+                </div>
+                <a href="/Products" class="btn-pill btn-pill--ghost">Xem toàn bộ cửa hàng &#8594;</a>
+            </div>
+
+            <div class="parts-grid">
+                @foreach (var rel in Model.GoiYMuaKem)
+                {
+                    <partial name="_ProductCard" model="rel" />
+                }
+            </div>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,235 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Warranties>
+  <Warranty serial_number="SN-LK002-20261209-01" order_id="DH0001" product_id="LK002" phone="0905123888" status="Đang hiệu lực">
+    <product_name>AMD Ryzen 7 9800X3D (Up to 5.2GHz, 8 Nhân 16 Luồng, 104MB Cache)</product_name>
+    <customer_name>Nguyễn Minh Anh</customer_name>
+    <purchase_date>2026-12-09</purchase_date>
+    <expiry_date>2029-12-09</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Kích hoạt bảo hành điện tử chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK003-20261209-02" order_id="DH0001" product_id="LK003" phone="0905123888" status="Đang hiệu lực">
+    <product_name>GeForce RTX 4080 SUPER 16GB GDDR6X Triple-Fan OC</product_name>
+    <customer_name>Nguyễn Minh Anh</customer_name>
+    <purchase_date>2026-12-09</purchase_date>
+    <expiry_date>2029-12-09</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Kích hoạt bảo hành điện tử chính hãng 36 tháng</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK009-20261210-01" order_id="DH0002" product_id="LK009" phone="0934882910" status="Đang hiệu lực">
+    <product_name>SSD Samsung 990 PRO 2TB M.2 NVMe PCIe Gen4 x4</product_name>
+    <customer_name>Trần Bảo Ngọc</customer_name>
+    <purchase_date>2026-12-10</purchase_date>
+    <expiry_date>2029-12-10</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Kích hoạt bảo hành điện tử chính hãng 36 tháng</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK002-20261216-01" order_id="DH0004" product_id="LK002" phone="0796777437" status="Đang hiệu lực">
+    <product_name>AMD Ryzen 7 9800X3D (Up to 5.2GHz, 8 Nhân 16 Luồng, 104MB Cache)</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK006-20261216-02" order_id="DH0004" product_id="LK006" phone="0796777437" status="Đang hiệu lực">
+    <product_name>MSI MAG B650 Tomahawk WiFi DDR5</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK004-20261216-03" order_id="DH0004" product_id="LK004" phone="0796777437" status="Đang hiệu lực">
+    <product_name>GeForce RTX 4070 Ti SUPER 16GB GDDR6X Overclocked</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK008-20261216-04" order_id="DH0004" product_id="LK008" phone="0796777437" status="Đang hiệu lực">
+    <product_name>G.Skill Trident Z5 Neo 64GB (2x32GB) DDR5 6000MHz CL30</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK009-20261216-05" order_id="DH0004" product_id="LK009" phone="0796777437" status="Đang hiệu lực">
+    <product_name>SSD Samsung 990 PRO 2TB M.2 NVMe PCIe Gen4 x4</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK010-20261216-06" order_id="DH0004" product_id="LK010" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Nguồn Seasonic VERTEX GX-1000 1000W 80 Plus Gold ATX 3.1</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK011-20261216-07" order_id="DH0004" product_id="LK011" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Vỏ Case Panoramic Tempered Glass Mid-Tower ARGB</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK012-20261216-08" order_id="DH0004" product_id="LK012" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Tản Nhiệt Khí Noctua Dual-Tower Premium 6 Heatpipes</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK001-20261216-01" order_id="DH0005" product_id="LK001" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK005-20261216-02" order_id="DH0005" product_id="LK005" phone="0796777437" status="Đang hiệu lực">
+    <product_name>ASUS ROG Strix Z890-F Gaming WiFi 7 DDR5</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK003-20261216-03" order_id="DH0005" product_id="LK003" phone="0796777437" status="Đang hiệu lực">
+    <product_name>GeForce RTX 4080 SUPER 16GB GDDR6X Triple-Fan OC</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK007-20261216-04" order_id="DH0005" product_id="LK007" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Corsair Dominator Platinum RGB 32GB (2x16GB) DDR5 6400MHz</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK009-20261216-05" order_id="DH0005" product_id="LK009" phone="0796777437" status="Đang hiệu lực">
+    <product_name>SSD Samsung 990 PRO 2TB M.2 NVMe PCIe Gen4 x4</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK010-20261216-06" order_id="DH0005" product_id="LK010" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Nguồn Seasonic VERTEX GX-1000 1000W 80 Plus Gold ATX 3.1</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK011-20261216-07" order_id="DH0005" product_id="LK011" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Vỏ Case Panoramic Tempered Glass Mid-Tower ARGB</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK012-20261216-08" order_id="DH0005" product_id="LK012" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Tản Nhiệt Khí Noctua Dual-Tower Premium 6 Heatpipes</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK001-20261216-01" order_id="DH0006" product_id="LK001" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK005-20261216-02" order_id="DH0006" product_id="LK005" phone="0796777437" status="Đang hiệu lực">
+    <product_name>ASUS ROG Strix Z890-F Gaming WiFi 7 DDR5</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK003-20261216-03" order_id="DH0006" product_id="LK003" phone="0796777437" status="Đang hiệu lực">
+    <product_name>GeForce RTX 4080 SUPER 16GB GDDR6X Triple-Fan OC</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK007-20261216-04" order_id="DH0006" product_id="LK007" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Corsair Dominator Platinum RGB 32GB (2x16GB) DDR5 6400MHz</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK009-20261216-05" order_id="DH0006" product_id="LK009" phone="0796777437" status="Đang hiệu lực">
+    <product_name>SSD Samsung 990 PRO 2TB M.2 NVMe PCIe Gen4 x4</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK010-20261216-06" order_id="DH0006" product_id="LK010" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Nguồn Seasonic VERTEX GX-1000 1000W 80 Plus Gold ATX 3.1</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK011-20261216-07" order_id="DH0006" product_id="LK011" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Vỏ Case Panoramic Tempered Glass Mid-Tower ARGB</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK012-20261216-08" order_id="DH0006" product_id="LK012" phone="0796777437" status="Đang hiệu lực">
+    <product_name>Tản Nhiệt Khí Noctua Dual-Tower Premium 6 Heatpipes</product_name>
+    <customer_name>Quản Trị Viên Chính (Main)</customer_name>
+    <purchase_date>2026-12-16</purchase_date>
+    <expiry_date>2029-12-16</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK001-20261217-01" order_id="DH0007" product_id="LK001" phone="0905123888" status="Đang hiệu lực">
+    <product_name>Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)</product_name>
+    <customer_name>Nguyễn Minh Anh</customer_name>
+    <purchase_date>2026-12-17</purchase_date>
+    <expiry_date>2029-12-17</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+  <Warranty serial_number="SN-LK001-20261217-01" order_id="DH0018" product_id="LK001" phone="0905123888" status="Đang hiệu lực">
+    <product_name>Intel Core Ultra 7 265K (Up to 5.5GHz, 20 Nhân 20 Luồng)</product_name>
+    <customer_name>Nguyễn Minh Anh</customer_name>
+    <purchase_date>2026-12-17</purchase_date>
+    <expiry_date>2029-12-17</expiry_date>
+    <warranty_months>36</warranty_months>
+    <note>Bảo hành chính hãng 36 tháng (1 đổi 1 trong 30 ngày đầu)</note>
+  </Warranty>
+</Warranties>

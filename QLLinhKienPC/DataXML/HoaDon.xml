@@ -1,0 +1,60 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="HoaDon" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="HoaDon">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaHD" type="xs:string" minOccurs="0" />
+                <xs:element name="MaKH" type="xs:string" minOccurs="0" />
+                <xs:element name="MaNV" type="xs:string" minOccurs="0" />
+                <xs:element name="NgayLap" type="xs:string" minOccurs="0" />
+                <xs:element name="TongTien" type="xs:decimal" minOccurs="0" />
+                <xs:element name="TrangThai" type="xs:string" minOccurs="0" />
+                <xs:element name="GhiChu" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <HoaDon>
+    <MaHD>HD001</MaHD>
+    <MaKH>KH001</MaKH>
+    <MaNV>NV002</MaNV>
+    <NgayLap>2026-12-10 09:30:00</NgayLap>
+    <TongTien>19350000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+    <GhiChu>Khách lắp trọn bộ PC Gaming tầm trung</GhiChu>
+  </HoaDon>
+  <HoaDon>
+    <MaHD>HD002</MaHD>
+    <MaKH>KH002</MaKH>
+    <MaNV>NV002</MaNV>
+    <NgayLap>2026-12-14 15:15:00</NgayLap>
+    <TongTien>26380000</TongTien>
+    <TrangThai>Đã xác nhận</TrangThai>
+    <GhiChu>Nâng cấp VGA RTX 4070 Ti Super + SSD 1TB</GhiChu>
+  </HoaDon>
+  <HoaDon>
+    <MaHD>HD003</MaHD>
+    <MaKH>KH003</MaKH>
+    <MaNV />
+    <NgayLap>2026-12-17 19:40:00</NgayLap>
+    <TongTien>22970000</TongTien>
+    <TrangThai>Chờ xác nhận</TrangThai>
+    <GhiChu>Khách đặt Combo Ryzen 7 9800X3D + Main B650 + RAM DDR5</GhiChu>
+  </HoaDon>
+  <HoaDon>
+    <MaHD>HD004</MaHD>
+    <MaKH>KH001</MaKH>
+    <MaNV />
+    <NgayLap>2026-12-17 21:10:00</NgayLap>
+    <TongTien>2890000</TongTien>
+    <TrangThai>Chờ xác nhận</TrangThai>
+    <GhiChu>Khách đặt mua thêm ổ cứng Samsung 990 PRO 1TB</GhiChu>
+  </HoaDon>
+</NewDataSet>

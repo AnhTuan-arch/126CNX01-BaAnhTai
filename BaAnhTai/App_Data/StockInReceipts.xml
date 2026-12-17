@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StockInReceipts>
+  <Receipt id="NK-20261201-01" supplier="Synnex FPT" created_at="2026-12-01 09:30" created_by="main" total_cost="176000000">
+    <Item product_id="LK001" product_name="Intel Core Ultra 7 265K" quantity="10" unit_cost="9600000" line_cost="96000000" />
+    <Item product_id="LK003" product_name="GeForce RTX 4080 SUPER 16GB" quantity="3" unit_cost="26666666" line_cost="80000000" />
+  </Receipt>
+</StockInReceipts>

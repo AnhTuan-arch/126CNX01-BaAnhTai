@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AiConsultMessages>
+  <ConsultSession timestamp="2026-12-16 21:40:05" engine="LocalInventoryAI">
+    <Prompt>Tư vấn dàn PC Gaming 2K tầm 25 triệu còn hàng</Prompt>
+    <Reply>Gợi ý cấu hình đồng bộ Socket sẵn kho (8 linh kiện):
+• CPU: [LK002] AMD Ryzen 7 9800X3D (Up to 5.2GHz, 8 Nhân 16 Luồng, 104MB Cache) (13,690,000đ)
+• Mainboard: [LK006] MSI MAG B650 Tomahawk WiFi DDR5 (6,490,000đ)
+• VGA: [LK004] GeForce RTX 4070 Ti SUPER 16GB GDDR6X Overclocked (23,490,000đ)
+• RAM: [LK007] Corsair Dominator Platinum RGB 32GB (2x16GB) DDR5 6400MHz (4,690,000đ)
+• SSD: [LK009] SSD Samsung 990 PRO 2TB M.2 NVMe PCIe Gen4 x4 (4,590,000đ)
+• PSU: [LK010] Nguồn Seasonic VERTEX GX-1000 1000W 80 Plus Gold ATX 3.1 (4,990,000đ)
+• Case: [LK011] Vỏ Case Panoramic Tempered Glass Mid-Tower ARGB (3,650,000đ)
+• Cooler: [LK012] Tản Nhiệt Khí Noctua Dual-Tower Premium 6 Heatpipes (2,890,000đ)
+Tổng dự toán: 64,480,000 ₫ (Áp mã BUILDPC5 giảm thêm tới 2.000.000đ). Bấm nút bên dưới để nạp thẳng sang Build PC!</Reply>
+    <SuggestedCodes>LK002,LK006,LK004,LK007,LK009,LK010,LK011,LK012</SuggestedCodes>
+  </ConsultSession>
+  <ConsultSession timestamp="2026-12-17 08:53:37" engine="LocalInventoryAI">
+    <Prompt>chào bạn</Prompt>
+    <Reply>Gợi ý cấu hình đồng bộ Socket sẵn kho (8 linh kiện):
+• CPU: [LK002] AMD Ryzen 7 9800X3D (Up to 5.2GHz, 8 Nhân 16 Luồng, 104MB Cache) (13,690,000đ)
+• Mainboard: [LK006] MSI MAG B650 Tomahawk WiFi DDR5 (6,490,000đ)
+• VGA: [LK025] GIGABYTE GeForce RTX 4060 Gaming OC 8GB GDDR6 (8,490,000đ)
+• RAM: [LK028] Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz (1,090,000đ)
+• SSD: [LK030] SSD Kingston NV2 500GB M.2 NVMe PCIe Gen4 x4 (1,050,000đ)
+• PSU: [LK033] Nguồn DeepCool PK650D 650W 80 Plus Bronze (1,390,000đ)
+• Case: [LK035] Vỏ Case ASUS Prime AP201 Tempered Glass Micro-ATX Nhỏ Gọn (1,890,000đ)
+• Cooler: [LK037] Tản Nhiệt Khí DeepCool AK400 Digital Màn Hình Hiển Thị Nhiệt Độ (890,000đ)
+Tổng dự toán: 34,980,000 ₫ (Áp mã BUILDPC5 giảm thêm tới 2.000.000đ). Bấm nút bên dưới để nạp thẳng sang Build PC!</Reply>
+    <SuggestedCodes>LK002,LK006,LK025,LK028,LK030,LK033,LK035,LK037</SuggestedCodes>
+  </ConsultSession>
+  <ConsultSession timestamp="2026-12-17 18:37:17" engine="LocalInventoryAI">
+    <Prompt>chào</Prompt>
+    <Reply>Gợi ý cấu hình đồng bộ Socket sẵn kho (8 linh kiện):
+• CPU: [LK002] AMD Ryzen 7 9800X3D (Up to 5.2GHz, 8 Nhân 16 Luồng, 104MB Cache) (13,690,000đ)
+• Mainboard: [LK006] MSI MAG B650 Tomahawk WiFi DDR5 (6,490,000đ)
+• VGA: [LK025] GIGABYTE GeForce RTX 4060 Gaming OC 8GB GDDR6 (8,490,000đ)
+• RAM: [LK028] Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz (1,090,000đ)
+• SSD: [LK030] SSD Kingston NV2 500GB M.2 NVMe PCIe Gen4 x4 (1,050,000đ)
+• PSU: [LK033] Nguồn DeepCool PK650D 650W 80 Plus Bronze (1,390,000đ)
+• Case: [LK035] Vỏ Case ASUS Prime AP201 Tempered Glass Micro-ATX Nhỏ Gọn (1,890,000đ)
+• Cooler: [LK037] Tản Nhiệt Khí DeepCool AK400 Digital Màn Hình Hiển Thị Nhiệt Độ (890,000đ)
+Tổng dự toán: 34,980,000 ₫ (Áp mã BUILDPC5 giảm thêm tới 2.000.000đ). Bấm nút bên dưới để nạp thẳng sang Build PC!</Reply>
+    <SuggestedCodes>LK002,LK006,LK025,LK028,LK030,LK033,LK035,LK037</SuggestedCodes>
+  </ConsultSession>
+  <ConsultSession timestamp="2026-12-17 21:38:00" engine="SmartIntentAI">
+    <Prompt>chào</Prompt>
+    <Reply>Chào bạn! Mình là Trợ lý AI Kỹ Thuật của Ba Anh Tài Tech (kho hiện sẵn 68 mã linh kiện chính hãng).
+Bạn muốn mình hỗ trợ mục nào hôm nay?
+• Lên cấu hình trọn bộ đúng ngân sách (VD: "Build PC Gaming 15 triệu", "Máy đồ họa 30 triệu")
+• Tìm lẻ linh kiện (VD: "Card màn hình dưới 10 triệu", "CPU Intel tầm 5 triệu")
+• Tư vấn nâng cấp &amp; kiểm tra tương thích Socket / RAM / Nguồn</Reply>
+    <SuggestedCodes></SuggestedCodes>
+  </ConsultSession>
+  <ConsultSession timestamp="2026-12-17 21:38:05" engine="SmartIntentAI">
+    <Prompt>ok</Prompt>
+    <Reply>Chào bạn! Mình là Trợ lý AI Kỹ Thuật của Ba Anh Tài Tech (kho hiện sẵn 68 mã linh kiện chính hãng).
+Bạn muốn mình hỗ trợ mục nào hôm nay?
+• Lên cấu hình trọn bộ đúng ngân sách (VD: "Build PC Gaming 15 triệu", "Máy đồ họa 30 triệu")
+• Tìm lẻ linh kiện (VD: "Card màn hình dưới 10 triệu", "CPU Intel tầm 5 triệu")
+• Tư vấn nâng cấp &amp; kiểm tra tương thích Socket / RAM / Nguồn</Reply>
+    <SuggestedCodes></SuggestedCodes>
+  </ConsultSession>
+  <ConsultSession timestamp="2026-12-17 21:38:16" engine="PrecisionInventoryAI">
+    <Prompt>43242</Prompt>
+    <Reply>Để mình tư vấn chính xác nhất với nhu cầu của bạn, bạn cho mình biết thêm nhé:
+1. Ngân sách dự kiến của bạn khoảng bao nhiêu triệu (VD: 12 triệu, 20 triệu, 35 triệu)?
+2. Bạn dùng máy chủ yếu để Chơi game (Full HD / 2K / 4K), Làm đồ họa 3D / Dựng phim, hay Lập trình / Văn phòng?</Reply>
+    <SuggestedCodes></SuggestedCodes>
+  </ConsultSession>
+  <ConsultSession timestamp="2026-12-17 21:38:28" engine="PrecisionInventoryAI">
+    <Prompt>sfsrfrfrsfsr</Prompt>
+    <Reply>Để mình tư vấn chính xác nhất với nhu cầu của bạn, bạn cho mình biết thêm nhé:
+1. Ngân sách dự kiến của bạn khoảng bao nhiêu triệu (VD: 12 triệu, 20 triệu, 35 triệu)?
+2. Bạn dùng máy chủ yếu để Chơi game (Full HD / 2K / 4K), Làm đồ họa 3D / Dựng phim, hay Lập trình / Văn phòng?</Reply>
+    <SuggestedCodes></SuggestedCodes>
+  </ConsultSession>
+</AiConsultMessages>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachCombo>
+  <Combo MaCombo="CB01" PhanKhuc="Flagship Gaming &amp; 3D" GiamGia="3500000" HinhAnh="/images/real-parts/hero-rig-1.jpg">
+    <TenCombo>Ba Anh Tài Cyber Apex RTX 4080 SUPER</TenCombo>
+    <MoTaNgan>Chiến mượt mọi tựa game 4K Ultra Ray Tracing và dựng hình 3D thời gian thực tốc độ cao.</MoTaNgan>
+    <DanhSachMaLK>LK002,LK003,LK006,LK007,LK009,LK010,LK011</DanhSachMaLK>
+  </Combo>
+  <Combo MaCombo="CB02" PhanKhuc="AI &amp; Creator Workstation" GiamGia="2800000" HinhAnh="/images/real-parts/hero-rig-2.jpg">
+    <TenCombo>Ba Anh Tài Studio Ultra 7 Z890 Creator</TenCombo>
+    <MoTaNgan>Máy trạm chuyên nghiệp 20 nhân kết hợp 64GB RAM DDR5 và Thunderbolt 5 cho kiến trúc sư &amp; kỹ sư AI.</MoTaNgan>
+    <DanhSachMaLK>LK001,LK004,LK005,LK008,LK009,LK010,LK012</DanhSachMaLK>
+  </Combo>
+  <Combo MaCombo="CB03" PhanKhuc="Esports 2K 240Hz" GiamGia="1900000" HinhAnh="/images/real-parts/combo-workstation.jpg">
+    <TenCombo>Ba Anh Tài Quantum X3D Pro Gaming</TenCombo>
+    <MoTaNgan>Tối ưu FPS đỉnh cao cho màn hình tần số quét 240Hz–360Hz với công nghệ 3D V-Cache và 16GB VRAM.</MoTaNgan>
+    <DanhSachMaLK>LK002,LK004,LK006,LK007,LK009,LK012</DanhSachMaLK>
+  </Combo>
+</DanhSachCombo>

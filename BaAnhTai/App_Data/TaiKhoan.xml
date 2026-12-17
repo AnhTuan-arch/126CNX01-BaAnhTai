@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachTaiKhoan>
+  <TaiKhoan TenDangNhap="admin" VaiTro="QuanTri" TrangThai="HoatDong">
+    <MatKhau>123456</MatKhau>
+    <HoTen>Quản Trị Viên Ba Anh Tài</HoTen>
+    <Email>admin@baanhtai.pc</Email>
+  </TaiKhoan>
+  <TaiKhoan TenDangNhap="kythuat" VaiTro="NhanVien" TrangThai="HoatDong">
+    <MatKhau>123456</MatKhau>
+    <HoTen>Kỹ Sư Lắp Ráp Linh Kiện</HoTen>
+    <Email>build@baanhtai.pc</Email>
+  </TaiKhoan>
+</DanhSachTaiKhoan>

@@ -1,0 +1,206 @@
+@{
+    var activeTab = (ViewBag.ActiveTab as string ?? "login").ToLowerInvariant();
+    var selectedRole = (ViewBag.SelectedRole as string ?? "CUSTOMER").ToUpperInvariant();
+    var returnUrl = ViewBag.ReturnUrl as string ?? Context.Request.Query["returnUrl"].ToString();
+    var isModal = ViewData["IsAuthModal"] as bool? == true;
+    var uid = isModal ? "modal" : "page";
+}
+
+<div class="app-auth-card" data-auth-widget>
+    <div class="app-auth-topbar">
+        @if (isModal)
+        {
+            <button type="button" class="app-auth-back" data-close-auth-modal aria-label="Đóng">&#8592;</button>
+        }
+        else
+        {
+            <a href="/" class="app-auth-back" aria-label="Quay lại Trang chủ">&#8592;</a>
+        }
+    </div>
+
+    <div class="app-auth-brand">
+        <div class="app-auth-brand__logo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="5" width="14" height="14" rx="3" />
+                <rect x="9" y="9" width="6" height="6" rx="1" />
+                <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+            </svg>
+        </div>
+        <div class="app-auth-brand__name">Ba Anh Tài Tech</div>
+        <div class="app-auth-brand__sub">Tự Build PC chuẩn xác</div>
+    </div>
+
+    @if (!isModal && TempData["AuthError"] is string authErr)
+    {
+        <div class="alert-banner alert-banner--err" style="margin-bottom:14px;">@authErr</div>
+    }
+    @if (!isModal && TempData["AuthSuccess"] is string authOk)
+    {
+        <div class="alert-banner alert-banner--ok" style="margin-bottom:14px;">@authOk</div>
+    }
+
+    <!-- Thanh chuyển 2 Tab gọn đẹp kiểu App: Đăng nhập | Đăng ký -->
+    <div class="app-auth-tabs" role="tablist">
+        <button type="button" class="app-auth-tab @(activeTab != "register" ? "is-active" : "")" data-auth-tab="login">
+            Đăng nhập
+        </button>
+        <button type="button" class="app-auth-tab @(activeTab == "register" ? "is-active" : "")" data-auth-tab="register">
+            Đăng ký
+        </button>
+    </div>
+
+    <!-- TAB 1: ĐĂNG NHẬP -->
+    <div class="auth-tab-pane @(activeTab == "login" ? "is-active" : "")" data-auth-pane="login">
+        <h2 class="app-auth-heading">Chào mừng trở lại</h2>
+
+        <form method="post" action="/Account/Login">
+            <input type="hidden" name="returnUrl" value="@returnUrl" data-auth-return-input />
+
+            <div class="app-role-label">Đăng nhập với vai trò</div>
+            <div class="app-role-pills">
+                <label class="app-role-pill">
+                    <input type="radio" name="selectedRole" value="CUSTOMER" @(selectedRole == "CUSTOMER" ? "checked" : "") />
+                    <span class="app-role-pill__ui">Khách hàng</span>
+                </label>
+                <label class="app-role-pill">
+                    <input type="radio" name="selectedRole" value="STAFF" @(selectedRole == "STAFF" ? "checked" : "") />
+                    <span class="app-role-pill__ui">Nhân viên</span>
+                </label>
+                <label class="app-role-pill">
+                    <input type="radio" name="selectedRole" value="MAIN" @(selectedRole == "MAIN" ? "checked" : "") />
+                    <span class="app-role-pill__ui">Quản trị</span>
+                </label>
+            </div>
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6" /></svg>
+                </span>
+                <input type="text" id="login-user-@uid" name="username" value="@(ViewBag.EnteredUsername)" required class="app-input" placeholder="Tên đăng nhập" />
+            </div>
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+                </span>
+                <input type="password" id="login-pass-@uid" name="password" required class="app-input" placeholder="Mật khẩu" />
+                <button type="button" class="app-eye-btn" data-toggle-password="login-pass-@uid" aria-label="Hiện hoặc ẩn mật khẩu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" /><circle cx="12" cy="12" r="3" /></svg>
+                </button>
+            </div>
+
+            <div class="app-forgot-row">
+                <button type="button" class="app-forgot-link" data-auth-tab="forgot">Quên mật khẩu?</button>
+            </div>
+
+            <button type="submit" class="app-submit-btn">Đăng nhập</button>
+
+            <div class="test-account-chips" style="justify-content:center;margin-top:14px;">
+                <button type="button" class="test-account-chip" data-fill-account="minhanh|1234|CUSTOMER">Khách: minhanh</button>
+                <button type="button" class="test-account-chip" data-fill-account="nhanvien|Nv1234|STAFF">NV: nhanvien</button>
+                <button type="button" class="test-account-chip" data-fill-account="main|Abc123|MAIN">Admin: main</button>
+            </div>
+        </form>
+
+        <form method="post" action="/Account/BrowseAsGuest" style="margin-top:10px;text-align:center;">
+            <button type="submit" style="background:none;border:0;color:var(--ink-soft);font-size:13px;cursor:pointer;text-decoration:underline;">
+                Xem với tư cách Khách vãng lai
+            </button>
+        </form>
+    </div>
+
+    <!-- TAB 2: ĐĂNG KÝ TÀI KHOẢN MỚI -->
+    <div class="auth-tab-pane @(activeTab == "register" ? "is-active" : "")" data-auth-pane="register">
+        <h2 class="app-auth-heading">Tạo tài khoản mới</h2>
+
+        <form method="post" action="/Account/Register">
+            <input type="hidden" name="returnUrl" value="@returnUrl" data-auth-return-input />
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" /><circle cx="9" cy="10" r="2" /><path d="M15 9h3M15 13h3M6 16c.8-1.5 2-2.2 3-2.2s2.2.7 3 2.2" /></svg>
+                </span>
+                <input type="text" name="fullName" value="@(ViewBag.RegFullName)" required class="app-input" placeholder="Họ và tên" />
+            </div>
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z" /></svg>
+                </span>
+                <input type="tel" name="phone" value="@(ViewBag.RegPhone)" required pattern="0(3|5|7|8|9)[0-9]{8}" class="app-input" placeholder="Số điện thoại (10 số)" />
+            </div>
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6" /></svg>
+                </span>
+                <input type="text" name="username" value="@(ViewBag.RegUsername)" required minlength="3" class="app-input" placeholder="Tên đăng nhập" />
+            </div>
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+                </span>
+                <input type="password" id="reg-pass-@uid" name="password" required minlength="4" class="app-input" placeholder="Mật khẩu" />
+                <button type="button" class="app-eye-btn" data-toggle-password="reg-pass-@uid" aria-label="Hiện hoặc ẩn mật khẩu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" /><circle cx="12" cy="12" r="3" /></svg>
+                </button>
+            </div>
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+                </span>
+                <input type="password" id="reg-confirm-@uid" name="confirmPassword" required minlength="4" class="app-input" placeholder="Xác nhận mật khẩu" />
+                <button type="button" class="app-eye-btn" data-toggle-password="reg-confirm-@uid" aria-label="Hiện hoặc ẩn mật khẩu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" /><circle cx="12" cy="12" r="3" /></svg>
+                </button>
+            </div>
+
+            <button type="submit" class="app-submit-btn" style="margin-top:6px;">Đăng ký</button>
+        </form>
+    </div>
+
+    <!-- KHÔI PHỤC MẬT KHẨU GỌN -->
+    <div class="auth-tab-pane @(activeTab == "forgot" ? "is-active" : "")" data-auth-pane="forgot">
+        <h2 class="app-auth-heading">Đặt lại mật khẩu</h2>
+
+        <form method="post" action="/Account/ForgotPassword">
+            <input type="hidden" name="returnUrl" value="@returnUrl" data-auth-return-input />
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6" /></svg>
+                </span>
+                <input type="text" name="username" required class="app-input" placeholder="Tên đăng nhập của bạn" />
+            </div>
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z" /></svg>
+                </span>
+                <input type="text" name="phoneOrEmail" required class="app-input" placeholder="Số điện thoại hoặc Email đăng ký" />
+            </div>
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+                </span>
+                <input type="password" name="newPassword" required minlength="4" class="app-input" placeholder="Mật khẩu mới" />
+            </div>
+
+            <div class="app-input-wrap">
+                <span class="app-input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+                </span>
+                <input type="password" name="confirmPassword" required minlength="4" class="app-input" placeholder="Xác nhận mật khẩu mới" />
+            </div>
+
+            <button type="submit" class="app-submit-btn" style="margin-top:6px;">Cập nhật mật khẩu</button>
+
+            <div style="text-align:center;margin-top:12px;">
+                <button type="button" class="app-forgot-link" data-auth-tab="login">&#8592; Quay lại Đăng nhập</button>
+            </div>
+        </form>
+    </div>
+</div>

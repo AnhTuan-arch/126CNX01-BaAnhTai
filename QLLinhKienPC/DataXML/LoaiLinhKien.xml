@@ -1,0 +1,60 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:MainDataTable="LoaiLinhKien" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="LoaiLinhKien">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaLoai" type="xs:string" minOccurs="0" />
+                <xs:element name="TenLoai" type="xs:string" minOccurs="0" />
+                <xs:element name="MoTa" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <LoaiLinhKien>
+    <MaLoai>CPU</MaLoai>
+    <TenLoai>Vi xử lý (CPU)</TenLoai>
+    <MoTa>Bộ vi xử lý trung tâm Intel &amp; AMD</MoTa>
+  </LoaiLinhKien>
+  <LoaiLinhKien>
+    <MaLoai>MAIN</MaLoai>
+    <TenLoai>Bo mạch chủ (Main)</TenLoai>
+    <MoTa>Bo mạch chủ đồng bộ Socket &amp; chuẩn RAM</MoTa>
+  </LoaiLinhKien>
+  <LoaiLinhKien>
+    <MaLoai>RAM</MaLoai>
+    <TenLoai>Bộ nhớ trong (RAM)</TenLoai>
+    <MoTa>Bộ nhớ RAM DDR4 / DDR5 hiệu năng cao</MoTa>
+  </LoaiLinhKien>
+  <LoaiLinhKien>
+    <MaLoai>VGA</MaLoai>
+    <TenLoai>Card đồ họa (VGA)</TenLoai>
+    <MoTa>Card màn hình rời NVIDIA GeForce &amp; AMD Radeon</MoTa>
+  </LoaiLinhKien>
+  <LoaiLinhKien>
+    <MaLoai>SSD</MaLoai>
+    <TenLoai>Ổ cứng SSD</TenLoai>
+    <MoTa>Ổ cứng thể rắn NVMe PCIe Gen4 / Gen5</MoTa>
+  </LoaiLinhKien>
+  <LoaiLinhKien>
+    <MaLoai>PSU</MaLoai>
+    <TenLoai>Nguồn máy tính (PSU)</TenLoai>
+    <MoTa>Bộ nguồn công suất thực chuẩn 80 Plus</MoTa>
+  </LoaiLinhKien>
+  <LoaiLinhKien>
+    <MaLoai>CASE</MaLoai>
+    <TenLoai>Vỏ máy tính (Case)</TenLoai>
+    <MoTa>Thùng máy ATX / mATX tối ưu luồng gió</MoTa>
+  </LoaiLinhKien>
+  <LoaiLinhKien>
+    <MaLoai>COOLER</MaLoai>
+    <TenLoai>Tản nhiệt CPU</TenLoai>
+    <MoTa>Tản nhiệt khí tháp đôi &amp; Tản nhiệt nước AIO</MoTa>
+  </LoaiLinhKien>
+</NewDataSet>

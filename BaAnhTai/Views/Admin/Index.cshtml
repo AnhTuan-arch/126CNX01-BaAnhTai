@@ -1,0 +1,566 @@
+@using System.Text.Json
+@model BaAnhTai.Models.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Quản Trị & Thống Kê Doanh Thu — Ba Anh Tài Tech";
+    var editItem = ViewBag.EditItem as BaAnhTai.Models.LinhKienModel;
+    var isEditing = editItem is not null;
+    var suggestedCode = ViewBag.SuggestedMaLK as string ?? "LK069";
+
+    var analyticsPayloadJson = JsonSerializer.Serialize(new
+    {
+        orders = Model.DanhSachDonHang.Select(d => new
+        {
+            maDh = d.MaDH,
+            ngayLap = d.NgayLap,
+            trangThai = d.TrangThai,
+            hoTen = d.HoTen,
+            sdt = d.SoDienThoai,
+            tongTien = d.TongTien,
+            items = d.ChiTiet.Select(c => new
+            {
+                maLk = c.MaLK,
+                tenLk = c.TenLK,
+                loai = c.Loai,
+                donGia = c.DonGia,
+                soLuong = c.SoLuong,
+                thanhTien = c.ThanhTien
+            })
+        }),
+        products = Model.DanhSachLinhKien.Select(p => new
+        {
+            maLk = p.MaLK,
+            tenLk = p.TenLK,
+            loai = p.Loai,
+            hangSx = p.HangSX,
+            gia = p.Gia,
+            tonKho = p.SoLuongTon,
+            hinhAnh = p.HinhAnh
+        })
+    });
+
+    var realPhotoOptions = new[]
+    {
+        "/images/real-parts/cpu-intel.jpg",
+        "/images/real-parts/cpu-amd.jpg",
+        "/images/real-parts/vga-rtx4080.jpg",
+        "/images/real-parts/vga-rtx4070.jpg",
+        "/images/real-parts/main-z890.jpg",
+        "/images/real-parts/main-b650.jpg",
+        "/images/real-parts/ram-dominator.jpg",
+        "/images/real-parts/ram-trident.jpg",
+        "/images/real-parts/ssd-990pro.jpg",
+        "/images/real-parts/psu-seasonic.jpg",
+        "/images/real-parts/case-gaming.jpg",
+        "/images/real-parts/cooler-cpu.jpg",
+        "/images/real-parts/hero-rig-1.jpg",
+        "/images/real-parts/combo-workstation.jpg"
+    };
+}
+
+<div class="subpage-world">
+    <div class="container-xl">
+        <div class="page-hero-banner" data-spec>
+            <div>
+                <p class="eyebrow">Xin chào, @Model.CurrentAdminName</p>
+                <h1 class="section-title">Trung Tâm Quản Trị Cửa Hàng Ba Anh Tài Tech</h1>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="/Staff" class="btn-pill btn-pill--ghost btn-pill--sm">Cổng Nhân Viên</a>
+                <a href="/Home/BaoGiaXslt" target="_blank" class="btn-pill btn-pill--ghost btn-pill--sm">In Bảng Báo Giá &#8599;</a>
+                <form method="post" action="/Admin/Logout">
+                    <button type="submit" class="btn-pill btn-pill--primary btn-pill--sm">Đăng xuất</button>
+                </form>
+            </div>
+        </div>
+
+        @if (TempData["AdminMessage"] is string okMsg)
+        {
+            <div class="alert-banner alert-banner--ok">@okMsg</div>
+        }
+        @if (TempData["AdminError"] is string errMsg)
+        {
+            <div class="alert-banner alert-banner--err">@errMsg</div>
+        }
+
+        <!-- 4 chỉ số KPI tổng quan toàn hệ thống -->
+        <div class="kpi-grid">
+            <div class="kpi-box">
+                <p class="kpi-box__label">Tổng Doanh Thu Lũy Kế</p>
+                <p class="kpi-box__val">@Model.TongDoanhThu.ToString("N0") ₫</p>
+                <p class="kpi-box__sub">@Model.DanhSachDonHang.Count đơn đặt hàng trên hệ thống</p>
+            </div>
+            <div class="kpi-box">
+                <p class="kpi-box__label">Danh Mục Kinh Doanh</p>
+                <p class="kpi-box__val">@Model.DanhSachLinhKien.Count mã SP</p>
+                <p class="kpi-box__sub">Tổng tồn kho: @Model.TongTonKho sản phẩm</p>
+            </div>
+            <div class="kpi-box">
+                <p class="kpi-box__label">Đánh Giá Khách Hàng</p>
+                <p class="kpi-box__val">@Model.DanhSachDanhGia.Count nhận xét</p>
+                <p class="kpi-box__sub">Phản hồi thực tế từ người mua</p>
+            </div>
+            <div class="kpi-box">
+                <p class="kpi-box__label">Tài Khoản Hệ Thống</p>
+                <p class="kpi-box__val">@Model.DanhSachTaiKhoan.Count tài khoản</p>
+                <p class="kpi-box__sub">@Model.DanhSachVoucher.Count mã Voucher đang mở</p>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════════
+             TRUNG TÂM THỐNG KÊ DOANH THU (CỘT & TRÒN) + TOP SẢN PHẨM BÁN CHẠY (NGÀY / THÁNG / NĂM)
+             ═══════════════════════════════════════════════════════════════════════════ -->
+        <section class="glass-card analytics-suite" data-spec id="revenue-analytics" style="margin-bottom:28px;">
+            <script type="application/json" id="admin-analytics-json">@Html.Raw(analyticsPayloadJson)</script>
+
+            <div class="analytics-header">
+                <div>
+                    <p class="eyebrow" style="margin-bottom:4px;">Báo Cáo Quản Trị Kinh Doanh Thời Gian Thực</p>
+                    <h2 style="font-size:21px;font-weight:700;color:#fff;">Thống Kê Doanh Thu &amp; Sản Phẩm Bán Chạy (Ngày · Tháng · Năm)</h2>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <button type="button" id="btn-export-analytics-csv" class="btn-pill btn-pill--primary btn-pill--sm">
+                        &#8681; Xuất Báo Cáo Excel (.CSV)
+                    </button>
+                    <button type="button" id="btn-print-analytics" class="btn-pill btn-pill--ghost btn-pill--sm">
+                        In Báo Cáo Thống Kê
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh Bộ Lọc Đa Chiều: Chế độ Ngày / Tháng / Năm + Năm + Tháng + Khoảng Ngày + Trạng thái -->
+            <div class="analytics-toolbar">
+                <div class="analytics-mode-pills" role="tablist" aria-label="Chế độ chu kỳ thống kê">
+                    <button type="button" class="analytics-mode-btn is-active" data-stat-mode="day">Theo Ngày</button>
+                    <button type="button" class="analytics-mode-btn" data-stat-mode="month">Theo Tháng</button>
+                    <button type="button" class="analytics-mode-btn" data-stat-mode="year">Theo Năm</button>
+                </div>
+
+                <div class="analytics-filters">
+                    <select id="stat-year-select" class="field-select" style="width:145px;padding:8px 12px;font-size:13.5px;">
+                        <option value="2026" selected>Năm 2026</option>
+                        <option value="2025">Năm 2025</option>
+                        <option value="2024">Năm 2024</option>
+                        <option value="ALL">Tất cả các năm</option>
+                    </select>
+
+                    <select id="stat-month-select" class="field-select" style="width:155px;padding:8px 12px;font-size:13.5px;">
+                        <option value="ALL">Cả 12 tháng</option>
+                        <option value="01">Tháng 01</option>
+                        <option value="02">Tháng 02</option>
+                        <option value="03">Tháng 03</option>
+                        <option value="04">Tháng 04</option>
+                        <option value="05">Tháng 05</option>
+                        <option value="06">Tháng 06</option>
+                        <option value="07">Tháng 07</option>
+                        <option value="08">Tháng 08</option>
+                        <option value="09">Tháng 09</option>
+                        <option value="10">Tháng 10</option>
+                        <option value="11">Tháng 11</option>
+                        <option value="12" selected>Tháng 12</option>
+                    </select>
+
+                    <div style="display:inline-flex;align-items:center;gap:6px;">
+                        <input type="date" id="stat-date-from" class="field-input" style="width:142px;padding:7px 10px;font-size:13px;" title="Từ ngày" />
+                        <span style="color:var(--ink-faint);font-size:12px;">→</span>
+                        <input type="date" id="stat-date-to" class="field-input" style="width:142px;padding:7px 10px;font-size:13px;" title="Đến ngày" />
+                    </div>
+
+                    <select id="stat-status-select" class="field-select" style="width:185px;padding:8px 12px;font-size:13.5px;">
+                        <option value="ALL" selected>Tất cả đơn đặt hàng</option>
+                        <option value="DONE">Chỉ đơn Đã hoàn thành</option>
+                    </select>
+
+                    <button type="button" id="btn-reset-stat-filter" class="btn-pill btn-pill--ghost btn-pill--sm">Đặt lại bộ lọc</button>
+                </div>
+            </div>
+
+            <!-- Mốc lọc nhanh 1 chạm -->
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <span style="font-size:12.5px;color:var(--ink-faint);">Xem nhanh:</span>
+                    <button type="button" class="cat-pill" style="font-size:12px;padding:5px 11px;cursor:pointer;" data-quick-range="today">Hôm nay</button>
+                    <button type="button" class="cat-pill" style="font-size:12px;padding:5px 11px;cursor:pointer;" data-quick-range="7d">7 ngày gần đây</button>
+                    <button type="button" class="cat-pill is-active" style="font-size:12px;padding:5px 11px;cursor:pointer;" data-quick-range="this-month">Tháng 12/2026</button>
+                    <button type="button" class="cat-pill" style="font-size:12px;padding:5px 11px;cursor:pointer;" data-quick-range="this-year">Cả năm 2026 (12 tháng)</button>
+                    <button type="button" class="cat-pill" style="font-size:12px;padding:5px 11px;cursor:pointer;" data-quick-range="all-years">So sánh các năm (2024–2026)</button>
+                </div>
+                <div id="stat-active-drill-pill" style="display:none;"></div>
+            </div>
+
+            <!-- 4 Thẻ KPI Động Theo Đúng Kỳ Đang Lọc -->
+            <div class="stat-period-kpis">
+                <div class="stat-mini-kpi">
+                    <span class="stat-mini-kpi__lbl" id="stat-kpi-period-title">Doanh Thu Kỳ Đang Chọn</span>
+                    <strong class="stat-mini-kpi__val" id="stat-kpi-revenue">0 ₫</strong>
+                    <span class="stat-mini-kpi__sub" id="stat-kpi-peak">Đỉnh cao nhất: —</span>
+                </div>
+                <div class="stat-mini-kpi">
+                    <span class="stat-mini-kpi__lbl">Tổng Đơn Hàng Trong Kỳ</span>
+                    <strong class="stat-mini-kpi__val" id="stat-kpi-orders">0 đơn</strong>
+                    <span class="stat-mini-kpi__sub" id="stat-kpi-done-rate">Tỷ lệ hoàn tất: 0%</span>
+                </div>
+                <div class="stat-mini-kpi">
+                    <span class="stat-mini-kpi__lbl">Giá Trị Trung Bình / Đơn (AOV)</span>
+                    <strong class="stat-mini-kpi__val" id="stat-kpi-aov">0 ₫</strong>
+                    <span class="stat-mini-kpi__sub">Doanh thu bình quân mỗi hóa đơn</span>
+                </div>
+                <div class="stat-mini-kpi">
+                    <span class="stat-mini-kpi__lbl">Sản Lượng Linh Kiện Bán Ra</span>
+                    <strong class="stat-mini-kpi__val" id="stat-kpi-units">0 SP</strong>
+                    <span class="stat-mini-kpi__sub" id="stat-kpi-top-cat">Nhóm chủ lực: —</span>
+                </div>
+            </div>
+
+            <!-- 2 BIỂU ĐỒ CHÍNH: BIỂU ĐỒ CỘT (DOANH THU NGÀY/THÁNG/NĂM) & BIỂU ĐỒ TRÒN (TỶ TRỌNG NHÓM LINH KIỆN) -->
+            <div class="analytics-charts-grid">
+                <!-- 1. Biểu đồ Cột (Bar Chart) -->
+                <div class="chart-panel">
+                    <div class="chart-panel__head">
+                        <div>
+                            <h3 class="chart-panel__title" id="bar-chart-heading">Biểu Đồ Cột Doanh Thu Theo Ngày</h3>
+                            <p class="chart-panel__sub">Bấm vào từng cột để xem riêng đơn hàng &amp; sản phẩm bán chạy của mốc đó</p>
+                        </div>
+                    </div>
+                    <div class="bar-chart-stage" id="admin-bar-chart"></div>
+                </div>
+
+                <!-- 2. Biểu đồ Tròn (Donut / Pie Chart) -->
+                <div class="chart-panel">
+                    <div class="chart-panel__head">
+                        <div>
+                            <h3 class="chart-panel__title">Biểu Đồ Tròn Cơ Cấu Doanh Thu Theo Nhóm</h3>
+                            <p class="chart-panel__sub">Tỷ trọng đóng góp doanh thu &amp; số lượng bán của 8 nhóm phần cứng</p>
+                        </div>
+                    </div>
+                    <div class="pie-chart-stage">
+                        <div class="pie-svg-wrap" id="admin-pie-chart"></div>
+                        <div class="pie-legend-list" id="admin-pie-legend"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BẢNG XẾP HẠNG SẢN PHẨM BÁN CHẠY NHẤT TRONG NGÀY / THÁNG / NĂM ĐANG CHỌN -->
+            <div class="bestseller-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <div>
+                        <h3 style="font-size:17.5px;font-weight:700;color:#fff;" id="bestseller-heading">
+                            Top Sản Phẩm Bán Chạy Nhất Trong Kỳ
+                        </h3>
+                        <p style="font-size:12.5px;color:var(--ink-soft);">
+                            Tự động tổng hợp số lượng bán ra, doanh thu mang lại, tỷ trọng đóng góp và cảnh báo tồn kho cần nhập thêm
+                        </p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                        <select id="bestseller-cat-filter" class="field-select" style="width:160px;padding:6px 10px;font-size:13px;">
+                            <option value="ALL">Tất cả nhóm SP</option>
+                            @foreach (var dm in Model.DanhMuc)
+                            {
+                                <option value="@dm.MaLoai">@dm.TenHienThi</option>
+                            }
+                        </select>
+                        <select id="bestseller-sort" class="field-select" style="width:185px;padding:6px 10px;font-size:13px;">
+                            <option value="revenue" selected>Xếp theo Doanh thu cao nhất</option>
+                            <option value="qty">Xếp theo Số lượng bán nhiều</option>
+                        </select>
+                        <select id="bestseller-limit" class="field-select" style="width:120px;padding:6px 10px;font-size:13px;">
+                            <option value="5">Top 5 SP</option>
+                            <option value="10" selected>Top 10 SP</option>
+                            <option value="999">Tất cả</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="data-table-wrap" id="bestseller-table-wrap"></div>
+            </div>
+        </section>
+
+        <!-- Form Thêm / Cập nhật sản phẩm (Đã xóa 2 thẻ thừa ở Hình 12, mở rộng bố cục cân đối) -->
+        <div class="glass-card" data-spec style="margin-bottom:28px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+                <div>
+                    <p class="eyebrow">Quản Lý Kho Hàng</p>
+                    <h2 style="font-size:20px;font-weight:600;">
+                        @(isEditing ? $"Chỉnh Sửa Sản Phẩm [{editItem!.MaLK}]" : "Thêm Linh Kiện Mới Vào Kho")
+                    </h2>
+                </div>
+                @if (isEditing)
+                {
+                    <a href="/Admin" class="btn-pill btn-pill--ghost btn-pill--sm">Hủy chỉnh sửa</a>
+                }
+            </div>
+
+            <form method="post" action="/Admin/SaveLinhKien">
+                <input type="hidden" name="mode" value="@(isEditing ? "update" : "add")" />
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+                    <div class="form-group">
+                        <label class="form-label">Mã sản phẩm (LKxxx) *</label>
+                        <input type="text" name="MaLK" value="@(isEditing ? editItem!.MaLK : suggestedCode)"
+                               @(isEditing ? "readonly" : "") required pattern="LK[0-9]{3}" class="field-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nhóm linh kiện *</label>
+                        <select name="Loai" class="field-select">
+                            @foreach (var dm in Model.DanhMuc)
+                            {
+                                <option value="@dm.MaLoai" selected="@(isEditing && editItem!.Loai == dm.MaLoai)">@dm.TenHienThi</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Thương hiệu *</label>
+                        <input type="text" name="HangSX" value="@(editItem?.HangSX ?? "ASUS")" required class="field-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Giá bán lẻ (VNĐ) *</label>
+                        <input type="number" name="Gia" value="@(editItem?.Gia ?? 5990000)" min="1000" step="1000" required class="field-input" />
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Tên thương mại sản phẩm *</label>
+                        <input type="text" name="TenLK" value="@(editItem?.TenLK)" required minlength="3" class="field-input" placeholder="VD: ASUS ROG Strix RTX 4080 SUPER 16GB" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Thông số kỹ thuật chính (ngăn cách bằng dấu ·) *</label>
+                        <input type="text" name="ThongSo" value="@(editItem?.ThongSo)" required class="field-input" placeholder="VD: Chuẩn ATX · Socket AM5 · 4 Khe DDR5" />
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+                    <div class="form-group">
+                        <label class="form-label">Số lượng tồn kho *</label>
+                        <input type="number" name="SoLuongTon" value="@(editItem?.SoLuongTon ?? 10)" min="0" required class="field-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Chế độ bảo hành *</label>
+                        <input type="text" name="BaoHanh" value="@(editItem?.BaoHanh ?? "36 tháng")" required class="field-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ảnh chụp sản phẩm</label>
+                        <select name="HinhAnh" class="field-select">
+                            @foreach (var img in realPhotoOptions)
+                            {
+                                <option value="@img" selected="@(editItem?.HinhAnh == img)">@img</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Mô tả giới thiệu ngắn</label>
+                    <textarea name="MoTa" rows="2" class="field-textarea" placeholder="Mô tả nổi bật của linh kiện...">@(editItem?.MoTa)</textarea>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:6px;">
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
+                        <input type="checkbox" name="NoiBat" value="true" checked="@(editItem?.NoiBat ?? false)" />
+                        Đánh dấu là sản phẩm nổi bật ngoài Trang chủ
+                    </label>
+                    <button type="submit" class="btn-pill btn-pill--primary" style="min-width:220px;">
+                        @(isEditing ? "Lưu Thay Đổi Sản Phẩm" : "+ Thêm Sản Phẩm Mới")
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- CÔNG CỤ TÌM KIẾM & TRA CỨU NHANH BẰNG TỪ NGỮ PHỔ THÔNG (ĐÃ BỎ HẾT THUẬT NGỮ CHUYÊN NGÀNH Ở HÌNH 3) -->
+        <div class="glass-card" data-spec id="quick-lookup" style="margin-bottom:28px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+                <div>
+                    <p class="eyebrow" style="margin-bottom:4px;">Tra Cứu Nhanh Cửa Hàng</p>
+                    <h2 style="font-size:19.5px;font-weight:600;">Tìm Kiếm Nhanh Kho Hàng, Đơn Đặt Hàng &amp; Bảo Hành</h2>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn-pill btn-pill--ghost btn-pill--sm" data-plain-scope="products" data-plain-query="Card màn hình">Card màn hình</button>
+                    <button type="button" class="btn-pill btn-pill--ghost btn-pill--sm" data-plain-scope="products" data-plain-query="Chip vi xử lý">Chip vi xử lý</button>
+                    <button type="button" class="btn-pill btn-pill--ghost btn-pill--sm" data-plain-scope="products" data-plain-query="Sản phẩm trên 15 triệu">Trên 15 triệu</button>
+                    <button type="button" class="btn-pill btn-pill--ghost btn-pill--sm" data-plain-scope="products" data-plain-query="Sắp hết hàng">Sắp hết hàng</button>
+                    <button type="button" class="btn-pill btn-pill--ghost btn-pill--sm" data-plain-scope="orders" data-plain-query="">Xem đơn đặt hàng</button>
+                    <button type="button" class="btn-pill btn-pill--ghost btn-pill--sm" data-plain-scope="warranties" data-plain-query="">Sổ bảo hành</button>
+                </div>
+            </div>
+
+            <form id="admin-plain-search-form" style="display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:10px;margin-bottom:12px;">
+                <select id="admin-plain-scope" class="field-select">
+                    <option value="products">Kho sản phẩm</option>
+                    <option value="orders">Đơn đặt hàng</option>
+                    <option value="warranties">Sổ bảo hành</option>
+                    <option value="vouchers">Mã giảm giá</option>
+                </select>
+                <input type="text" id="admin-plain-input" class="field-input"
+                       value="Card màn hình" placeholder="Nhập từ ngữ thông thường: tên máy, hãng, dưới 10 triệu, trên 15 triệu, sắp hết hàng, tên khách, SĐT..." />
+                <button type="submit" class="btn-pill btn-pill--primary" style="padding:0 24px;">Tìm kiếm</button>
+            </form>
+
+            <div id="admin-plain-status" style="font-size:13.5px;font-weight:600;color:var(--accent);margin-bottom:10px;">
+                Đang tải kết quả tìm kiếm...
+            </div>
+
+            <div id="admin-plain-results" class="data-table-wrap"></div>
+        </div>
+
+        <!-- Bảng Danh sách Linh kiện -->
+        <div class="glass-card" data-spec style="margin-bottom:28px;">
+            <h2 style="font-size:20px;font-weight:600;margin-bottom:16px;">Danh Mục Linh Kiện Đang Kinh Doanh (@Model.DanhSachLinhKien.Count)</h2>
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Mã SP</th>
+                            <th>Nhóm</th>
+                            <th>Tên Sản Phẩm</th>
+                            <th>Thương Hiệu</th>
+                            <th>Giá Bán</th>
+                            <th>Tồn Kho</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var lk in Model.DanhSachLinhKien)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="thumb-contain-box">
+                                        <img src="@lk.HinhAnh" alt="@lk.TenLK" />
+                                    </span>
+                                </td>
+                                <td><strong>@lk.MaLK</strong></td>
+                                <td><span class="badge-cat">@lk.Loai</span></td>
+                                <td>
+                                    <a href="/Products/Detail/@lk.MaLK" style="color:#fff;font-weight:600;text-decoration:none;">@lk.TenLK</a>
+                                    <div style="font-size:12px;color:var(--ink-soft);">@lk.ThongSo</div>
+                                </td>
+                                <td>@lk.HangSX</td>
+                                <td style="font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;">@lk.Gia.ToString("N0") ₫</td>
+                                <td>@lk.SoLuongTon</td>
+                                <td>
+                                    <div style="display:flex;gap:6px;">
+                                        <a href="/Admin?editMaLk=@lk.MaLK" class="btn-pill btn-pill--ghost btn-pill--sm">Sửa</a>
+                                        <form method="post" action="/Admin/DeleteLinhKien" onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm @lk.TenLK?');">
+                                            <input type="hidden" name="maLk" value="@lk.MaLK" />
+                                            <button type="submit" class="btn-pill btn-pill--danger btn-pill--sm">Xóa</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Quản lý Tài khoản & Phân quyền -->
+        <div class="glass-card" data-spec id="accounts" style="margin-bottom:28px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+                <div>
+                    <p class="eyebrow" style="margin-bottom:4px;">Bảo Mật &amp; Phân Quyền Tài Khoản</p>
+                    <h2 style="font-size:20px;font-weight:600;">Danh Sách Tài Khoản Hệ Thống (@Model.DanhSachTaiKhoan.Count)</h2>
+                </div>
+            </div>
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tên Đăng Nhập</th>
+                            <th>Họ và Tên</th>
+                            <th>Vai Trò</th>
+                            <th>Liên Hệ</th>
+                            <th>Trạng Thái</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var acc in Model.DanhSachTaiKhoan)
+                        {
+                            <tr>
+                                <td><strong>@acc.Username</strong></td>
+                                <td>@acc.FullName</td>
+                                <td><span class="badge-cat">@acc.Role</span></td>
+                                <td>@acc.Phone · @acc.Email</td>
+                                <td>
+                                    <strong style="color:@(acc.IsLocked ? "#f87171" : "#4ade80");">
+                                        @(acc.IsLocked ? "Đang bị khóa" : "Đang hoạt động")
+                                    </strong>
+                                </td>
+                                <td>
+                                    @if (!acc.Username.Equals(Context.Session.GetCurrentUsername(), StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <form method="post" action="/Admin/ToggleAccountLock">
+                                            <input type="hidden" name="username" value="@acc.Username" />
+                                            <button type="submit" class="btn-pill @(acc.IsLocked ? "btn-pill--primary" : "btn-pill--danger") btn-pill--sm">
+                                                @(acc.IsLocked ? "Mở khóa" : "Khóa TK")
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span style="font-size:12.5px;color:var(--ink-faint);">Đang đăng nhập</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Quản lý đơn đặt hàng -->
+        <div class="glass-card" data-spec>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+                <h2 style="font-size:20px;font-weight:600;">Quản Lý Đơn Đặt Hàng (@Model.DanhSachDonHang.Count)</h2>
+            </div>
+
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã ĐH</th>
+                            <th>Ngày Đặt</th>
+                            <th>Khách Hàng</th>
+                            <th>Tổng Thanh Toán</th>
+                            <th>Tiến Trình Đơn Hàng</th>
+                            <th>Chi Tiết &amp; Phiếu In</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var dh in Model.DanhSachDonHang)
+                        {
+                            <tr>
+                                <td><a href="/Orders/Detail/@dh.MaDH" style="color:var(--accent);font-weight:700;text-decoration:none;">#@dh.MaDH</a></td>
+                                <td>@dh.NgayLap</td>
+                                <td>
+                                    <div style="font-weight:600;">@dh.HoTen — @dh.SoDienThoai</div>
+                                    <div style="font-size:12px;color:var(--ink-soft);">@dh.DiaChi</div>
+                                </td>
+                                <td style="font-weight:700;color:var(--accent);white-space:nowrap;">@dh.TongTien.ToString("N0") ₫</td>
+                                <td>
+                                    <form method="post" action="/Admin/UpdateOrderStatus" style="display:flex;gap:6px;align-items:center;">
+                                        <input type="hidden" name="maDh" value="@dh.MaDH" />
+                                        <select name="trangThai" class="field-select" style="padding:6px 10px;width:155px;">
+                                            @foreach (var st in new[] { "Đang xử lý", "Đã xác nhận", "Đang giao hàng", "Đã hoàn thành" })
+                                            {
+                                                <option value="@st" selected="@(dh.TrangThai == st)">@st</option>
+                                            }
+                                        </select>
+                                        <button type="submit" class="btn-pill btn-pill--ghost btn-pill--sm">Lưu</button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                        <a href="/Orders/Detail/@dh.MaDH" class="btn-pill btn-pill--ghost btn-pill--sm">Chi tiết</a>
+                                        <a href="/Home/HoaDonXslt?maDh=@dh.MaDH&mau=le" target="_blank" class="btn-pill btn-pill--primary btn-pill--sm">In lẻ &#8599;</a>
+                                        <a href="/Home/HoaDonXslt?maDh=@dh.MaDH&mau=doanhnghiep" target="_blank" class="btn-pill btn-pill--ghost btn-pill--sm">VAT</a>
+                                        <a href="/Home/HoaDonXslt?maDh=@dh.MaDH&mau=kythuat" target="_blank" class="btn-pill btn-pill--ghost btn-pill--sm">Kỹ thuật</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

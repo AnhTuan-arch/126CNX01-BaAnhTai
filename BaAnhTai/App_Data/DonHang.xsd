@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="DanhSachDonHang">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="DonHang" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="KhachHang">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="HoTen" type="xs:string" />
+                    <xs:element name="SoDienThoai" type="xs:string" />
+                    <xs:element name="Email" type="xs:string" minOccurs="0" />
+                    <xs:element name="DiaChi" type="xs:string" />
+                    <xs:element name="GhiChu" type="xs:string" minOccurs="0" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="ChiTietDonHang">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="DongDonHang" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="MaLK" type="xs:string" use="required" />
+                        <xs:attribute name="TenLK" type="xs:string" use="required" />
+                        <xs:attribute name="Loai" type="xs:string" use="optional" />
+                        <xs:attribute name="DonGia" type="xs:decimal" use="required" />
+                        <xs:attribute name="SoLuong" type="xs:positiveInteger" use="required" />
+                        <xs:attribute name="ThanhTien" type="xs:decimal" use="required" />
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="TongTien" type="xs:decimal" />
+            </xs:sequence>
+            <xs:attribute name="MaDH" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="DH[0-9]{4}" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="NgayLap" type="xs:string" use="required" />
+            <xs:attribute name="TrangThai" type="xs:string" use="required" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
